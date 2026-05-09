@@ -1,0 +1,46 @@
+:root {
+--brand: #0d6efd; // bootstrap primary
+--accent: #6f42c1;
+}
+
+
+html, body, app-root {
+height: 100%;
+}
+
+
+body {
+font-family: Roboto, 'Helvetica Neue', Arial, sans-serif;
+background: #f8f9fa;
+margin: 0;
+}
+
+
+/* Header */
+.header-brand {
+font-weight: 700;
+letter-spacing: 0.2px;
+}
+
+
+.hero {
+background: linear-gradient(90deg, rgba(13,110,253,0.08), rgba(111,66,193,0.04));
+padding: 4rem 0;
+}
+
+
+.service-card {
+min-height: 180px;
+}
+
+
+// .footer {
+// background: #0b1220;
+// color: rgba(255,255,255,0.85);
+// padding: 2rem 0;
+// }
+
+
+@media (max-width: 767px) {
+.hero { padding: 2.5rem 0; }
+}

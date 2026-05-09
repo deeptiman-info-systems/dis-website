@@ -1,0 +1,13 @@
+.top-bar {
+  background-color: #f8f9fa;
+  font-size: 0.9rem;
+  color: #6c757d;
+
+  .social-icons a {
+    transition: color 0.2s ease;
+  }
+
+  .social-icons a:hover {
+    color: var(--brand, #0d6efd);
+  }
+}

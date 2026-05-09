@@ -1,0 +1,125 @@
+<div class="register-container">
+  <mat-card class="register-card" appearance="outlined">
+    <div class="register-header">
+      <mat-icon color="primary" class="register-icon">person_add</mat-icon>
+      <h2>Create Your Account</h2>
+      <p>Join <strong>DIS-TeleMed+</strong> and start your journey</p>
+    </div>
+
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="register-form">
+      <div class="form-grid">
+        <!-- Full Name -->
+        <mat-form-field appearance="outline">
+          <mat-label>Full Name</mat-label>
+          <mat-icon matPrefix color="primary">person</mat-icon>
+          <input matInput formControlName="fullName" placeholder="John Doe" />
+          @if (registerForm.get('fullName')?.hasError('required')) {
+            <mat-error>Full name is required</mat-error>
+          }
+        </mat-form-field>
+
+        <!-- Email -->
+        <mat-form-field appearance="outline">
+          <mat-label>Email</mat-label>
+          <mat-icon matPrefix color="primary">mail</mat-icon>
+          <input matInput formControlName="email" type="email" placeholder="you@example.com" />
+          @if (registerForm.get('email')?.hasError('required')) {
+            <mat-error>Email is required</mat-error>
+          }
+          @if (registerForm.get('email')?.hasError('email')) {
+            <mat-error>Enter a valid email</mat-error>
+          }
+        </mat-form-field>
+
+        <!-- Phone Number -->
+        <mat-form-field appearance="outline">
+          <mat-label>Phone Number</mat-label>
+          <mat-icon matPrefix color="primary">phone</mat-icon>
+          <input
+            matInput
+            formControlName="phone"
+            placeholder="Enter 10-digit number"
+            maxlength="10"
+          />
+          @if (registerForm.get('phone')?.hasError('required')) {
+            <mat-error>Phone number is required</mat-error>
+          }
+          @if (registerForm.get('phone')?.hasError('pattern')) {
+            <mat-error>Enter a valid 10-digit phone number</mat-error>
+          }
+        </mat-form-field>
+
+        <!-- Role -->
+        <mat-form-field appearance="outline">
+          <mat-label>Role</mat-label>
+          <mat-icon matPrefix color="primary">badge</mat-icon>
+          <mat-select formControlName="role">
+            <mat-option value="doctor">Doctor</mat-option>
+            <mat-option value="patient">Patient</mat-option>
+            <mat-option value="admin">Admin</mat-option>
+          </mat-select>
+          @if (registerForm.get('role')?.hasError('required')) {
+            <mat-error>Select your role</mat-error>
+          }
+        </mat-form-field>
+
+        <!-- Password -->
+        <mat-form-field appearance="outline">
+          <mat-label>Password</mat-label>
+          <mat-icon matPrefix color="primary">lock</mat-icon>
+          <input
+            matInput
+            [type]="hidePassword ? 'password' : 'text'"
+            formControlName="password"
+          />
+          <button
+            mat-icon-button
+            matSuffix
+            type="button"
+            (click)="hidePassword = !hidePassword"
+          >
+            <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
+          @if (registerForm.get('password')?.hasError('required')) {
+            <mat-error>Password is required</mat-error>
+          }
+          @if (registerForm.get('password')?.hasError('minlength')) {
+            <mat-error>Minimum 6 characters</mat-error>
+          }
+        </mat-form-field>
+
+        <!-- Confirm Password -->
+        <mat-form-field appearance="outline">
+          <mat-label>Confirm Password</mat-label>
+          <mat-icon matPrefix color="primary">lock_reset</mat-icon>
+          <input
+            matInput
+            [type]="hidePassword ? 'password' : 'text'"
+            formControlName="confirmPassword"
+          />
+          @if (!passwordsMatch() && registerForm.get('confirmPassword')?.touched) {
+            <mat-error>Passwords do not match</mat-error>
+          }
+        </mat-form-field>
+      </div>
+
+      <!-- Terms -->
+      <mat-checkbox formControlName="terms">
+        I agree to the Terms & Conditions
+      </mat-checkbox>
+      @if (registerForm.get('terms')?.hasError('required')) {
+        <mat-error>You must accept the terms</mat-error>
+      }
+
+      <!-- Submit Button -->
+      <button mat-raised-button color="primary" class="register-btn" type="submit">
+        Register
+      </button>
+    </form>
+
+    <p class="login-link">
+      Already have an account?
+      <a routerLink="/login">Login here</a>
+    </p>
+  </mat-card>
+</div>

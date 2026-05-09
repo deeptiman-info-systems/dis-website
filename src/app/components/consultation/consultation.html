@@ -1,0 +1,147 @@
+<section class="booking-section">
+
+  <div class="container">
+
+    <div class="booking-wrapper">
+
+      <!-- LEFT INFO -->
+
+      <div class="booking-info">
+
+        <h1>Schedule Your Consultation</h1>
+
+        <p>
+          Book a one-on-one consultation session with our IT consulting and staffing experts.
+        </p>
+
+        <div class="info-card">
+
+          <h3>Included in Session</h3>
+
+          <ul>
+            <li>Technology roadmap discussion</li>
+            <li>Staffing & resource planning</li>
+            <li>Cloud & digital transformation guidance</li>
+            <li>Custom solution recommendations</li>
+          </ul>
+
+        </div>
+
+      </div>
+
+      <!-- CALENDAR -->
+
+      <div class="calendar-container">
+
+        <div class="calendar-header">
+
+          <h2>
+            {{ currentDate | date:'MMMM yyyy' }}
+          </h2>
+
+          <div class="calendar-nav">
+            <button (click)="changeMonth(-1)">‹</button>
+            <button (click)="changeMonth(1)">›</button>
+          </div>
+
+        </div>
+
+        <!-- WEEKDAYS -->
+
+        <div class="weekdays">
+
+          <div>Sun</div>
+          <div>Mon</div>
+          <div>Tue</div>
+          <div>Wed</div>
+          <div>Thu</div>
+          <div>Fri</div>
+          <div>Sat</div>
+
+        </div>
+
+        <!-- DATES -->
+
+        <div class="calendar-grid">
+
+          @for (blank of blankDays; track $index) {
+            <div></div>
+          }
+
+          @for (day of days; track day) {
+            <div
+              class="date"
+              [class.active]="selectedDate === day"
+              (click)="selectDate(day)"
+            >
+              {{ day }}
+            </div>
+          }
+
+        </div>
+
+        <!-- TIME SLOTS -->
+
+        <div class="slots-container">
+
+          <h3>Available Time Slots</h3>
+
+          <div class="slots">
+
+            @for (slot of timeSlots; track slot) {
+              <div
+                class="slot"
+                [class.active]="selectedSlot === slot"
+                (click)="selectSlot(slot)"
+              >
+                {{ slot }}
+              </div>
+            }
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- FORM -->
+
+      <div class="booking-form">
+
+        <h2>Confirm Booking</h2>
+
+        <div class="summary">
+
+          <strong>Date:</strong>
+          {{ selectedDate ? selectedDate + ' ' + (currentDate | date:'MMMM yyyy') : 'Not Selected' }}
+
+          <br>
+
+          <strong>Time:</strong>
+          {{ selectedSlot || 'Not Selected' }}
+
+        </div>
+
+        <input type="text" placeholder="Full Name" />
+        <input type="email" placeholder="Email Address" />
+        <input type="text" placeholder="Company Name" />
+
+        <textarea
+          rows="5"
+          placeholder="Tell us about your requirement"
+        ></textarea>
+
+        <button
+          class="book-btn"
+          (click)="bookAppointment()"
+        >
+          Schedule Consultation
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>

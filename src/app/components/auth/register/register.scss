@@ -1,0 +1,96 @@
+.register-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 4rem 1rem;
+  background: linear-gradient(135deg, #e1f5fe, #bbdefb);
+  font-family: 'Roboto', sans-serif;
+  min-height: calc(100vh - 160px);
+}
+
+.register-card {
+  width: 700px; /* wider for two-column */
+  padding: 2.5rem;
+  border-radius: 20px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+  background-color: #fff;
+  transition: transform 0.2s ease-in-out;
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+
+  &:hover {
+    transform: translateY(-4px);
+  }
+
+  @media (max-width: 1024px) {
+    width: 90%;
+    padding: 2rem;
+  }
+}
+
+.register-header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+
+  .register-icon {
+    font-size: 48px;
+    margin-bottom: 0.5rem;
+  }
+
+  h2 {
+    margin: 0;
+    font-weight: 600;
+    color: #1976d2;
+  }
+
+  p {
+    color: #555;
+    margin: 0.5rem 0 0;
+  }
+}
+
+/* Two-column grid layout */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr; /* single-column on mobile */
+  }
+}
+
+.register-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+mat-form-field {
+  width: 100%;
+}
+
+.register-btn {
+  width: 100%;
+  padding: 0.9rem;
+  font-size: 17px;
+  font-weight: 500;
+  border-radius: 8px;
+  margin-top: 0.8rem;
+}
+
+.login-link {
+  text-align: center;
+  margin-top: 1rem;
+  color: #444;
+
+  a {
+    color: #1976d2;
+    font-weight: 500;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}

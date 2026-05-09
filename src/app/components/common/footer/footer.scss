@@ -1,0 +1,19 @@
+.footer {
+  background-color: #c7c5cf; /* Light black / dark gray */
+  color: whitesmoke;
+  font-size: 0.9rem;
+
+  p {
+    margin: 0;
+  }
+
+  a {
+    color: #ccc;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  a:hover {
+    color: #fff;
+  }
+}
