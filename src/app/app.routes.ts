@@ -4,7 +4,7 @@ export const routes: Routes = [
   {
     path: '',
     loadComponent: () =>
-      import('./components/common/home/home').then((m) => m.Home),
+      import('./components/home/home').then((m) => m.Home),
   },
   {
     path: 'login',
@@ -29,7 +29,7 @@ export const routes: Routes = [
   {
     path: 'vision',
     loadComponent: () =>
-      import('./components/common/our-vision/our-vision').then((m) => m.OurVision),
+      import('./components/our-vision/our-vision').then((m) => m.OurVision),
   },
   {
     path: 'clients',
