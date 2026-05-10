@@ -51,6 +51,7 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./components/consultation/consultation').then((m) => m.Consultation),
   },
+  
   {
     path: '**',
     loadComponent: () =>
