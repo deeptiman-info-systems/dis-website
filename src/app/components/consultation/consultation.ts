@@ -2,7 +2,7 @@ import { DatePipe } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 
 @Component({
-  selector: 'consultation',
+  selector: 'app-consultation',
   imports: [DatePipe],
   templateUrl: './consultation.html',
   styleUrl: './consultation.scss',

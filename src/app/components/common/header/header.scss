@@ -265,20 +265,35 @@ NAV LINKS
 }
 
 
-/* ACTIVE */
+/* ACTIVE LINK */
 
 .nav-link.active{
 
-  background: linear-gradient(135deg, #2f2f2f, #1f1f1f);
+  color: #000 !important;
 
-  color: #fff !important;
+  background: rgba(0,0,0,0.04);
 
-  box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
 }
 
-.nav-link.active::before,
+
+/* ACTIVE UNDERLINE */
+
 .nav-link.active::after{
-  display: none;
+
+  width: 55%;
+
+  background: #000;
+}
+
+
+/* ACTIVE GLASS EFFECT */
+
+.nav-link.active::before{
+
+  opacity: 1;
+
+  transform: scale(1);
 }
 
 
