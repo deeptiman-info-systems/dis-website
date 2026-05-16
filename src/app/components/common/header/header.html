@@ -2,22 +2,22 @@
 TOP BAR
 =================================== -->
 
-<!-- <div class="top-bar py-2">
+<div class="top-bar py-2">
 
   <div class="container d-flex justify-content-between align-items-center flex-wrap">
 
     <div class="text-muted">
-      
+      Welcome to Deeptimaan Info Systems
     </div>
 
     <div class="d-flex gap-3">
 
       <a href="#" class="social-link">
-        <i class="bi bi-facebook"></i>
+        <i class="bi bi-linkedin"></i>
       </a>
 
       <a href="#" class="social-link">
-        <i class="bi bi-linkedin"></i>
+        <i class="bi bi-facebook"></i>
       </a>
 
       <a href="#" class="social-link">
@@ -28,7 +28,8 @@ TOP BAR
 
   </div>
 
-</div> -->
+</div>
+
 
 
 <!-- ===================================
@@ -39,7 +40,9 @@ NAVBAR
 
   <div class="container">
 
-    <!-- LOGO -->
+    <!-- ===================================
+    LOGO
+    =================================== -->
 
     <a class="dis-logo text-decoration-none" routerLink="/">
 
@@ -70,7 +73,9 @@ NAVBAR
     </a>
 
 
-    <!-- MOBILE TOGGLER -->
+    <!-- ===================================
+    MOBILE TOGGLER
+    =================================== -->
 
     <button
       class="navbar-toggler border-0 shadow-none"
@@ -86,11 +91,15 @@ NAVBAR
     </button>
 
 
-    <!-- NAV ITEMS -->
+
+    <!-- ===================================
+    NAV ITEMS
+    =================================== -->
 
     <div class="collapse navbar-collapse" id="mainNavbar">
 
       <ul class="navbar-nav ms-auto align-items-lg-center">
+
 
         <!-- HOME -->
 
@@ -109,71 +118,83 @@ NAVBAR
         </li>
 
 
-        <!-- ABOUT US DROPDOWN -->
-<!-- ABOUT US DROPDOWN -->
 
-<li class="nav-item dropdown">
+        <!-- ABOUT -->
 
-  <a
-    class="nav-link dropdown-toggle"
-    href="#"
-    role="button"
-    data-bs-toggle="dropdown"
-    aria-expanded="false">
+        <li class="nav-item dropdown">
 
-    About Us
+          <a
+            class="nav-link dropdown-toggle"
+            role="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false">
 
-  </a>
+            About Us
 
-  <ul class="dropdown-menu custom-dropdown">
+          </a>
 
-    <li>
-      <a
-        class="dropdown-item"
-        routerLink="about-us"
-        routerLinkActive="active">
+          <ul class="dropdown-menu custom-dropdown">
 
-        Our Company
+            <li>
 
-      </a>
-    </li>
+              <a
+                class="dropdown-item"
+                routerLink="/about-us"
+                routerLinkActive="active"
+                [routerLinkActiveOptions]="{ exact: true }">
 
-    <li>
-      <a
-        class="dropdown-item"
-        routerLink="/vision"
-        routerLinkActive="active">
+                Our Company
 
-        Mission & Vision
+              </a>
 
-      </a>
-    </li>
+            </li>
 
-    <li>
-      <a
-        class="dropdown-item"
-        routerLink="/careers"
-        routerLinkActive="active">
+            <li>
 
-        Careers
+              <a
+                class="dropdown-item"
+                routerLink="/vision"
+                routerLinkActive="active"
+                [routerLinkActiveOptions]="{ exact: true }">
 
-      </a>
-    </li>
+                Mission & Vision
 
-    <li>
-      <a
-        class="dropdown-item"
-        routerLink="/testimonials"
-        routerLinkActive="active">
+              </a>
 
-        Client Testimonials
+            </li>
 
-      </a>
-    </li>
+            <li>
 
-  </ul>
+              <a
+                class="dropdown-item"
+                routerLink="/careers"
+                routerLinkActive="active"
+                [routerLinkActiveOptions]="{ exact: true }">
 
-</li>
+                Careers
+
+              </a>
+
+            </li>
+
+            <li>
+
+              <a
+                class="dropdown-item"
+                routerLink="/testimonials"
+                routerLinkActive="active"
+                [routerLinkActiveOptions]="{ exact: true }">
+
+                Client Testimonials
+
+              </a>
+
+            </li>
+
+          </ul>
+
+        </li>
+
 
 
         <!-- SERVICES -->
@@ -183,13 +204,15 @@ NAVBAR
           <a
             class="nav-link"
             routerLink="/services"
-            routerLinkActive="active">
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }">
 
             Services
 
           </a>
 
         </li>
+
 
 
         <!-- CLIENTS -->
@@ -199,13 +222,15 @@ NAVBAR
           <a
             class="nav-link"
             routerLink="/clients"
-            routerLinkActive="active">
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }">
 
             Clients
 
           </a>
 
         </li>
+
 
 
         <!-- CONTACT -->
@@ -215,13 +240,15 @@ NAVBAR
           <a
             class="nav-link"
             routerLink="/contact"
-            routerLinkActive="active">
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }">
 
             Contact
 
           </a>
 
         </li>
+
 
 
         <!-- BUTTON -->

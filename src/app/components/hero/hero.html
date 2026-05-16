@@ -49,14 +49,9 @@
         </div>
 
         <h3 class="animated-text-slider">
-
-          <span>Helping Organizations Build High-Performance Digital Teams</span>
-
-          <span>Delivering Expert IT Staffing & Consulting Solutions</span>
-
-          <span>Transforming Businesses Through Technology Innovation</span>
-
-          <span>Building Scalable Enterprise Software Solutions</span>
+          @for(txt of sliderTexts; track txt) {
+            <span>{{ txt }}</span>
+          }
 
         </h3>
 
