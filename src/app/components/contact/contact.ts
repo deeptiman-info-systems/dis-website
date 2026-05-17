@@ -1,12 +1,13 @@
 
 import { Component } from '@angular/core';
-import { FormBuilder, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatCardModule } from "@angular/material/card";
 import { AppConstants } from '../common/constants/app-constants.const';
+import { HttpClient } from '@angular/common/http';
 
 
 
@@ -20,6 +21,7 @@ standalone: true,
     MatButtonModule,
     MatIconModule,
     MatCardModule,
+    FormsModule
     
 ],
   templateUrl: './contact.html',
@@ -27,23 +29,44 @@ standalone: true,
 })
 export class Contact {
 
-  contactForm: any;
   constants = AppConstants;
+  constructor(private http: HttpClient) {}
 
-  constructor(private fb: FormBuilder) {
-    this.contactForm = this.fb.group({
-      name: ['', Validators.required],
-      email: ['', [Validators.required, Validators.email]],
-      phone: [''],
-      message: ['', Validators.required]
+  contact = {
+    full_name: '',
+    email: '',
+    mobile: '',
+    whatsapp: '',
+    country: '',
+    company_name: '',
+    service: '',
+    message: ''
+  };
+
+  submitForm(event: any) {
+
+    event.preventDefault();
+
+      this.http.post(
+      this.constants.CONTACT_FORM_URI,
+      this.contact
+    ).subscribe((response: any) => {
+
+      alert(response.message);
+
+      this.contact = {
+        full_name: '',
+        email: '',
+        mobile: '',
+        whatsapp: '',
+        country: '',
+        company_name: '',
+        service: '',
+        message: ''
+      };
+
     });
+
   }
 
-  onSubmit() {
-    if (this.contactForm.valid) {
-      console.log(this.contactForm.value);
-      alert('Thank you for contacting us!');
-      this.contactForm.reset();
-    }
-  }
 }

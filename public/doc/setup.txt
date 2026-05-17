@@ -1,0 +1,67 @@
+-- create contact table --
+
+CREATE TABLE contacts (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    full_name VARCHAR(100),
+    email VARCHAR(100),
+    mobile VARCHAR(20),
+    whatsapp VARCHAR(20),
+    country VARCHAR(100),
+    company_name VARCHAR(150),
+    service VARCHAR(100),
+    message TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+
+
+import { HttpClient } from '@angular/common/http';
+import { Component } from '@angular/core';
+
+@Component({
+  selector: 'app-contact',
+  templateUrl: './contact.component.html'
+})
+export class ContactComponent {
+
+  constructor(private http: HttpClient) {}
+
+  contact = {
+    full_name: '',
+    email: '',
+    mobile: '',
+    whatsapp: '',
+    country: '',
+    company_name: '',
+    service: '',
+    message: ''
+  };
+
+  submitForm(event: any) {
+
+    event.preventDefault();
+
+    this.http.post(
+      'https://yourdomain.com/save-contact.php',
+      this.contact
+    ).subscribe((response: any) => {
+
+      alert(response.message);
+
+      this.contact = {
+        full_name: '',
+        email: '',
+        mobile: '',
+        whatsapp: '',
+        country: '',
+        company_name: '',
+        service: '',
+        message: ''
+      };
+
+    });
+
+  }
+
+}
+

@@ -52,6 +52,8 @@
 
           <div class="contact-info-list">
 
+            <!-- EMAIL -->
+
             <div class="contact-info-item">
 
               <div class="contact-icon blue-gradient"></div>
@@ -66,6 +68,8 @@
 
             </div>
 
+            <!-- PHONE -->
+
             <div class="contact-info-item">
 
               <div class="contact-icon purple-gradient"></div>
@@ -74,11 +78,13 @@
 
                 <h4>Phone Number</h4>
 
-                <span>{{ constants.MOBILE_NUMBER}}</span>
+                <span>{{ constants.MOBILE_NUMBER }}</span>
 
               </div>
 
             </div>
+
+            <!-- LOCATION -->
 
             <div class="contact-info-item">
 
@@ -106,9 +112,11 @@
 
         <div class="contact-form-card">
 
-          <form>
+          <!-- FORM START -->
 
-            <!-- NAME -->
+          <form (submit)="submitForm($event)">
+
+            <!-- FULL NAME -->
 
             <div class="form-group horizontal">
 
@@ -118,7 +126,10 @@
 
               <input
                 type="text"
+                name="full_name"
+                [(ngModel)]="contact.full_name"
                 placeholder="Enter your full name"
+                required
               >
 
             </div>
@@ -133,7 +144,61 @@
 
               <input
                 type="email"
+                name="email"
+                [(ngModel)]="contact.email"
                 placeholder="Enter your email address"
+                required
+              >
+
+            </div>
+
+            <!-- MOBILE -->
+
+            <div class="form-group horizontal">
+
+              <label>
+                Mobile Number
+              </label>
+
+              <input
+                type="text"
+                name="mobile"
+                [(ngModel)]="contact.mobile"
+                placeholder="Enter your mobile number"
+              >
+
+            </div>
+
+            <!-- WHATSAPP -->
+
+            <div class="form-group horizontal">
+
+              <label>
+                WhatsApp Number
+              </label>
+
+              <input
+                type="text"
+                name="whatsapp"
+                [(ngModel)]="contact.whatsapp"
+                placeholder="Enter your WhatsApp number"
+              >
+
+            </div>
+
+            <!-- COUNTRY -->
+
+            <div class="form-group horizontal">
+
+              <label>
+                Country
+              </label>
+
+              <input
+                type="text"
+                name="country"
+                [(ngModel)]="contact.country"
+                placeholder="Enter your country"
               >
 
             </div>
@@ -148,6 +213,8 @@
 
               <input
                 type="text"
+                name="company_name"
+                [(ngModel)]="contact.company_name"
                 placeholder="Enter company name"
               >
 
@@ -161,21 +228,24 @@
                 Service
               </label>
 
-              <select>
+              <select
+                name="service"
+                [(ngModel)]="contact.service"
+              >
 
-                <option>
+                <option value="">
                   Select Service
                 </option>
 
-                <option>
+                <option value="IT Staffing">
                   IT Staffing
                 </option>
 
-                <option>
+                <option value="Technology Consulting">
                   Technology Consulting
                 </option>
 
-                <option>
+                <option value="Software Development">
                   Software Development
                 </option>
 
@@ -193,6 +263,8 @@
 
               <textarea
                 rows="6"
+                name="message"
+                [(ngModel)]="contact.message"
                 placeholder="Tell us about your project or business requirement"
               ></textarea>
 
@@ -208,6 +280,8 @@
             </button>
 
           </form>
+
+          <!-- FORM END -->
 
         </div>
 
