@@ -1,8 +1,70 @@
 <section id="contact" class="contact-section">
 
+  <!-- ===================================================== -->
+  <!-- BEAUTIFUL ALERT -->
+  <!-- ===================================================== -->
+
+  @if(alert.show){
+
+    <div
+      class="custom-alert"
+      [ngClass]="{
+        'success-alert': alert.type === 'success',
+        'error-alert': alert.type === 'error'
+      }"
+    >
+
+      <div class="alert-content">
+
+        <!-- ICON -->
+
+        <div class="alert-icon">
+
+          @if(alert.type === 'success'){
+            <i class="fa-solid fa-circle-check"></i>
+          }
+
+          @if(alert.type === 'error'){
+            <i class="fa-solid fa-circle-exclamation"></i>
+          }
+
+        </div>
+
+        <!-- TEXT -->
+
+        <div class="alert-text">
+
+          <h4>
+            {{ alert.title }}
+          </h4>
+
+          <p>
+            {{ alert.message }}
+          </p>
+
+        </div>
+
+        <!-- CLOSE -->
+
+        <button
+          type="button"
+          class="alert-close"
+          (click)="closeAlert()"
+        >
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+
+      </div>
+
+    </div>
+
+  }
+
   <div class="container">
 
+    <!-- ===================================================== -->
     <!-- HEADER -->
+    <!-- ===================================================== -->
 
     <div class="contact-header">
 
@@ -23,11 +85,15 @@
 
     </div>
 
+    <!-- ===================================================== -->
     <!-- CONTACT CONTENT -->
+    <!-- ===================================================== -->
 
     <div class="row g-5 align-items-stretch">
 
+      <!-- ===================================================== -->
       <!-- LEFT SIDE -->
+      <!-- ===================================================== -->
 
       <div class="col-lg-5">
 
@@ -48,7 +114,7 @@
             achieve sustainable growth.
           </p>
 
-          <!-- INFO ITEMS -->
+          <!-- INFO LIST -->
 
           <div class="contact-info-list">
 
@@ -106,17 +172,26 @@
 
       </div>
 
+      <!-- ===================================================== -->
       <!-- RIGHT SIDE -->
+      <!-- ===================================================== -->
 
       <div class="col-lg-7">
 
         <div class="contact-form-card">
 
-          <!-- FORM START -->
+          <!-- ===================================================== -->
+          <!-- FORM -->
+          <!-- ===================================================== -->
 
-          <form (submit)="submitForm($event)">
+          <form
+            #contactForm="ngForm"
+            (ngSubmit)="submitForm(contactForm)"
+          >
 
+            <!-- ===================================================== -->
             <!-- FULL NAME -->
+            <!-- ===================================================== -->
 
             <div class="form-group horizontal">
 
@@ -124,17 +199,51 @@
                 Full Name
               </label>
 
-              <input
-                type="text"
-                name="full_name"
-                [(ngModel)]="contact.full_name"
-                placeholder="Enter your full name"
-                required
-              >
+              <div class="input-wrapper">
+
+                <div class="input-error-row">
+
+                  <input
+                    type="text"
+                    name="full_name"
+                    [(ngModel)]="contact.full_name"
+                    #fullName="ngModel"
+                    placeholder="Enter your full name"
+                    required
+                    minlength="3"
+                    maxlength="50"
+                    pattern="^[a-zA-Z ]+$"
+                  >
+
+                  @if(fullName.invalid && (fullName.touched || contactForm.submitted)){
+
+                    <small class="error">
+
+                      @if(fullName.errors?.['required']){
+                        Full name required
+                      }
+
+                      @if(fullName.errors?.['minlength']){
+                        Min 3 chars
+                      }
+
+                      @if(fullName.errors?.['pattern']){
+                        Invalid name
+                      }
+
+                    </small>
+
+                  }
+
+                </div>
+
+              </div>
 
             </div>
 
+            <!-- ===================================================== -->
             <!-- EMAIL -->
+            <!-- ===================================================== -->
 
             <div class="form-group horizontal">
 
@@ -142,17 +251,45 @@
                 Email Address
               </label>
 
-              <input
-                type="email"
-                name="email"
-                [(ngModel)]="contact.email"
-                placeholder="Enter your email address"
-                required
-              >
+              <div class="input-wrapper">
+
+                <div class="input-error-row">
+
+                  <input
+                    type="email"
+                    name="email"
+                    [(ngModel)]="contact.email"
+                    #email="ngModel"
+                    placeholder="Enter your email address"
+                    required
+                    email
+                  >
+
+                  @if(email.invalid && (email.touched || contactForm.submitted)){
+
+                    <small class="error">
+
+                      @if(email.errors?.['required']){
+                        Email required
+                      }
+
+                      @if(email.errors?.['email']){
+                        Invalid email
+                      }
+
+                    </small>
+
+                  }
+
+                </div>
+
+              </div>
 
             </div>
 
+            <!-- ===================================================== -->
             <!-- MOBILE -->
+            <!-- ===================================================== -->
 
             <div class="form-group horizontal">
 
@@ -160,16 +297,45 @@
                 Mobile Number
               </label>
 
-              <input
-                type="text"
-                name="mobile"
-                [(ngModel)]="contact.mobile"
-                placeholder="Enter your mobile number"
-              >
+              <div class="input-wrapper">
+
+                <div class="input-error-row">
+
+                  <input
+                    type="text"
+                    name="mobile"
+                    [(ngModel)]="contact.mobile"
+                    #mobile="ngModel"
+                    placeholder="Enter your mobile number"
+                    required
+                    pattern="^[0-9]{10}$"
+                  >
+
+                  @if(mobile.invalid && (mobile.touched || contactForm.submitted)){
+
+                    <small class="error">
+
+                      @if(mobile.errors?.['required']){
+                        Mobile required
+                      }
+
+                      @if(mobile.errors?.['pattern']){
+                        Invalid number
+                      }
+
+                    </small>
+
+                  }
+
+                </div>
+
+              </div>
 
             </div>
 
+            <!-- ===================================================== -->
             <!-- WHATSAPP -->
+            <!-- ===================================================== -->
 
             <div class="form-group horizontal">
 
@@ -177,16 +343,45 @@
                 WhatsApp Number
               </label>
 
-              <input
-                type="text"
-                name="whatsapp"
-                [(ngModel)]="contact.whatsapp"
-                placeholder="Enter your WhatsApp number"
-              >
+              <div class="input-wrapper">
+
+                <div class="input-error-row">
+
+                  <input
+                    type="text"
+                    name="whatsapp"
+                    [(ngModel)]="contact.whatsapp"
+                    #whatsapp="ngModel"
+                    placeholder="Enter your WhatsApp number"
+                    required
+                    pattern="^[0-9]{10}$"
+                  >
+
+                  @if(whatsapp.invalid && (whatsapp.touched || contactForm.submitted)){
+
+                    <small class="error">
+
+                      @if(whatsapp.errors?.['required']){
+                        WhatsApp required
+                      }
+
+                      @if(whatsapp.errors?.['pattern']){
+                        Invalid number
+                      }
+
+                    </small>
+
+                  }
+
+                </div>
+
+              </div>
 
             </div>
 
+            <!-- ===================================================== -->
             <!-- COUNTRY -->
+            <!-- ===================================================== -->
 
             <div class="form-group horizontal">
 
@@ -194,16 +389,46 @@
                 Country
               </label>
 
-              <input
-                type="text"
-                name="country"
-                [(ngModel)]="contact.country"
-                placeholder="Enter your country"
-              >
+              <div class="input-wrapper">
+
+                <div class="input-error-row">
+
+                  <input
+                    type="text"
+                    name="country"
+                    [(ngModel)]="contact.country"
+                    #country="ngModel"
+                    placeholder="Enter your country"
+                    required
+                    minlength="2"
+                    pattern="^[a-zA-Z ]+$"
+                  >
+
+                  @if(country.invalid && (country.touched || contactForm.submitted)){
+
+                    <small class="error">
+
+                      @if(country.errors?.['required']){
+                        Country required
+                      }
+
+                      @if(country.errors?.['pattern']){
+                        Invalid country
+                      }
+
+                    </small>
+
+                  }
+
+                </div>
+
+              </div>
 
             </div>
 
+            <!-- ===================================================== -->
             <!-- COMPANY -->
+            <!-- ===================================================== -->
 
             <div class="form-group horizontal">
 
@@ -211,16 +436,46 @@
                 Company Name
               </label>
 
-              <input
-                type="text"
-                name="company_name"
-                [(ngModel)]="contact.company_name"
-                placeholder="Enter company name"
-              >
+              <div class="input-wrapper">
+
+                <div class="input-error-row">
+
+                  <input
+                    type="text"
+                    name="company_name"
+                    [(ngModel)]="contact.company_name"
+                    #company="ngModel"
+                    placeholder="Enter company name"
+                    required
+                    minlength="2"
+                    maxlength="100"
+                  >
+
+                  @if(company.invalid && (company.touched || contactForm.submitted)){
+
+                    <small class="error">
+
+                      @if(company.errors?.['required']){
+                        Company required
+                      }
+
+                      @if(company.errors?.['minlength']){
+                        Min 2 chars
+                      }
+
+                    </small>
+
+                  }
+
+                </div>
+
+              </div>
 
             </div>
 
+            <!-- ===================================================== -->
             <!-- SERVICE -->
+            <!-- ===================================================== -->
 
             <div class="form-group horizontal">
 
@@ -228,32 +483,56 @@
                 Service
               </label>
 
-              <select
-                name="service"
-                [(ngModel)]="contact.service"
-              >
+              <div class="input-wrapper">
 
-                <option value="">
-                  Select Service
-                </option>
+                <div class="input-error-row">
 
-                <option value="IT Staffing">
-                  IT Staffing
-                </option>
+                  <select
+                    name="service"
+                    [(ngModel)]="contact.service"
+                    #service="ngModel"
+                    required
+                  >
 
-                <option value="Technology Consulting">
-                  Technology Consulting
-                </option>
+                    <option value="">
+                      Select Service
+                    </option>
 
-                <option value="Software Development">
-                  Software Development
-                </option>
+                    <option value="IT Staffing">
+                      IT Staffing
+                    </option>
 
-              </select>
+                    <option value="Technology Consulting">
+                      Technology Consulting
+                    </option>
+
+                    <option value="Software Development">
+                      Software Development
+                    </option>
+
+                  </select>
+
+                  @if(service.invalid && (service.touched || contactForm.submitted)){
+
+                    <small class="error">
+
+                      @if(service.errors?.['required']){
+                        Select service
+                      }
+
+                    </small>
+
+                  }
+
+                </div>
+
+              </div>
 
             </div>
 
+            <!-- ===================================================== -->
             <!-- MESSAGE -->
+            <!-- ===================================================== -->
 
             <div class="form-group horizontal textarea-group">
 
@@ -261,27 +540,80 @@
                 Message
               </label>
 
-              <textarea
-                rows="6"
-                name="message"
-                [(ngModel)]="contact.message"
-                placeholder="Tell us about your project or business requirement"
-              ></textarea>
+              <div class="input-wrapper">
+
+                <div class="input-error-row">
+
+                  <textarea
+                    rows="6"
+                    name="message"
+                    [(ngModel)]="contact.message"
+                    #message="ngModel"
+                    placeholder="Tell us about your project or business requirement"
+                    required
+                    minlength="10"
+                    maxlength="500"
+                  ></textarea>
+
+                  @if(message.invalid && (message.touched || contactForm.submitted)){
+
+                    <small class="error">
+
+                      @if(message.errors?.['required']){
+                        Message required
+                      }
+
+                      @if(message.errors?.['minlength']){
+                        Min 10 chars
+                      }
+
+                      @if(message.errors?.['maxlength']){
+                        Max 500 chars
+                      }
+
+                    </small>
+
+                  }
+
+                </div>
+
+              </div>
 
             </div>
 
+            <!-- ===================================================== -->
             <!-- BUTTON -->
+            <!-- ===================================================== -->
 
             <button
               type="submit"
               class="contact-btn"
+              [disabled]="isSubmitting"
             >
-              Send Message
+
+              @if(!isSubmitting){
+
+                <span>
+                  Send Message
+                </span>
+
+              }
+
+              @if(isSubmitting){
+
+                <span>
+
+                  <i class="fa-solid fa-spinner fa-spin"></i>
+
+                  Sending...
+
+                </span>
+
+              }
+
             </button>
 
           </form>
-
-          <!-- FORM END -->
 
         </div>
 
