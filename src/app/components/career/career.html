@@ -1,63 +1,99 @@
+<!-- ========================================================= -->
+<!-- CAREERS SECTION -->
+<!-- ========================================================= -->
+
 <section id="careers" class="careers-section">
+
+  <!-- ========================================================= -->
+  <!-- MAIN CONTAINER -->
+  <!-- ========================================================= -->
 
   <div class="container">
 
-    <!-- HEADER -->
+    <!-- ========================================================= -->
+    <!-- HEADER SECTION -->
+    <!-- ========================================================= -->
 
     <div class="careers-header">
+
+      <!-- SMALL TOP BADGE -->
 
       <span class="careers-badge">
         CAREERS
       </span>
 
+      <!-- MAIN TITLE -->
+
       <h2 class="careers-title">
+
         Build Your Future With
-        <span>Deeptimaan Info Systems</span>
+
+        <span>
+          Deeptimaan Info Systems
+        </span>
+
       </h2>
 
+      <!-- SUBTITLE -->
+
       <p class="careers-subtitle">
+
         Join a passionate technology team focused on innovation,
         collaboration and delivering impactful digital solutions
         for startups and enterprises worldwide.
+
       </p>
 
     </div>
 
-    <!-- CONTENT -->
+    <!-- ========================================================= -->
+    <!-- MAIN CONTENT ROW -->
+    <!-- ========================================================= -->
 
     <div class="row g-5 align-items-center">
 
-      <!-- LEFT SIDE -->
+      <!-- ========================================================= -->
+      <!-- LEFT COLUMN -->
+      <!-- ========================================================= -->
 
       <div class="col-lg-6">
 
+        <!-- CAREER CONTENT -->
+
         <div class="career-content">
+
+          <!-- LEFT TITLE -->
 
           <h3>
             Grow Your Career With Innovation & Excellence
           </h3>
 
+          <!-- DESCRIPTION -->
+
           <p>
+
             At Deeptimaan Info Systems, we believe talented people
-            build extraordinary technology solutions. We provide an
-            environment where professionals can learn, innovate and
-            contribute to meaningful projects that create business
-            impact across industries.
+            build extraordinary technology solutions.
+
           </p>
 
-          <p>
-            We encourage continuous learning, teamwork and technical
-            excellence through modern technologies, agile development
-            and collaborative problem-solving culture.
-          </p>
-
-          <!-- BENEFITS -->
+          <!-- ========================================================= -->
+          <!-- BENEFITS SECTION -->
+          <!-- ========================================================= -->
 
           <div class="career-benefits">
 
+            <!-- ========================================================= -->
+            <!-- BENEFIT ITEM 1 -->
+            <!-- ========================================================= -->
+
             <div class="benefit-item">
 
+              <!-- ICON -->
+
               <div class="benefit-icon blue-gradient"></div>
+
+              <!-- TEXT -->
 
               <div>
 
@@ -66,17 +102,24 @@
                 </h4>
 
                 <p>
-                  Gain experience working on modern technologies,
-                  scalable applications and enterprise solutions.
+                  Gain experience working on modern technologies.
                 </p>
 
               </div>
 
             </div>
 
+            <!-- ========================================================= -->
+            <!-- BENEFIT ITEM 2 -->
+            <!-- ========================================================= -->
+
             <div class="benefit-item">
 
+              <!-- ICON -->
+
               <div class="benefit-icon purple-gradient"></div>
+
+              <!-- TEXT -->
 
               <div>
 
@@ -85,27 +128,7 @@
                 </h4>
 
                 <p>
-                  Work alongside talented professionals in a culture
-                  focused on innovation and growth.
-                </p>
-
-              </div>
-
-            </div>
-
-            <div class="benefit-item">
-
-              <div class="benefit-icon cyan-gradient"></div>
-
-              <div>
-
-                <h4>
-                  Flexible Opportunities
-                </h4>
-
-                <p>
-                  Explore flexible roles designed for learning,
-                  creativity and long-term career success.
+                  Work with talented professionals.
                 </p>
 
               </div>
@@ -118,146 +141,356 @@
 
       </div>
 
-      <!-- RIGHT SIDE -->
+      <!-- ========================================================= -->
+      <!-- RIGHT COLUMN -->
+      <!-- ========================================================= -->
 
       <div class="col-lg-6">
 
+        <!-- ========================================================= -->
+        <!-- FORM CARD -->
+        <!-- ========================================================= -->
+
         <div class="career-form-card">
+
+          <!-- FORM LABEL -->
 
           <span class="career-form-label">
             APPLY NOW
           </span>
 
+          <!-- FORM TITLE -->
+
           <h3>
             Submit Your Application
           </h3>
 
+          <!-- FORM SUBTITLE -->
+
           <p>
             Fill out the form below and upload your resume.
-            Our recruitment team will get in touch with you
-            regarding suitable opportunities.
           </p>
 
-          <!-- FORM -->
+          <!-- ========================================================= -->
+          <!-- REACTIVE FORM -->
+          <!-- ========================================================= -->
 
-          <form>
+          <form
 
-            <!-- NAME -->
+            [formGroup]="careerForm"
+
+            (ngSubmit)="submitCareerForm()"
+
+            enctype="multipart/form-data"
+
+          >
+
+            <!-- ========================================================= -->
+            <!-- FULL NAME FIELD -->
+            <!-- ========================================================= -->
 
             <div class="form-group">
+
+              <!-- LABEL -->
 
               <label>
                 Full Name
               </label>
 
+              <!-- INPUT -->
+
               <input
+
                 type="text"
+
                 placeholder="Enter your full name"
+
+                formControlName="full_name"
+
               >
+
+              <!-- ========================================================= -->
+              <!-- FULL NAME VALIDATION -->
+              <!-- ========================================================= -->
+
+              @if (
+
+                careerForm.get('full_name')?.touched &&
+
+                careerForm.get('full_name')?.invalid
+
+              ) {
+
+                <div class="error-message">
+
+                  <!-- REQUIRED ERROR -->
+
+                  @if (
+
+                    careerForm.get('full_name')?.errors?.['required']
+
+                  ) {
+
+                    <span>
+                      Full name is required
+                    </span>
+
+                  }
+
+                  <!-- MIN LENGTH ERROR -->
+
+                  @if (
+
+                    careerForm.get('full_name')?.errors?.['minlength']
+
+                  ) {
+
+                    <span>
+                      Minimum 3 characters required
+                    </span>
+
+                  }
+
+                </div>
+
+              }
 
             </div>
 
-            <!-- EMAIL -->
+            <!-- ========================================================= -->
+            <!-- EMAIL FIELD -->
+            <!-- ========================================================= -->
 
             <div class="form-group">
+
+              <!-- LABEL -->
 
               <label>
                 Email Address
               </label>
 
+              <!-- INPUT -->
+
               <input
+
                 type="email"
+
                 placeholder="Enter your email address"
+
+                formControlName="email"
+
               >
+
+              <!-- ========================================================= -->
+              <!-- EMAIL VALIDATION -->
+              <!-- ========================================================= -->
+
+              @if (
+
+                careerForm.get('email')?.touched &&
+
+                careerForm.get('email')?.invalid
+
+              ) {
+
+                <div class="error-message">
+
+                  <!-- REQUIRED ERROR -->
+
+                  @if (
+
+                    careerForm.get('email')?.errors?.['required']
+
+                  ) {
+
+                    <span>
+                      Email is required
+                    </span>
+
+                  }
+
+                  <!-- INVALID EMAIL ERROR -->
+
+                  @if (
+
+                    careerForm.get('email')?.errors?.['email']
+
+                  ) {
+
+                    <span>
+                      Enter valid email address
+                    </span>
+
+                  }
+
+                </div>
+
+              }
 
             </div>
 
-            <!-- POSITION -->
+            <!-- ========================================================= -->
+            <!-- POSITION FIELD -->
+            <!-- ========================================================= -->
 
             <div class="form-group">
+
+              <!-- LABEL -->
 
               <label>
                 Position Applying For
               </label>
 
-              <select>
+              <!-- SELECT -->
 
-                <option>
+              <select formControlName="position">
+
+                <option value="">
                   Select Position
                 </option>
 
-                <option>
+                <option value="Frontend Developer">
                   Frontend Developer
                 </option>
 
-                <option>
+                <option value="Backend Developer">
                   Backend Developer
                 </option>
 
-                <option>
+                <option value="Full Stack Developer">
                   Full Stack Developer
                 </option>
 
-                <option>
+                <option value="UI/UX Designer">
                   UI/UX Designer
                 </option>
 
-                <option>
+                <option value="QA Engineer">
                   QA Engineer
                 </option>
 
-                <option>
+                <option value="DevOps Engineer">
                   DevOps Engineer
                 </option>
 
               </select>
 
+              <!-- VALIDATION -->
+
+              @if (
+
+                careerForm.get('position')?.touched &&
+
+                careerForm.get('position')?.invalid
+
+              ) {
+
+                <div class="error-message">
+
+                  Position is required
+
+                </div>
+
+              }
+
             </div>
 
-            <!-- EXPERIENCE -->
+            <!-- ========================================================= -->
+            <!-- EXPERIENCE FIELD -->
+            <!-- ========================================================= -->
 
             <div class="form-group">
+
+              <!-- LABEL -->
 
               <label>
                 Experience
               </label>
 
+              <!-- INPUT -->
+
               <input
+
                 type="text"
+
                 placeholder="Example: 3 Years"
+
+                formControlName="experience"
+
               >
+
+              <!-- VALIDATION -->
+
+              @if (
+
+                careerForm.get('experience')?.touched &&
+
+                careerForm.get('experience')?.invalid
+
+              ) {
+
+                <div class="error-message">
+
+                  Experience is required
+
+                </div>
+
+              }
 
             </div>
 
+            <!-- ========================================================= -->
             <!-- FILE UPLOAD -->
+            <!-- ========================================================= -->
 
             <div class="form-group">
+
+              <!-- LABEL -->
 
               <label>
                 Upload Resume
               </label>
 
+              <!-- FILE WRAPPER -->
+
               <div class="file-upload">
 
+                <!-- HIDDEN INPUT -->
+
                 <input
+
                   type="file"
+
                   id="resumeUpload"
+
                   hidden
+
+                  (change)="onFileSelected($event)"
+
                 >
 
+                <!-- CUSTOM FILE DESIGN -->
+
                 <label
+
                   for="resumeUpload"
+
                   class="upload-box"
+
                 >
+
+                  <!-- UPLOAD ICON -->
 
                   <span class="upload-icon">
                     ↑
                   </span>
 
+                  <!-- FILE TEXT -->
+
                   <div>
 
                     <h4>
-                      Upload Your Resume
+                      {{ selectedFileName || 'Upload Your Resume' }}
                     </h4>
 
                     <p>
@@ -270,30 +503,106 @@
 
               </div>
 
+              <!-- FILE ERROR -->
+
+              @if (fileError) {
+
+                <div class="error-message">
+
+                  {{ fileError }}
+
+                </div>
+
+              }
+
             </div>
 
-            <!-- MESSAGE -->
+            <!-- ========================================================= -->
+            <!-- COVER LETTER -->
+            <!-- ========================================================= -->
 
             <div class="form-group">
+
+              <!-- LABEL -->
 
               <label>
                 Cover Letter
               </label>
 
+              <!-- TEXTAREA -->
+
               <textarea
+
                 rows="5"
+
                 placeholder="Tell us about your skills and experience"
+
+                formControlName="cover_letter"
+
               ></textarea>
+
+              <!-- VALIDATION -->
+
+              @if (
+
+                careerForm.get('cover_letter')?.touched &&
+
+                careerForm.get('cover_letter')?.invalid
+
+              ) {
+
+                <div class="error-message">
+
+                  <!-- REQUIRED -->
+
+                  @if (
+
+                    careerForm.get('cover_letter')?.errors?.['required']
+
+                  ) {
+
+                    <span>
+                      Cover letter is required
+                    </span>
+
+                  }
+
+                  <!-- MIN LENGTH -->
+
+                  @if (
+
+                    careerForm.get('cover_letter')?.errors?.['minlength']
+
+                  ) {
+
+                    <span>
+                      Minimum 20 characters required
+                    </span>
+
+                  }
+
+                </div>
+
+              }
 
             </div>
 
-            <!-- BUTTON -->
+            <!-- ========================================================= -->
+            <!-- SUBMIT BUTTON -->
+            <!-- ========================================================= -->
 
             <button
+
               type="submit"
+
               class="career-btn"
+
+              [disabled]="careerForm.invalid || isSubmitting"
+
             >
-              Apply Now
+
+              {{ isSubmitting ? 'Submitting...' : 'Apply Now' }}
+
             </button>
 
           </form>

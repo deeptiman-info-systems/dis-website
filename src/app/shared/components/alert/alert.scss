@@ -1,0 +1,256 @@
+/* =========================================================
+   OVERLAY
+========================================================= */
+
+.popup-overlay {
+
+  position: fixed;
+
+  inset: 0;
+
+  width: 100%;
+
+  height: 100vh;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  padding: 20px;
+
+  z-index: 999999;
+
+  background: rgba(15,23,42,.58);
+
+  backdrop-filter: blur(8px);
+}
+
+/* =========================================================
+   POPUP CARD
+========================================================= */
+
+.popup-card {
+
+  position: relative;
+
+  width: 100%;
+
+  max-width: 430px;
+
+  padding: 42px 34px 34px;
+
+  overflow: hidden;
+
+  text-align: center;
+
+  border-radius: 32px;
+
+  background: rgba(255,255,255,.98);
+
+  animation: popupScale .35s ease forwards;
+
+  box-shadow:
+    0 20px 60px rgba(15,23,42,.18),
+    0 10px 30px rgba(15,23,42,.08);
+}
+
+/* =========================================================
+   TOP BORDER
+========================================================= */
+
+.popup-card.success::before,
+.popup-card.error::before {
+
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+
+  left: 0;
+
+  width: 100%;
+
+  height: 6px;
+}
+
+.popup-card.success::before {
+
+  background:
+    linear-gradient(
+      90deg,
+      #16a34a,
+      #22c55e
+    );
+}
+
+.popup-card.error::before {
+
+  background:
+    linear-gradient(
+      90deg,
+      #dc2626,
+      #ef4444
+    );
+}
+
+/* =========================================================
+   ICON
+========================================================= */
+
+.popup-icon {
+
+  width: 100px;
+
+  height: 100px;
+
+  margin: 0 auto 24px;
+
+  border-radius: 50%;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+}
+
+.popup-card.success .popup-icon {
+
+  background:
+    linear-gradient(
+      135deg,
+      #16a34a,
+      #22c55e
+    );
+}
+
+.popup-card.error .popup-icon {
+
+  background:
+    linear-gradient(
+      135deg,
+      #dc2626,
+      #ef4444
+    );
+}
+
+.popup-icon mat-icon {
+
+  color: white;
+
+  width: 54px !important;
+
+  height: 54px !important;
+
+  font-size: 54px !important;
+}
+
+/* =========================================================
+   CONTENT
+========================================================= */
+
+.popup-content h3 {
+
+  margin-bottom: 12px;
+
+  font-size: 2rem;
+
+  font-weight: 800;
+
+  color: #0f172a;
+}
+
+.popup-content p {
+
+  margin-bottom: 30px;
+
+  font-size: 15px;
+
+  line-height: 1.9;
+
+  color: #64748b;
+}
+
+/* =========================================================
+   BUTTON
+========================================================= */
+
+.popup-btn {
+
+  width: 100%;
+
+  height: 52px;
+
+  border: none !important;
+
+  color: white !important;
+
+  font-size: 15px !important;
+
+  font-weight: 700 !important;
+
+  border-radius: 16px !important;
+}
+
+.popup-btn.success {
+
+  background:
+    linear-gradient(
+      135deg,
+      #16a34a,
+      #22c55e
+    ) !important;
+}
+
+.popup-btn.error {
+
+  background:
+    linear-gradient(
+      135deg,
+      #dc2626,
+      #ef4444
+    ) !important;
+}
+
+/* =========================================================
+   CLOSE BUTTON
+========================================================= */
+
+.popup-close {
+
+  position: absolute !important;
+
+  top: 14px;
+
+  right: 14px;
+
+  color: #94a3b8 !important;
+}
+
+/* =========================================================
+   ANIMATION
+========================================================= */
+
+@keyframes popupScale {
+
+  0% {
+
+    opacity: 0;
+
+    transform:
+      scale(.75)
+      translateY(30px);
+  }
+
+  100% {
+
+    opacity: 1;
+
+    transform:
+      scale(1)
+      translateY(0);
+  }
+}

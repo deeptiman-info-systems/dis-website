@@ -1,0 +1,77 @@
+@if(alert.show){
+
+  <div class="popup-overlay">
+
+    <div
+      class="popup-card"
+      [ngClass]="alert.type"
+    >
+
+      <!-- CLOSE -->
+
+      <button
+        mat-icon-button
+        class="popup-close"
+        type="button"
+        (click)="closeAlert()"
+      >
+
+        <mat-icon>
+          close
+        </mat-icon>
+
+      </button>
+
+      <!-- ICON -->
+
+      <div class="popup-icon">
+
+        <mat-icon>
+
+          {{
+            alert.type === 'success'
+            ? 'check_circle'
+            : 'cancel'
+          }}
+
+        </mat-icon>
+
+      </div>
+
+      <!-- CONTENT -->
+
+      <div class="popup-content">
+
+        <h3>
+          {{ alert.title }}
+        </h3>
+
+        <p>
+          {{ alert.message }}
+        </p>
+
+      </div>
+
+      <!-- BUTTON -->
+
+      <button
+        mat-raised-button
+        class="popup-btn"
+        [ngClass]="alert.type"
+        type="button"
+        (click)="closeAlert()"
+      >
+
+        {{
+          alert.type === 'success'
+          ? 'Awesome!'
+          : 'Try Again'
+        }}
+
+      </button>
+
+    </div>
+
+  </div>
+
+}

@@ -26,88 +26,6 @@
     </div>
 
     <!-- =====================================================
-         PREMIUM CENTER POPUP
-    ===================================================== -->
-
-    @if(alert.show){
-
-      <div class="popup-overlay">
-
-        <div
-          class="popup-card"
-          [ngClass]="alert.type"
-        >
-
-          <!-- CLOSE -->
-
-          <button
-            mat-icon-button
-            class="popup-close"
-            type="button"
-            (click)="closeAlert()"
-          >
-
-            <mat-icon>
-              close
-            </mat-icon>
-
-          </button>
-
-          <!-- ICON -->
-
-          <div class="popup-icon">
-
-            <mat-icon>
-
-              {{
-                alert.type === 'success'
-                ? 'check_circle'
-                : 'cancel'
-              }}
-
-            </mat-icon>
-
-          </div>
-
-          <!-- CONTENT -->
-
-          <div class="popup-content">
-
-            <h3>
-              {{ alert.title }}
-            </h3>
-
-            <p>
-              {{ alert.message }}
-            </p>
-
-          </div>
-
-          <!-- BUTTON -->
-
-          <button
-            mat-raised-button
-            class="popup-btn"
-            [ngClass]="alert.type"
-            type="button"
-            (click)="closeAlert()"
-          >
-
-            {{
-              alert.type === 'success'
-              ? 'Awesome!'
-              : 'Try Again'
-            }}
-
-          </button>
-
-        </div>
-
-      </div>
-
-    }
-
-    <!-- =====================================================
          MAIN GRID
     ===================================================== -->
 
@@ -213,12 +131,18 @@
           Send Message
         </h2>
 
+        <!-- =================================================
+             CONTACT FORM
+        ================================================= -->
+
         <form
           #contactForm="ngForm"
           (ngSubmit)="submitForm(contactForm)"
         >
 
-          <!-- FULL NAME -->
+          <!-- =================================================
+               FULL NAME
+          ================================================= -->
 
           <mat-form-field
             appearance="outline"
@@ -251,7 +175,9 @@
 
           </mat-form-field>
 
-          <!-- EMAIL -->
+          <!-- =================================================
+               EMAIL
+          ================================================= -->
 
           <mat-form-field
             appearance="outline"
@@ -297,7 +223,9 @@
 
           </mat-form-field>
 
-          <!-- MOBILE -->
+          <!-- =================================================
+               MOBILE
+          ================================================= -->
 
           <mat-form-field
             appearance="outline"
@@ -343,7 +271,9 @@
 
           </mat-form-field>
 
-          <!-- WHATSAPP -->
+          <!-- =================================================
+               WHATSAPP
+          ================================================= -->
 
           <mat-form-field
             appearance="outline"
@@ -389,7 +319,9 @@
 
           </mat-form-field>
 
-          <!-- COUNTRY -->
+          <!-- =================================================
+               COUNTRY
+          ================================================= -->
 
           <mat-form-field
             appearance="outline"
@@ -422,7 +354,9 @@
 
           </mat-form-field>
 
-          <!-- COMPANY -->
+          <!-- =================================================
+               COMPANY NAME
+          ================================================= -->
 
           <mat-form-field
             appearance="outline"
@@ -455,9 +389,9 @@
 
           </mat-form-field>
 
-          <!-- =====================================================
-               PREMIUM MULTI SELECT DROPDOWN
-          ===================================================== -->
+          <!-- =================================================
+               PREMIUM MULTI SELECT
+          ================================================= -->
 
           <mat-form-field
             appearance="outline"
@@ -477,115 +411,38 @@
               panelClass="premium-dropdown-panel"
             >
 
-              <!-- IT STAFFING -->
+              <!-- =================================================
+                   LOOP SERVICES
+              ================================================= -->
 
-              <mat-option value="IT Staffing">
+              @for(
+                item of services;
+                track item.value
+              ){
 
-                <div class="simple-option">
+                <mat-option
+                  [value]="item.value"
+                >
 
-                  <div class="simple-option-content">
+                  <div class="simple-option">
 
-                    <span class="service-title">
-                      IT Staffing
-                    </span>
+                    <div class="simple-option-content">
 
-                    <small>
-                      Hire skilled IT professionals
-                    </small>
+                      <span class="service-title">
+                        {{ item.value }}
+                      </span>
 
-                  </div>
+                      <small>
+                        {{ item.description }}
+                      </small>
 
-                </div>
-
-              </mat-option>
-
-              <!-- CONSULTING -->
-
-              <mat-option value="Consulting">
-
-                <div class="simple-option">
-
-                  <div class="simple-option-content">
-
-                    <span class="service-title">
-                      Consulting
-                    </span>
-
-                    <small>
-                      Strategic business consulting
-                    </small>
+                    </div>
 
                   </div>
 
-                </div>
+                </mat-option>
 
-              </mat-option>
-
-              <!-- DEVELOPMENT -->
-
-              <mat-option value="Development">
-
-                <div class="simple-option">
-
-                  <div class="simple-option-content">
-
-                    <span class="service-title">
-                      Software Development
-                    </span>
-
-                    <small>
-                      Web & mobile application development
-                    </small>
-
-                  </div>
-
-                </div>
-
-              </mat-option>
-
-              <!-- CLOUD -->
-
-              <mat-option value="Cloud Solutions">
-
-                <div class="simple-option">
-
-                  <div class="simple-option-content">
-
-                    <span class="service-title">
-                      Cloud Solutions
-                    </span>
-
-                    <small>
-                      AWS, Azure & DevOps services
-                    </small>
-
-                  </div>
-
-                </div>
-
-              </mat-option>
-
-              <!-- AI -->
-
-              <mat-option value="AI & Automation">
-
-                <div class="simple-option">
-
-                  <div class="simple-option-content">
-
-                    <span class="service-title">
-                      AI & Automation
-                    </span>
-
-                    <small>
-                      AI powered business solutions
-                    </small>
-
-                  </div>
-
-                </div>
-
-              </mat-option>
+              }
 
             </mat-select>
 
@@ -602,7 +459,9 @@
 
           </mat-form-field>
 
-          <!-- MESSAGE -->
+          <!-- =================================================
+               MESSAGE
+          ================================================= -->
 
           <mat-form-field
             appearance="outline"
@@ -648,7 +507,9 @@
 
           </mat-form-field>
 
-          <!-- SUBMIT BUTTON -->
+          <!-- =================================================
+               SUBMIT BUTTON
+          ================================================= -->
 
           <button
             mat-raised-button

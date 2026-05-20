@@ -4,6 +4,11 @@
 
 ng build --configuration production
 
+
+# create a service
+
+ng generate service shared/services/alert
+
 ---sql-------
 
 CREATE TABLE CONSULTATION_INFO(

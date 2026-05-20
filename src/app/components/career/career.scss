@@ -398,6 +398,62 @@ body {
 }
 
 /* =========================================================
+   ERROR MESSAGE
+========================================================= */
+
+.error-message {
+
+  color: #ef4444 !important;
+
+  font-size: 13px;
+
+  font-weight: 600;
+
+  margin-top: 8px;
+
+  line-height: 1.5;
+}
+
+/* ERROR TEXT */
+
+.error-message span {
+
+  color: #ef4444 !important;
+
+  display: block;
+}
+
+/* =========================================================
+   INVALID INPUT
+========================================================= */
+
+input.ng-invalid.ng-touched,
+textarea.ng-invalid.ng-touched,
+select.ng-invalid.ng-touched {
+
+  border:
+    1px solid #ef4444 !important;
+
+  box-shadow:
+    0 0 0 4px rgba(239,68,68,.08);
+}
+
+/* =========================================================
+   VALID INPUT
+========================================================= */
+
+input.ng-valid.ng-touched,
+textarea.ng-valid.ng-touched,
+select.ng-valid.ng-touched {
+
+  border:
+    1px solid #22c55e !important;
+
+  box-shadow:
+    0 0 0 4px rgba(34,197,94,.08);
+}
+
+/* =========================================================
    FILE UPLOAD
 ========================================================= */
 
@@ -538,6 +594,17 @@ body {
 
   box-shadow:
     0 24px 45px rgba(37,99,235,.24);
+}
+
+/* DISABLED */
+
+.career-btn:disabled {
+
+  opacity: .7;
+
+  cursor: not-allowed;
+
+  transform: none;
 }
 
 /* =========================================================

@@ -23,6 +23,13 @@ import { MatCardModule } from '@angular/material/card';
 import { MatSelectModule } from '@angular/material/select';
 
 import { AppConstants } from '../common/constants/app-constants.const';
+import { AlertService } from '../../shared/services/alert-service';
+
+/* =========================================================
+   ALERT SERVICE
+========================================================= */
+
+
 
 @Component({
 
@@ -42,7 +49,8 @@ import { AppConstants } from '../common/constants/app-constants.const';
     MatButtonModule,
     MatIconModule,
     MatCardModule,
-    MatSelectModule
+    MatSelectModule,
+    
   ],
 
   templateUrl: './contact.html',
@@ -63,12 +71,6 @@ export class Contact {
   // =========================================================
 
   isSubmitting = false;
-
-  // =========================================================
-  // ALERT TIMER
-  // =========================================================
-
-  private alertTimeout: any;
 
   // =========================================================
   // SERVICES LIST
@@ -103,31 +105,6 @@ export class Contact {
   ];
 
   // =========================================================
-  // ALERT MODEL
-  // =========================================================
-
-  alert: {
-
-    show: boolean;
-
-    type: 'success' | 'error';
-
-    title: string;
-
-    message: string;
-
-  } = {
-
-    show: false,
-
-    type: 'success',
-
-    title: '',
-
-    message: ''
-  };
-
-  // =========================================================
   // CONTACT FORM MODEL
   // =========================================================
 
@@ -138,11 +115,15 @@ export class Contact {
   // =========================================================
 
   constructor(
-    private http: HttpClient
+
+    private http: HttpClient,
+
+    private alertService: AlertService
+
   ) {}
 
   // =========================================================
-  // EMPTY FORM
+  // EMPTY FORM MODEL
   // =========================================================
 
   private getEmptyForm() {
@@ -161,7 +142,6 @@ export class Contact {
 
       company_name: '',
 
-      // MULTI SELECT ARRAY
       services: [] as string[],
 
       message: ''
@@ -186,59 +166,6 @@ export class Contact {
   }
 
   // =========================================================
-  // SHOW ALERT POPUP
-  // =========================================================
-
-  showAlert(
-    type: 'success' | 'error',
-    title: string,
-    message: string
-  ): void {
-
-    // CLEAR EXISTING TIMER
-
-    if (this.alertTimeout) {
-
-      clearTimeout(this.alertTimeout);
-    }
-
-    // SHOW POPUP
-
-    this.alert = {
-
-      show: true,
-
-      type,
-
-      title,
-
-      message
-    };
-
-    // AUTO CLOSE AFTER 4 SECONDS
-
-    this.alertTimeout = setTimeout(() => {
-
-      this.closeAlert();
-
-    }, 4000);
-  }
-
-  // =========================================================
-  // CLOSE ALERT
-  // =========================================================
-
-  closeAlert(): void {
-
-    this.alert.show = false;
-
-    if (this.alertTimeout) {
-
-      clearTimeout(this.alertTimeout);
-    }
-  }
-
-  // =========================================================
   // SUBMIT FORM
   // =========================================================
 
@@ -253,7 +180,7 @@ export class Contact {
       this.contact.services.length === 0
     ) {
 
-      this.showAlert(
+      this.alertService.showAlert(
 
         'error',
 
@@ -272,7 +199,7 @@ export class Contact {
     this.isSubmitting = true;
 
     // =====================================================
-    // PREPARE PAYLOAD
+    // REQUEST PAYLOAD
     // =====================================================
 
     const payload = {
@@ -298,10 +225,13 @@ export class Contact {
     // DEBUG LOG
     // =====================================================
 
-    console.log('FINAL PAYLOAD => ', payload);
+    console.log(
+      'FINAL PAYLOAD => ',
+      payload
+    );
 
     // =====================================================
-    // HEADERS
+    // REQUEST HEADERS
     // =====================================================
 
     const headers = new HttpHeaders({
@@ -332,34 +262,46 @@ export class Contact {
     .subscribe({
 
       // ===================================================
-      // SUCCESS
+      // SUCCESS RESPONSE
       // ===================================================
 
       next: (response: any) => {
 
-        console.log('API SUCCESS => ', response);
+        console.log(
+          'API SUCCESS => ',
+          response
+        );
 
-        this.showAlert(
+        // ===============================================
+        // SUCCESS ALERT
+        // ===============================================
+
+        this.alertService.showAlert(
 
           'success',
 
           'Message Sent Successfully',
 
           response?.message ||
+
           'Thank you for contacting us. Our team will reach out shortly.'
         );
 
+        // ===============================================
         // RESET MODEL
+        // ===============================================
 
         this.contact = this.getEmptyForm();
 
+        // ===============================================
         // RESET FORM
+        // ===============================================
 
         form.resetForm();
       },
 
       // ===================================================
-      // ERROR
+      // ERROR RESPONSE
       // ===================================================
 
       error: (error) => {
@@ -369,17 +311,28 @@ export class Contact {
           error
         );
 
+        // ===============================================
+        // DEFAULT ERROR MESSAGE
+        // ===============================================
+
         let errorMessage =
           'Something went wrong. Please try again later.';
 
+        // ===============================================
         // BACKEND ERROR MESSAGE
+        // ===============================================
 
         if (error?.error?.message) {
 
-          errorMessage = error.error.message;
+          errorMessage =
+            error.error.message;
         }
 
-        this.showAlert(
+        // ===============================================
+        // ERROR ALERT
+        // ===============================================
+
+        this.alertService.showAlert(
 
           'error',
 
