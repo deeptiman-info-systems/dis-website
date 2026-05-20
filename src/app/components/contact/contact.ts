@@ -1,26 +1,28 @@
 import { Component } from '@angular/core';
 
-import {
-  FormsModule,
-  ReactiveFormsModule
-} from '@angular/forms';
-
-import { HttpClient } from '@angular/common/http';
-
 import { CommonModule } from '@angular/common';
 
+import {
+  FormsModule,
+  ReactiveFormsModule,
+  NgForm
+} from '@angular/forms';
+
+import {
+  HttpClient,
+  HttpHeaders
+} from '@angular/common/http';
+
+import { finalize } from 'rxjs/operators';
+
 import { MatButtonModule } from '@angular/material/button';
-
 import { MatFormFieldModule } from '@angular/material/form-field';
-
 import { MatIconModule } from '@angular/material/icon';
-
 import { MatInputModule } from '@angular/material/input';
-
-import { MatCardModule } from "@angular/material/card";
+import { MatCardModule } from '@angular/material/card';
+import { MatSelectModule } from '@angular/material/select';
 
 import { AppConstants } from '../common/constants/app-constants.const';
-
 
 @Component({
 
@@ -32,26 +34,20 @@ import { AppConstants } from '../common/constants/app-constants.const';
 
     CommonModule,
 
+    FormsModule,
     ReactiveFormsModule,
 
-    FormsModule,
-
     MatFormFieldModule,
-
     MatInputModule,
-
     MatButtonModule,
-
     MatIconModule,
-
-    MatCardModule
-
+    MatCardModule,
+    MatSelectModule
   ],
 
   templateUrl: './contact.html',
 
   styleUrl: './contact.scss',
-
 })
 
 export class Contact {
@@ -63,16 +59,64 @@ export class Contact {
   constants = AppConstants;
 
   // =========================================================
-  // LOADING
+  // LOADING STATE
   // =========================================================
 
   isSubmitting = false;
 
   // =========================================================
-  // ALERT
+  // ALERT TIMER
   // =========================================================
 
-  alert = {
+  private alertTimeout: any;
+
+  // =========================================================
+  // SERVICES LIST
+  // =========================================================
+
+  services = [
+
+    {
+      value: 'IT Staffing',
+      description: 'Hire skilled IT professionals'
+    },
+
+    {
+      value: 'Consulting',
+      description: 'Strategic business consulting'
+    },
+
+    {
+      value: 'Software Development',
+      description: 'Web & mobile app development'
+    },
+
+    {
+      value: 'Cloud Solutions',
+      description: 'AWS, Azure & DevOps services'
+    },
+
+    {
+      value: 'AI & Automation',
+      description: 'AI powered business solutions'
+    }
+  ];
+
+  // =========================================================
+  // ALERT MODEL
+  // =========================================================
+
+  alert: {
+
+    show: boolean;
+
+    type: 'success' | 'error';
+
+    title: string;
+
+    message: string;
+
+  } = {
 
     show: false,
 
@@ -81,32 +125,13 @@ export class Contact {
     title: '',
 
     message: ''
-
   };
 
   // =========================================================
-  // CONTACT MODEL
+  // CONTACT FORM MODEL
   // =========================================================
 
-  contact = {
-
-    full_name: '',
-
-    email: '',
-
-    mobile: '',
-
-    whatsapp: '',
-
-    country: '',
-
-    company_name: '',
-
-    service: '',
-
-    message: ''
-
-  };
+  contact = this.getEmptyForm();
 
   // =========================================================
   // CONSTRUCTOR
@@ -117,14 +142,67 @@ export class Contact {
   ) {}
 
   // =========================================================
-  // SHOW ALERT
+  // EMPTY FORM
+  // =========================================================
+
+  private getEmptyForm() {
+
+    return {
+
+      full_name: '',
+
+      email: '',
+
+      mobile: '',
+
+      whatsapp: '',
+
+      country: '',
+
+      company_name: '',
+
+      // MULTI SELECT ARRAY
+      services: [] as string[],
+
+      message: ''
+    };
+  }
+
+  // =========================================================
+  // GET SELECTED SERVICES
+  // =========================================================
+
+  getSelectedServices(): string {
+
+    if (
+      !this.contact.services ||
+      this.contact.services.length === 0
+    ) {
+
+      return 'Select Services';
+    }
+
+    return this.contact.services.join(', ');
+  }
+
+  // =========================================================
+  // SHOW ALERT POPUP
   // =========================================================
 
   showAlert(
     type: 'success' | 'error',
     title: string,
     message: string
-  ){
+  ): void {
+
+    // CLEAR EXISTING TIMER
+
+    if (this.alertTimeout) {
+
+      clearTimeout(this.alertTimeout);
+    }
+
+    // SHOW POPUP
 
     this.alert = {
 
@@ -135,92 +213,181 @@ export class Contact {
       title,
 
       message
-
     };
 
-    setTimeout(() => {
+    // AUTO CLOSE AFTER 4 SECONDS
 
-      this.alert.show = false;
+    this.alertTimeout = setTimeout(() => {
+
+      this.closeAlert();
 
     }, 4000);
-
   }
 
   // =========================================================
   // CLOSE ALERT
   // =========================================================
 
-  closeAlert(){
+  closeAlert(): void {
 
     this.alert.show = false;
 
+    if (this.alertTimeout) {
+
+      clearTimeout(this.alertTimeout);
+    }
   }
 
   // =========================================================
   // SUBMIT FORM
   // =========================================================
 
-  submitForm(form: any){
+  submitForm(form: NgForm): void {
 
-    if(form.invalid){
+    // =====================================================
+    // VALIDATION
+    // =====================================================
+
+    if (
+      form.invalid ||
+      this.contact.services.length === 0
+    ) {
+
+      this.showAlert(
+
+        'error',
+
+        'Validation Error',
+
+        'Please fill all required fields correctly.'
+      );
 
       return;
-
     }
 
+    // =====================================================
+    // START LOADING
+    // =====================================================
+
     this.isSubmitting = true;
+
+    // =====================================================
+    // PREPARE PAYLOAD
+    // =====================================================
+
+    const payload = {
+
+      full_name: this.contact.full_name,
+
+      email: this.contact.email,
+
+      mobile: this.contact.mobile,
+
+      whatsapp: this.contact.whatsapp,
+
+      country: this.contact.country,
+
+      company_name: this.contact.company_name,
+
+      services: this.contact.services,
+
+      message: this.contact.message
+    };
+
+    // =====================================================
+    // DEBUG LOG
+    // =====================================================
+
+    console.log('FINAL PAYLOAD => ', payload);
+
+    // =====================================================
+    // HEADERS
+    // =====================================================
+
+    const headers = new HttpHeaders({
+
+      'Content-Type': 'application/json'
+    });
+
+    // =====================================================
+    // API CALL
+    // =====================================================
 
     this.http.post(
 
       this.constants.CONTACT_FORM_URI,
 
-      this.contact
+      payload,
 
-    ).subscribe({
+      { headers }
+
+    )
+    .pipe(
+
+      finalize(() => {
+
+        this.isSubmitting = false;
+      })
+    )
+    .subscribe({
+
+      // ===================================================
+      // SUCCESS
+      // ===================================================
 
       next: (response: any) => {
 
+        console.log('API SUCCESS => ', response);
+
         this.showAlert(
+
           'success',
-          'Success',
-          response.message
+
+          'Message Sent Successfully',
+
+          response?.message ||
+          'Thank you for contacting us. Our team will reach out shortly.'
         );
 
-        this.contact = {
+        // RESET MODEL
 
-          full_name: '',
-          email: '',
-          mobile: '',
-          whatsapp: '',
-          country: '',
-          company_name: '',
-          service: '',
-          message: ''
+        this.contact = this.getEmptyForm();
 
-        };
+        // RESET FORM
 
         form.resetForm();
-
-        this.isSubmitting = false;
-
       },
+
+      // ===================================================
+      // ERROR
+      // ===================================================
 
       error: (error) => {
 
-        console.error(error);
-
-        this.showAlert(
-          'error',
-          'Submission Failed',
-          'Something went wrong. Please try again.'
+        console.error(
+          'Contact form error:',
+          error
         );
 
-        this.isSubmitting = false;
+        let errorMessage =
+          'Something went wrong. Please try again later.';
 
+        // BACKEND ERROR MESSAGE
+
+        if (error?.error?.message) {
+
+          errorMessage = error.error.message;
+        }
+
+        this.showAlert(
+
+          'error',
+
+          'Submission Failed',
+
+          errorMessage
+        );
       }
-
     });
-
   }
-
 }

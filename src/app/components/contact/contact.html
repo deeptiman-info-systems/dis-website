@@ -1,623 +1,673 @@
-<section id="contact" class="contact-section">
+<!-- ===================================================== -->
+<!-- CONTACT PAGE -->
+<!-- ===================================================== -->
 
-  <!-- ===================================================== -->
-  <!-- BEAUTIFUL ALERT -->
-  <!-- ===================================================== -->
-
-  @if(alert.show){
-
-    <div
-      class="custom-alert"
-      [ngClass]="{
-        'success-alert': alert.type === 'success',
-        'error-alert': alert.type === 'error'
-      }"
-    >
-
-      <div class="alert-content">
-
-        <!-- ICON -->
-
-        <div class="alert-icon">
-
-          @if(alert.type === 'success'){
-            <i class="fa-solid fa-circle-check"></i>
-          }
-
-          @if(alert.type === 'error'){
-            <i class="fa-solid fa-circle-exclamation"></i>
-          }
-
-        </div>
-
-        <!-- TEXT -->
-
-        <div class="alert-text">
-
-          <h4>
-            {{ alert.title }}
-          </h4>
-
-          <p>
-            {{ alert.message }}
-          </p>
-
-        </div>
-
-        <!-- CLOSE -->
-
-        <button
-          type="button"
-          class="alert-close"
-          (click)="closeAlert()"
-        >
-          <i class="fa-solid fa-xmark"></i>
-        </button>
-
-      </div>
-
-    </div>
-
-  }
+<section class="contact-page">
 
   <div class="container">
 
-    <!-- ===================================================== -->
-    <!-- HEADER -->
-    <!-- ===================================================== -->
+    <!-- =====================================================
+         HEADER
+    ===================================================== -->
 
-    <div class="contact-header">
+    <div class="header">
 
-      <span class="contact-badge">
-        CONTACT US
-      </span>
+      <h1>
+        Contact Us
+      </h1>
 
-      <h2 class="contact-title">
-        Let’s Discuss Your
-        <span>Business Goals</span>
-      </h2>
-
-      <p class="contact-subtitle">
-        Connect with Deeptimaan Info Systems for professional
-        IT staffing, software development and technology
-        consulting services tailored for modern businesses.
+      <p>
+        Connect with our technology experts to discuss your
+        business challenges, hiring needs, and software
+        requirements. We deliver innovative, scalable,
+        and result-driven IT solutions for modern organizations.
       </p>
 
     </div>
 
-    <!-- ===================================================== -->
-    <!-- CONTACT CONTENT -->
-    <!-- ===================================================== -->
+    <!-- =====================================================
+         PREMIUM CENTER POPUP
+    ===================================================== -->
 
-    <div class="row g-5 align-items-stretch">
+    @if(alert.show){
 
-      <!-- ===================================================== -->
-      <!-- LEFT SIDE -->
-      <!-- ===================================================== -->
+      <div class="popup-overlay">
 
-      <div class="col-lg-5">
+        <div
+          class="popup-card"
+          [ngClass]="alert.type"
+        >
 
-        <div class="contact-info-card">
+          <!-- CLOSE -->
 
-          <span class="info-label">
-            GET IN TOUCH
-          </span>
+          <button
+            mat-icon-button
+            class="popup-close"
+            type="button"
+            (click)="closeAlert()"
+          >
 
-          <h3>
-            We’re Here to Help Your Business Grow
-          </h3>
+            <mat-icon>
+              close
+            </mat-icon>
 
-          <p>
-            Our team delivers scalable technology solutions,
-            dedicated engineering teams and strategic consulting
-            services that help organizations innovate faster and
-            achieve sustainable growth.
-          </p>
+          </button>
 
-          <!-- INFO LIST -->
+          <!-- ICON -->
 
-          <div class="contact-info-list">
+          <div class="popup-icon">
 
-            <!-- EMAIL -->
+            <mat-icon>
 
-            <div class="contact-info-item">
+              {{
+                alert.type === 'success'
+                ? 'check_circle'
+                : 'cancel'
+              }}
 
-              <div class="contact-icon blue-gradient"></div>
+            </mat-icon>
 
-              <div>
+          </div>
 
-                <h4>Email Address</h4>
+          <!-- CONTENT -->
 
-                <span>{{ constants.EMAIL }}</span>
+          <div class="popup-content">
 
-              </div>
+            <h3>
+              {{ alert.title }}
+            </h3>
 
-            </div>
+            <p>
+              {{ alert.message }}
+            </p>
 
-            <!-- PHONE -->
+          </div>
 
-            <div class="contact-info-item">
+          <!-- BUTTON -->
 
-              <div class="contact-icon purple-gradient"></div>
+          <button
+            mat-raised-button
+            class="popup-btn"
+            [ngClass]="alert.type"
+            type="button"
+            (click)="closeAlert()"
+          >
 
-              <div>
+            {{
+              alert.type === 'success'
+              ? 'Awesome!'
+              : 'Try Again'
+            }}
 
-                <h4>Phone Number</h4>
+          </button>
 
-                <span>{{ constants.MOBILE_NUMBER }}</span>
+        </div>
 
-              </div>
+      </div>
 
-            </div>
+    }
 
-            <!-- LOCATION -->
+    <!-- =====================================================
+         MAIN GRID
+    ===================================================== -->
 
-            <div class="contact-info-item">
+    <div class="layout">
 
-              <div class="contact-icon cyan-gradient"></div>
+      <!-- =================================================
+           LEFT CONTACT CARD
+      ================================================= -->
 
-              <div>
+      <mat-card class="card">
 
-                <h4>Office Location</h4>
+        <h2>
+          Get in Touch
+        </h2>
 
-                <span>{{ constants.HYDERABAD_ADDRESS }}</span>
+        <!-- EMAIL -->
 
-              </div>
+        <div class="info-row">
 
-            </div>
+          <div class="icon-wrapper">
+
+            <mat-icon class="contact-icon">
+              email
+            </mat-icon>
+
+          </div>
+
+          <div class="info-content">
+
+            <small>
+              Email Address
+            </small>
+
+            <span>
+              {{ constants.EMAIL }}
+            </span>
 
           </div>
 
         </div>
 
-      </div>
+        <!-- PHONE -->
 
-      <!-- ===================================================== -->
-      <!-- RIGHT SIDE -->
-      <!-- ===================================================== -->
+        <div class="info-row">
 
-      <div class="col-lg-7">
+          <div class="icon-wrapper">
 
-        <div class="contact-form-card">
+            <mat-icon class="contact-icon">
+              phone
+            </mat-icon>
 
-          <!-- ===================================================== -->
-          <!-- FORM -->
-          <!-- ===================================================== -->
+          </div>
 
-          <form
-            #contactForm="ngForm"
-            (ngSubmit)="submitForm(contactForm)"
-          >
+          <div class="info-content">
 
-            <!-- ===================================================== -->
-            <!-- FULL NAME -->
-            <!-- ===================================================== -->
+            <small>
+              Phone Number
+            </small>
 
-            <div class="form-group horizontal">
+            <span>
+              {{ constants.MOBILE_NUMBER }}
+            </span>
 
-              <label>
-                Full Name
-              </label>
-
-              <div class="input-wrapper">
-
-                <div class="input-error-row">
-
-                  <input
-                    type="text"
-                    name="full_name"
-                    [(ngModel)]="contact.full_name"
-                    #fullName="ngModel"
-                    placeholder="Enter your full name"
-                    required
-                    minlength="3"
-                    maxlength="50"
-                    pattern="^[a-zA-Z ]+$"
-                  >
-
-                  @if(fullName.invalid && (fullName.touched || contactForm.submitted)){
-
-                    <small class="error">
-
-                      @if(fullName.errors?.['required']){
-                        Full name required
-                      }
-
-                      @if(fullName.errors?.['minlength']){
-                        Min 3 chars
-                      }
-
-                      @if(fullName.errors?.['pattern']){
-                        Invalid name
-                      }
-
-                    </small>
-
-                  }
-
-                </div>
-
-              </div>
-
-            </div>
-
-            <!-- ===================================================== -->
-            <!-- EMAIL -->
-            <!-- ===================================================== -->
-
-            <div class="form-group horizontal">
-
-              <label>
-                Email Address
-              </label>
-
-              <div class="input-wrapper">
-
-                <div class="input-error-row">
-
-                  <input
-                    type="email"
-                    name="email"
-                    [(ngModel)]="contact.email"
-                    #email="ngModel"
-                    placeholder="Enter your email address"
-                    required
-                    email
-                  >
-
-                  @if(email.invalid && (email.touched || contactForm.submitted)){
-
-                    <small class="error">
-
-                      @if(email.errors?.['required']){
-                        Email required
-                      }
-
-                      @if(email.errors?.['email']){
-                        Invalid email
-                      }
-
-                    </small>
-
-                  }
-
-                </div>
-
-              </div>
-
-            </div>
-
-            <!-- ===================================================== -->
-            <!-- MOBILE -->
-            <!-- ===================================================== -->
-
-            <div class="form-group horizontal">
-
-              <label>
-                Mobile Number
-              </label>
-
-              <div class="input-wrapper">
-
-                <div class="input-error-row">
-
-                  <input
-                    type="text"
-                    name="mobile"
-                    [(ngModel)]="contact.mobile"
-                    #mobile="ngModel"
-                    placeholder="Enter your mobile number"
-                    required
-                    pattern="^[0-9]{10}$"
-                  >
-
-                  @if(mobile.invalid && (mobile.touched || contactForm.submitted)){
-
-                    <small class="error">
-
-                      @if(mobile.errors?.['required']){
-                        Mobile required
-                      }
-
-                      @if(mobile.errors?.['pattern']){
-                        Invalid number
-                      }
-
-                    </small>
-
-                  }
-
-                </div>
-
-              </div>
-
-            </div>
-
-            <!-- ===================================================== -->
-            <!-- WHATSAPP -->
-            <!-- ===================================================== -->
-
-            <div class="form-group horizontal">
-
-              <label>
-                WhatsApp Number
-              </label>
-
-              <div class="input-wrapper">
-
-                <div class="input-error-row">
-
-                  <input
-                    type="text"
-                    name="whatsapp"
-                    [(ngModel)]="contact.whatsapp"
-                    #whatsapp="ngModel"
-                    placeholder="Enter your WhatsApp number"
-                    required
-                    pattern="^[0-9]{10}$"
-                  >
-
-                  @if(whatsapp.invalid && (whatsapp.touched || contactForm.submitted)){
-
-                    <small class="error">
-
-                      @if(whatsapp.errors?.['required']){
-                        WhatsApp required
-                      }
-
-                      @if(whatsapp.errors?.['pattern']){
-                        Invalid number
-                      }
-
-                    </small>
-
-                  }
-
-                </div>
-
-              </div>
-
-            </div>
-
-            <!-- ===================================================== -->
-            <!-- COUNTRY -->
-            <!-- ===================================================== -->
-
-            <div class="form-group horizontal">
-
-              <label>
-                Country
-              </label>
-
-              <div class="input-wrapper">
-
-                <div class="input-error-row">
-
-                  <input
-                    type="text"
-                    name="country"
-                    [(ngModel)]="contact.country"
-                    #country="ngModel"
-                    placeholder="Enter your country"
-                    required
-                    minlength="2"
-                    pattern="^[a-zA-Z ]+$"
-                  >
-
-                  @if(country.invalid && (country.touched || contactForm.submitted)){
-
-                    <small class="error">
-
-                      @if(country.errors?.['required']){
-                        Country required
-                      }
-
-                      @if(country.errors?.['pattern']){
-                        Invalid country
-                      }
-
-                    </small>
-
-                  }
-
-                </div>
-
-              </div>
-
-            </div>
-
-            <!-- ===================================================== -->
-            <!-- COMPANY -->
-            <!-- ===================================================== -->
-
-            <div class="form-group horizontal">
-
-              <label>
-                Company Name
-              </label>
-
-              <div class="input-wrapper">
-
-                <div class="input-error-row">
-
-                  <input
-                    type="text"
-                    name="company_name"
-                    [(ngModel)]="contact.company_name"
-                    #company="ngModel"
-                    placeholder="Enter company name"
-                    required
-                    minlength="2"
-                    maxlength="100"
-                  >
-
-                  @if(company.invalid && (company.touched || contactForm.submitted)){
-
-                    <small class="error">
-
-                      @if(company.errors?.['required']){
-                        Company required
-                      }
-
-                      @if(company.errors?.['minlength']){
-                        Min 2 chars
-                      }
-
-                    </small>
-
-                  }
-
-                </div>
-
-              </div>
-
-            </div>
-
-            <!-- ===================================================== -->
-            <!-- SERVICE -->
-            <!-- ===================================================== -->
-
-            <div class="form-group horizontal">
-
-              <label>
-                Service
-              </label>
-
-              <div class="input-wrapper">
-
-                <div class="input-error-row">
-
-                  <select
-                    name="service"
-                    [(ngModel)]="contact.service"
-                    #service="ngModel"
-                    required
-                  >
-
-                    <option value="">
-                      Select Service
-                    </option>
-
-                    <option value="IT Staffing">
-                      IT Staffing
-                    </option>
-
-                    <option value="Technology Consulting">
-                      Technology Consulting
-                    </option>
-
-                    <option value="Software Development">
-                      Software Development
-                    </option>
-
-                  </select>
-
-                  @if(service.invalid && (service.touched || contactForm.submitted)){
-
-                    <small class="error">
-
-                      @if(service.errors?.['required']){
-                        Select service
-                      }
-
-                    </small>
-
-                  }
-
-                </div>
-
-              </div>
-
-            </div>
-
-            <!-- ===================================================== -->
-            <!-- MESSAGE -->
-            <!-- ===================================================== -->
-
-            <div class="form-group horizontal textarea-group">
-
-              <label>
-                Message
-              </label>
-
-              <div class="input-wrapper">
-
-                <div class="input-error-row">
-
-                  <textarea
-                    rows="6"
-                    name="message"
-                    [(ngModel)]="contact.message"
-                    #message="ngModel"
-                    placeholder="Tell us about your project or business requirement"
-                    required
-                    minlength="10"
-                    maxlength="500"
-                  ></textarea>
-
-                  @if(message.invalid && (message.touched || contactForm.submitted)){
-
-                    <small class="error">
-
-                      @if(message.errors?.['required']){
-                        Message required
-                      }
-
-                      @if(message.errors?.['minlength']){
-                        Min 10 chars
-                      }
-
-                      @if(message.errors?.['maxlength']){
-                        Max 500 chars
-                      }
-
-                    </small>
-
-                  }
-
-                </div>
-
-              </div>
-
-            </div>
-
-            <!-- ===================================================== -->
-            <!-- BUTTON -->
-            <!-- ===================================================== -->
-
-            <button
-              type="submit"
-              class="contact-btn"
-              [disabled]="isSubmitting"
-            >
-
-              @if(!isSubmitting){
-
-                <span>
-                  Send Message
-                </span>
-
-              }
-
-              @if(isSubmitting){
-
-                <span>
-
-                  <i class="fa-solid fa-spinner fa-spin"></i>
-
-                  Sending...
-
-                </span>
-
-              }
-
-            </button>
-
-          </form>
+          </div>
 
         </div>
 
-      </div>
+        <!-- LOCATION -->
+
+        <div class="info-row">
+
+          <div class="icon-wrapper">
+
+            <mat-icon class="contact-icon">
+              location_on
+            </mat-icon>
+
+          </div>
+
+          <div class="info-content">
+
+            <small>
+              Office Address
+            </small>
+
+            <span>
+              {{ constants.HYDERABAD_ADDRESS }}
+            </span>
+
+          </div>
+
+        </div>
+
+      </mat-card>
+
+      <!-- =================================================
+           RIGHT FORM CARD
+      ================================================= -->
+
+      <mat-card class="card">
+
+        <h2>
+          Send Message
+        </h2>
+
+        <form
+          #contactForm="ngForm"
+          (ngSubmit)="submitForm(contactForm)"
+        >
+
+          <!-- FULL NAME -->
+
+          <mat-form-field
+            appearance="outline"
+            class="full"
+          >
+
+            <mat-label>
+              Full Name
+            </mat-label>
+
+            <input
+              matInput
+              type="text"
+              name="full_name"
+              [(ngModel)]="contact.full_name"
+              required
+              #fullName="ngModel"
+            />
+
+            @if(
+              fullName.invalid &&
+              (fullName.touched || contactForm.submitted)
+            ){
+
+              <mat-error>
+                Full name is required
+              </mat-error>
+
+            }
+
+          </mat-form-field>
+
+          <!-- EMAIL -->
+
+          <mat-form-field
+            appearance="outline"
+            class="full"
+          >
+
+            <mat-label>
+              Email Address
+            </mat-label>
+
+            <input
+              matInput
+              type="email"
+              name="email"
+              [(ngModel)]="contact.email"
+              required
+              email
+              #email="ngModel"
+            />
+
+            @if(
+              email.invalid &&
+              (email.touched || contactForm.submitted)
+            ){
+
+              <mat-error>
+
+                @if(email.errors?.['required']){
+
+                  Email is required
+
+                }
+
+                @if(email.errors?.['email']){
+
+                  Enter valid email address
+
+                }
+
+              </mat-error>
+
+            }
+
+          </mat-form-field>
+
+          <!-- MOBILE -->
+
+          <mat-form-field
+            appearance="outline"
+            class="full"
+          >
+
+            <mat-label>
+              Mobile Number
+            </mat-label>
+
+            <input
+              matInput
+              type="tel"
+              name="mobile"
+              [(ngModel)]="contact.mobile"
+              required
+              pattern="^[0-9]{10}$"
+              #mobile="ngModel"
+            />
+
+            @if(
+              mobile.invalid &&
+              (mobile.touched || contactForm.submitted)
+            ){
+
+              <mat-error>
+
+                @if(mobile.errors?.['required']){
+
+                  Mobile number is required
+
+                }
+
+                @if(mobile.errors?.['pattern']){
+
+                  Enter valid 10-digit mobile number
+
+                }
+
+              </mat-error>
+
+            }
+
+          </mat-form-field>
+
+          <!-- WHATSAPP -->
+
+          <mat-form-field
+            appearance="outline"
+            class="full"
+          >
+
+            <mat-label>
+              WhatsApp Number
+            </mat-label>
+
+            <input
+              matInput
+              type="tel"
+              name="whatsapp"
+              [(ngModel)]="contact.whatsapp"
+              required
+              pattern="^[0-9]{10}$"
+              #whatsapp="ngModel"
+            />
+
+            @if(
+              whatsapp.invalid &&
+              (whatsapp.touched || contactForm.submitted)
+            ){
+
+              <mat-error>
+
+                @if(whatsapp.errors?.['required']){
+
+                  WhatsApp number is required
+
+                }
+
+                @if(whatsapp.errors?.['pattern']){
+
+                  Enter valid 10-digit WhatsApp number
+
+                }
+
+              </mat-error>
+
+            }
+
+          </mat-form-field>
+
+          <!-- COUNTRY -->
+
+          <mat-form-field
+            appearance="outline"
+            class="full"
+          >
+
+            <mat-label>
+              Country
+            </mat-label>
+
+            <input
+              matInput
+              type="text"
+              name="country"
+              [(ngModel)]="contact.country"
+              required
+              #country="ngModel"
+            />
+
+            @if(
+              country.invalid &&
+              (country.touched || contactForm.submitted)
+            ){
+
+              <mat-error>
+                Country is required
+              </mat-error>
+
+            }
+
+          </mat-form-field>
+
+          <!-- COMPANY -->
+
+          <mat-form-field
+            appearance="outline"
+            class="full"
+          >
+
+            <mat-label>
+              Company Name
+            </mat-label>
+
+            <input
+              matInput
+              type="text"
+              name="company_name"
+              [(ngModel)]="contact.company_name"
+              required
+              #company="ngModel"
+            />
+
+            @if(
+              company.invalid &&
+              (company.touched || contactForm.submitted)
+            ){
+
+              <mat-error>
+                Company name is required
+              </mat-error>
+
+            }
+
+          </mat-form-field>
+
+          <!-- =====================================================
+               PREMIUM MULTI SELECT DROPDOWN
+          ===================================================== -->
+
+          <mat-form-field
+            appearance="outline"
+            class="full premium-multi-select"
+          >
+
+            <mat-label>
+              Select Services
+            </mat-label>
+
+            <mat-select
+              name="service"
+              [(ngModel)]="contact.services"
+              multiple
+              required
+              #service="ngModel"
+              panelClass="premium-dropdown-panel"
+            >
+
+              <!-- IT STAFFING -->
+
+              <mat-option value="IT Staffing">
+
+                <div class="simple-option">
+
+                  <div class="simple-option-content">
+
+                    <span class="service-title">
+                      IT Staffing
+                    </span>
+
+                    <small>
+                      Hire skilled IT professionals
+                    </small>
+
+                  </div>
+
+                </div>
+
+              </mat-option>
+
+              <!-- CONSULTING -->
+
+              <mat-option value="Consulting">
+
+                <div class="simple-option">
+
+                  <div class="simple-option-content">
+
+                    <span class="service-title">
+                      Consulting
+                    </span>
+
+                    <small>
+                      Strategic business consulting
+                    </small>
+
+                  </div>
+
+                </div>
+
+              </mat-option>
+
+              <!-- DEVELOPMENT -->
+
+              <mat-option value="Development">
+
+                <div class="simple-option">
+
+                  <div class="simple-option-content">
+
+                    <span class="service-title">
+                      Software Development
+                    </span>
+
+                    <small>
+                      Web & mobile application development
+                    </small>
+
+                  </div>
+
+                </div>
+
+              </mat-option>
+
+              <!-- CLOUD -->
+
+              <mat-option value="Cloud Solutions">
+
+                <div class="simple-option">
+
+                  <div class="simple-option-content">
+
+                    <span class="service-title">
+                      Cloud Solutions
+                    </span>
+
+                    <small>
+                      AWS, Azure & DevOps services
+                    </small>
+
+                  </div>
+
+                </div>
+
+              </mat-option>
+
+              <!-- AI -->
+
+              <mat-option value="AI & Automation">
+
+                <div class="simple-option">
+
+                  <div class="simple-option-content">
+
+                    <span class="service-title">
+                      AI & Automation
+                    </span>
+
+                    <small>
+                      AI powered business solutions
+                    </small>
+
+                  </div>
+
+                </div>
+
+              </mat-option>
+
+            </mat-select>
+
+            @if(
+              service.invalid &&
+              (service.touched || contactForm.submitted)
+            ){
+
+              <mat-error>
+                Please select at least one service
+              </mat-error>
+
+            }
+
+          </mat-form-field>
+
+          <!-- MESSAGE -->
+
+          <mat-form-field
+            appearance="outline"
+            class="full"
+          >
+
+            <mat-label>
+              Your Message
+            </mat-label>
+
+            <textarea
+              matInput
+              rows="5"
+              name="message"
+              [(ngModel)]="contact.message"
+              required
+              minlength="10"
+              #message="ngModel"
+            ></textarea>
+
+            @if(
+              message.invalid &&
+              (message.touched || contactForm.submitted)
+            ){
+
+              <mat-error>
+
+                @if(message.errors?.['required']){
+
+                  Message is required
+
+                }
+
+                @if(message.errors?.['minlength']){
+
+                  Minimum 10 characters required
+
+                }
+
+              </mat-error>
+
+            }
+
+          </mat-form-field>
+
+          <!-- SUBMIT BUTTON -->
+
+          <button
+            mat-raised-button
+            class="btn"
+            type="submit"
+            [disabled]="isSubmitting"
+          >
+
+            {{
+              isSubmitting
+              ? 'Sending Message...'
+              : 'Send Message'
+            }}
+
+          </button>
+
+        </form>
+
+      </mat-card>
 
     </div>
 

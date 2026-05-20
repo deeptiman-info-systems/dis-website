@@ -1,83 +1,253 @@
 <?php
 
-// Set response type as JSON
+// =====================================================
+// SET RESPONSE TYPE AS JSON
+// =====================================================
 header("Content-Type: application/json");
 
-// Allow API access from any domain (CORS)
+// =====================================================
+// ALLOW API ACCESS FROM ANY DOMAIN (CORS)
+// =====================================================
 header("Access-Control-Allow-Origin: *");
 
-// Allow only POST requests
+// =====================================================
+// ALLOW ONLY POST REQUESTS
+// =====================================================
 header("Access-Control-Allow-Methods: POST");
 
-// Allow Content-Type header in requests
+// =====================================================
+// ALLOW CONTENT-TYPE HEADER
+// =====================================================
 header("Access-Control-Allow-Headers: Content-Type");
 
 
-// Include database connection file
+// =====================================================
+// INCLUDE DATABASE CONNECTION FILE
+// =====================================================
 include "../config/db.php";
 
 
-// Read JSON data sent from Angular/frontend
+// =====================================================
+// READ JSON DATA FROM FRONTEND
+// =====================================================
 $data = json_decode(file_get_contents("php://input"));
 
 
-// Get values from request body
-$full_name    = $data->full_name;
-$email        = $data->email;
-$mobile       = $data->mobile;
-$whatsapp     = $data->whatsapp;
-$country      = $data->country;
-$company_name = $data->company_name;
-$service      = $data->service;
-$message      = $data->message;
+// =====================================================
+// GET VALUES SAFELY
+// =====================================================
+$full_name    = trim($data->full_name ?? '');
+$email        = trim($data->email ?? '');
+$mobile       = trim($data->mobile ?? '');
+$whatsapp     = trim($data->whatsapp ?? '');
+$country      = trim($data->country ?? '');
+$company_name = trim($data->company_name ?? '');
+$message      = trim($data->message ?? '');
 
 
-// SQL query to insert contact details into contacts table
-$sql = "INSERT INTO contacts
-(
-    full_name,
-    email,
-    mobile,
-    whatsapp,
-    country,
-    company_name,
-    service,
-    message
-)
-VALUES
-(
-    '$full_name',
-    '$email',
-    '$mobile',
-    '$whatsapp',
-    '$country',
-    '$company_name',
-    '$service',
-    '$message'
-)";
+// =====================================================
+// HANDLE MULTISELECT SERVICES
+// FRONTEND SENDS ARRAY
+// =====================================================
+$services = $data->services ?? [];
 
 
-// Execute query and check result
-if($conn->query($sql) === TRUE){
+// =====================================================
+// VALIDATION ARRAY
+// =====================================================
+$errors = [];
 
-    // Success response
+
+// =====================================================
+// FULL NAME VALIDATION
+// =====================================================
+if (empty($full_name)) {
+
+    $errors["full_name"] = "Full name is required";
+
+} elseif (strlen($full_name) < 3) {
+
+    $errors["full_name"] = "Full name must be at least 3 characters";
+}
+
+
+// =====================================================
+// EMAIL VALIDATION
+// =====================================================
+if (empty($email)) {
+
+    $errors["email"] = "Email is required";
+
+} elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+
+    $errors["email"] = "Invalid email format";
+}
+
+
+// =====================================================
+// MOBILE VALIDATION
+// =====================================================
+if (empty($mobile)) {
+
+    $errors["mobile"] = "Mobile number is required";
+
+} elseif (!preg_match('/^[0-9]{10,15}$/', $mobile)) {
+
+    $errors["mobile"] = "Invalid mobile number";
+}
+
+
+// =====================================================
+// WHATSAPP VALIDATION
+// =====================================================
+if (!empty($whatsapp)) {
+
+    if (!preg_match('/^[0-9]{10,15}$/', $whatsapp)) {
+
+        $errors["whatsapp"] = "Invalid WhatsApp number";
+    }
+}
+
+
+// =====================================================
+// COUNTRY VALIDATION
+// =====================================================
+if (empty($country)) {
+
+    $errors["country"] = "Country is required";
+}
+
+
+// =====================================================
+// COMPANY NAME VALIDATION
+// =====================================================
+if (empty($company_name)) {
+
+    $errors["company_name"] = "Company name is required";
+}
+
+
+// =====================================================
+// SERVICES VALIDATION
+// =====================================================
+if (empty($services) || !is_array($services)) {
+
+    $errors["services"] = "Please select at least one service";
+}
+
+
+// =====================================================
+// MESSAGE VALIDATION
+// =====================================================
+if (empty($message)) {
+
+    $errors["message"] = "Message is required";
+
+} elseif (strlen($message) > 500) {
+
+    $errors["message"] = "Message cannot exceed 500 characters";
+}
+
+
+// =====================================================
+// RETURN VALIDATION ERRORS
+// =====================================================
+if (!empty($errors)) {
+
+    echo json_encode([
+        "status" => false,
+        "errors" => $errors
+    ]);
+
+    exit;
+}
+
+
+// =====================================================
+// CONVERT SERVICES ARRAY TO STRING
+// =====================================================
+$services_string = implode(", ", $services);
+
+
+// =====================================================
+// PREPARED SQL QUERY (SECURE)
+// =====================================================
+$stmt = $conn->prepare("
+    INSERT INTO contacts
+    (
+        full_name,
+        email,
+        mobile,
+        whatsapp,
+        country,
+        company_name,
+        services,
+        message
+    )
+    VALUES
+    (
+        ?, ?, ?, ?, ?, ?, ?, ?
+    )
+");
+
+
+// =====================================================
+// CHECK PREPARE ERROR
+// =====================================================
+if (!$stmt) {
+
+    echo json_encode([
+        "status" => false,
+        "message" => "Database prepare failed",
+        "error" => $conn->error
+    ]);
+
+    exit;
+}
+
+
+// =====================================================
+// BIND PARAMETERS
+// =====================================================
+$stmt->bind_param(
+    "ssssssss",
+    $full_name,
+    $email,
+    $mobile,
+    $whatsapp,
+    $country,
+    $company_name,
+    $services_string,
+    $message
+);
+
+
+// =====================================================
+// EXECUTE QUERY
+// =====================================================
+if ($stmt->execute()) {
+
+    // SUCCESS RESPONSE
     echo json_encode([
         "status" => true,
         "message" => "Contact Saved Successfully"
     ]);
 
-}else{
+} else {
 
-    // Failure response
+    // FAILURE RESPONSE
     echo json_encode([
         "status" => false,
-        "message" => "Failed to Save Contact"
+        "message" => "Failed to Save Contact",
+        "error" => $stmt->error
     ]);
-
 }
 
 
-// Close database connection
+// =====================================================
+// CLOSE CONNECTION
+// =====================================================
+$stmt->close();
 $conn->close();
 
 ?>
