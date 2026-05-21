@@ -297,7 +297,7 @@ if ($file_size > 5 * 1024 * 1024) {
 // CREATE UPLOAD DIRECTORY
 // =========================================================
 
-$upload_directory = "uploads/";
+$upload_directory = "uploads/resumes/";
 
 // CHECK DIRECTORY EXISTS
 

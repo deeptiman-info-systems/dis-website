@@ -232,6 +232,40 @@ private alertService: AlertService ) {
         alert('Something went wrong');
 
         console.error(error);
+        console.error(
+          'Contact form error:',
+          error
+        );
+
+        // ===============================================
+        // DEFAULT ERROR MESSAGE
+        // ===============================================
+
+        let errorMessage =
+          'Something went wrong. Please try again later.';
+
+        // ===============================================
+        // BACKEND ERROR MESSAGE
+        // ===============================================
+
+        if (error?.error?.message) {
+
+          errorMessage =
+            error.error.message;
+        }
+
+        // ===============================================
+        // ERROR ALERT
+        // ===============================================
+
+        this.alertService.showAlert(
+
+          'error',
+
+          'Submission Failed',
+
+          errorMessage
+        );
 
       }
 

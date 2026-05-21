@@ -5,6 +5,7 @@ export const AppConstants = {
     
     // URI constants
     CONTACT_FORM_URI:'https://deeptimaan.com/backend/api/save-contact.php',
-    CAREER_URI:'https://deeptimaan.com/backend/api/career.php'
+    CAREER_URI:'https://deeptimaan.com/backend/api/career.php',
+    CONSULTATION_API_URI:'https://deeptimaan.com/backend/api/book-consultation.php'
     
 }

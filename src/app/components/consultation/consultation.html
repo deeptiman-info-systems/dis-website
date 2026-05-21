@@ -40,13 +40,18 @@
           </h2>
 
           <div class="calendar-nav">
-            <button (click)="changeMonth(-1)">‹</button>
-            <button (click)="changeMonth(1)">›</button>
+
+            <button (click)="changeMonth(-1)">
+              ‹
+            </button>
+
+            <button (click)="changeMonth(1)">
+              ›
+            </button>
+
           </div>
 
         </div>
-
-        <!-- WEEKDAYS -->
 
         <div class="weekdays">
 
@@ -60,8 +65,6 @@
 
         </div>
 
-        <!-- DATES -->
-
         <div class="calendar-grid">
 
           @for (blank of blankDays; track $index) {
@@ -69,6 +72,7 @@
           }
 
           @for (day of days; track day) {
+
             <div
               class="date"
               [class.active]="selectedDate === day"
@@ -76,11 +80,10 @@
             >
               {{ day }}
             </div>
+
           }
 
         </div>
-
-        <!-- TIME SLOTS -->
 
         <div class="slots-container">
 
@@ -89,6 +92,7 @@
           <div class="slots">
 
             @for (slot of timeSlots; track slot) {
+
               <div
                 class="slot"
                 [class.active]="selectedSlot === slot"
@@ -96,6 +100,7 @@
               >
                 {{ slot }}
               </div>
+
             }
 
           </div>
@@ -110,33 +115,108 @@
 
         <h2>Confirm Booking</h2>
 
-        <div class="summary">
-
-          <strong>Date:</strong>
-          {{ selectedDate ? selectedDate + ' ' + (currentDate | date:'MMMM yyyy') : 'Not Selected' }}
-
-          <br>
-
-          <strong>Time:</strong>
-          {{ selectedSlot || 'Not Selected' }}
-
-        </div>
-
-        <input type="text" placeholder="Full Name" />
-        <input type="email" placeholder="Email Address" />
-        <input type="text" placeholder="Company Name" />
-
-        <textarea
-          rows="5"
-          placeholder="Tell us about your requirement"
-        ></textarea>
-
-        <button
-          class="book-btn"
-          (click)="bookAppointment()"
+        <form
+          [formGroup]="consultationForm"
+          (ngSubmit)="bookAppointment()"
         >
-          Schedule Consultation
-        </button>
+
+          <div class="summary">
+
+            <strong>Date:</strong>
+
+            {{
+              selectedDate
+              ? selectedDate + ' ' + (currentDate | date:'MMMM yyyy')
+              : 'Not Selected'
+            }}
+
+            <br>
+
+            <strong>Time:</strong>
+
+            {{ selectedSlot || 'Not Selected' }}
+
+          </div>
+
+          <!-- FULL NAME -->
+
+          <input
+            type="text"
+            placeholder="Full Name"
+            formControlName="fullName"
+          >
+
+          @if (f['fullName'].touched && f['fullName'].invalid) {
+
+            <small class="error">
+              Full name is required
+            </small>
+
+          }
+
+          <!-- EMAIL -->
+
+          <input
+            type="email"
+            placeholder="Email Address"
+            formControlName="email"
+          >
+
+          @if (f['email'].touched && f['email'].invalid) {
+
+            <small class="error">
+              Valid email is required
+            </small>
+
+          }
+
+          <!-- COMPANY -->
+
+          <input
+            type="text"
+            placeholder="Company Name"
+            formControlName="companyName"
+          >
+
+          @if (f['companyName'].touched && f['companyName'].invalid) {
+
+            <small class="error">
+              Company name is required
+            </small>
+
+          }
+
+          <!-- REQUIREMENT -->
+
+          <textarea
+            rows="5"
+            placeholder="Tell us about your requirement"
+            formControlName="requirement"
+          ></textarea>
+
+          @if (f['requirement'].touched && f['requirement'].invalid) {
+
+            <small class="error">
+              Requirement must be minimum 10 characters
+            </small>
+
+          }
+
+          <button
+            type="submit"
+            class="book-btn"
+            [disabled]="isSubmitting"
+          >
+
+            {{
+              isSubmitting
+                ? 'Scheduling...'
+                : 'Schedule Consultation'
+            }}
+
+          </button>
+
+        </form>
 
       </div>
 
