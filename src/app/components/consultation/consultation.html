@@ -41,17 +41,25 @@
 
           <div class="calendar-nav">
 
-            <button (click)="changeMonth(-1)">
+            <button
+              type="button"
+              (click)="changeMonth(-1)"
+            >
               ‹
             </button>
 
-            <button (click)="changeMonth(1)">
+            <button
+              type="button"
+              (click)="changeMonth(1)"
+            >
               ›
             </button>
 
           </div>
 
         </div>
+
+        <!-- WEEK DAYS -->
 
         <div class="weekdays">
 
@@ -65,10 +73,12 @@
 
         </div>
 
+        <!-- CALENDAR GRID -->
+
         <div class="calendar-grid">
 
           @for (blank of blankDays; track $index) {
-            <div></div>
+            <div class="empty-day"></div>
           }
 
           @for (day of days; track day) {
@@ -76,34 +86,61 @@
             <div
               class="date"
               [class.active]="selectedDate === day"
-              (click)="selectDate(day)"
+              [class.disabled-date]="isPastDate(day)"
+              (click)="!isPastDate(day) && selectDate(day)"
             >
+
               {{ day }}
+
             </div>
 
           }
 
         </div>
 
+        <!-- TIME SLOTS -->
+
         <div class="slots-container">
 
           <h3>Available Time Slots</h3>
 
-          <div class="slots">
+          @if (selectedDate) {
 
-            @for (slot of timeSlots; track slot) {
+            <div class="slots">
 
-              <div
-                class="slot"
-                [class.active]="selectedSlot === slot"
-                (click)="selectSlot(slot)"
-              >
-                {{ slot }}
-              </div>
+              @if (timeSlots.length > 0) {
 
-            }
+                @for (slot of timeSlots; track slot) {
 
-          </div>
+                  <div
+                    class="slot"
+                    [class.active]="selectedSlot === slot"
+                    (click)="selectSlot(slot)"
+                  >
+
+                    {{ slot }}
+
+                  </div>
+
+                }
+
+              } @else {
+
+                <div class="no-slots">
+                  No time slots available for today
+                </div>
+
+              }
+
+            </div>
+
+          } @else {
+
+            <div class="select-date-message">
+              Please select a date first
+            </div>
+
+          }
 
         </div>
 
@@ -120,14 +157,16 @@
           (ngSubmit)="bookAppointment()"
         >
 
+          <!-- SUMMARY -->
+
           <div class="summary">
 
             <strong>Date:</strong>
 
             {{
               selectedDate
-              ? selectedDate + ' ' + (currentDate | date:'MMMM yyyy')
-              : 'Not Selected'
+                ? selectedDate + ' ' + (currentDate | date:'MMMM yyyy')
+                : 'Not Selected'
             }}
 
             <br>
@@ -146,7 +185,10 @@
             formControlName="fullName"
           >
 
-          @if (f['fullName'].touched && f['fullName'].invalid) {
+          @if (
+            f['fullName'].touched &&
+            f['fullName'].invalid
+          ) {
 
             <small class="error">
               Full name is required
@@ -162,7 +204,10 @@
             formControlName="email"
           >
 
-          @if (f['email'].touched && f['email'].invalid) {
+          @if (
+            f['email'].touched &&
+            f['email'].invalid
+          ) {
 
             <small class="error">
               Valid email is required
@@ -178,7 +223,10 @@
             formControlName="companyName"
           >
 
-          @if (f['companyName'].touched && f['companyName'].invalid) {
+          @if (
+            f['companyName'].touched &&
+            f['companyName'].invalid
+          ) {
 
             <small class="error">
               Company name is required
@@ -194,13 +242,18 @@
             formControlName="requirement"
           ></textarea>
 
-          @if (f['requirement'].touched && f['requirement'].invalid) {
+          @if (
+            f['requirement'].touched &&
+            f['requirement'].invalid
+          ) {
 
             <small class="error">
               Requirement must be minimum 10 characters
             </small>
 
           }
+
+          <!-- SUBMIT -->
 
           <button
             type="submit"

@@ -1,161 +1,32 @@
-<?php
+$userMail = new PHPMailer(true);
 
-// ==============================================
-// RESPONSE TYPE
-// ==============================================
+$userMail->isSMTP();
+$userMail->Host = 'smtpout.secureserver.net';
+$userMail->SMTPAuth = true;
+$userMail->Username = 'info@deeptimaan.com';
+$userMail->Password = 'Dishyd@2026';
+$userMail->SMTPSecure = 'tls';
+$userMail->Port = 587;
 
-header("Content-Type: application/json");
+$userMail->setFrom('info@deeptimaan.com', 'Deeptimaan Info System');
 
-// ==============================================
-// CORS HEADERS
-// ==============================================
+$userMail->addAddress($email);
 
-header("Access-Control-Allow-Origin: *");
+$userMail->isHTML(true);
 
-header("Access-Control-Allow-Methods: POST");
+$userMail->Subject = 'Thank You For Contacting Us';
 
-header("Access-Control-Allow-Headers: Content-Type");
+$userMail->Body = "
+<h2>Thank You $name</h2>
 
-// ==============================================
-// IMPORT PHPMailer CLASSES
-// ==============================================
+<p>We have received your inquiry.</p>
 
-use PHPMailer\PHPMailer\PHPMailer;
+<p>Our team will contact you shortly.</p>
 
-use PHPMailer\PHPMailer\Exception;
+<br>
 
-// ==============================================
-// INCLUDE PHPMailer FILES
-// ==============================================
+<p>Regards,<br>
+Deeptimaan Info System</p>
+";
 
-require 'PHPMailer/src/Exception.php';
-
-require 'PHPMailer/src/PHPMailer.php';
-
-require 'PHPMailer/src/SMTP.php';
-
-// ==============================================
-// READ ANGULAR REQUEST DATA
-// ==============================================
-
-$data = json_decode(
-    file_get_contents("php://input")
-);
-
-// ==============================================
-// GET FORM VALUES
-// ==============================================
-
-$name = $data->name;
-
-$email = $data->email;
-
-$message = $data->message;
-
-// ==============================================
-// CREATE MAIL OBJECT
-// ==============================================
-
-$mail = new PHPMailer(true);
-
-try {
-
-    // ==========================================
-    // SMTP CONFIGURATION
-    // ==========================================
-
-    // Enable SMTP
-    $mail->isSMTP();
-
-    // SMTP server
-    $mail->Host = 'smtp.office365.com';
-
-    // SMTP authentication
-    $mail->SMTPAuth = true;
-
-    // Your email
-    $mail->Username = 'yourmail@yourdomain.com';
-
-    // Your email password
-    $mail->Password = 'YOUR_PASSWORD';
-
-    // TLS encryption
-    $mail->SMTPSecure = 'tls';
-
-    // SMTP port
-    $mail->Port = 587;
-
-    // ==========================================
-    // EMAIL SETTINGS
-    // ==========================================
-
-    // Sender email
-    $mail->setFrom(
-        'yourmail@yourdomain.com',
-        'DIS Website'
-    );
-
-    // Receiver email
-    $mail->addAddress(
-        'yourmail@yourdomain.com'
-    );
-
-    // ==========================================
-    // EMAIL CONTENT
-    // ==========================================
-
-    // HTML email
-    $mail->isHTML(true);
-
-    // Subject
-    $mail->Subject =
-        'New Contact Form Message';
-
-    // Email body
-    $mail->Body = "
-
-        <h2>New Contact Message</h2>
-
-        <p>
-            <b>Name:</b> $name
-        </p>
-
-        <p>
-            <b>Email:</b> $email
-        </p>
-
-        <p>
-            <b>Message:</b><br>
-            $message
-        </p>
-
-    ";
-
-    // ==========================================
-    // SEND EMAIL
-    // ==========================================
-
-    $mail->send();
-
-    // Success response
-    echo json_encode([
-
-        "status" => "success",
-
-        "message" => "Mail Sent Successfully"
-
-    ]);
-
-} catch (Exception $e) {
-
-    // Error response
-    echo json_encode([
-
-        "status" => "error",
-
-        "message" => $mail->ErrorInfo
-
-    ]);
-}
-
-?>
+$userMail->send();
