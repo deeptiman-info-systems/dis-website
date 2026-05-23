@@ -1,6 +1,7 @@
 import { CommonModule, DatePipe } from '@angular/common';
 
 import { Component, OnInit } from '@angular/core';
+
 import { AlertService } from '../../shared/services/alert-service';
 
 import {
@@ -9,10 +10,8 @@ import {
   ReactiveFormsModule,
   Validators
 } from '@angular/forms';
+
 import { ConsultationService } from '../../services/consultation';
-
-
-
 
 @Component({
   selector: 'app-consultation',
@@ -133,11 +132,15 @@ export class Consultation implements OnInit {
       new Date(year, month + 1, 0).getDate();
 
     for (let i = 0; i < firstDay; i++) {
+
       this.blankDays.push(i);
+
     }
 
     for (let day = 1; day <= lastDate; day++) {
+
       this.days.push(day);
+
     }
 
   }
@@ -145,9 +148,13 @@ export class Consultation implements OnInit {
   changeMonth(step: number): void {
 
     this.currentDate = new Date(
+
       this.currentDate.getFullYear(),
+
       this.currentDate.getMonth() + step,
+
       1
+
     );
 
     this.selectedDate = null;
@@ -157,8 +164,11 @@ export class Consultation implements OnInit {
     this.timeSlots = [];
 
     this.consultationForm.patchValue({
+
       bookingDate: '',
+
       bookingSlot: ''
+
     });
 
     this.generateCalendar();
@@ -172,9 +182,13 @@ export class Consultation implements OnInit {
   isPastDate(day: number): boolean {
 
     const date = new Date(
+
       this.currentDate.getFullYear(),
+
       this.currentDate.getMonth(),
+
       day
+
     );
 
     date.setHours(0, 0, 0, 0);
@@ -193,9 +207,10 @@ export class Consultation implements OnInit {
 
   selectDate(day: number): void {
 
-    // BLOCK PAST DATES
     if (this.isPastDate(day)) {
+
       return;
+
     }
 
     this.selectedDate = day;
@@ -203,32 +218,47 @@ export class Consultation implements OnInit {
     this.selectedSlot = null;
 
     const selectedFullDate = new Date(
+
       this.currentDate.getFullYear(),
+
       this.currentDate.getMonth(),
+
       day
+
     );
 
     const fullDate = `${day} ${this.currentDate.toLocaleString(
+
       'default',
+
       {
+
         month: 'long',
+
         year: 'numeric'
+
       }
+
     )}`;
 
     this.consultationForm.patchValue({
+
       bookingDate: fullDate,
+
       bookingSlot: ''
+
     });
 
     // =========================================
-    // FILTER TIME SLOTS FOR TODAY
+    // FILTER TODAY TIME SLOTS
     // =========================================
 
     const now = new Date();
 
     const isToday =
+
       selectedFullDate.toDateString() ===
+
       now.toDateString();
 
     if (isToday) {
@@ -250,82 +280,160 @@ export class Consultation implements OnInit {
   }
 
   // =========================================
-  // CONVERT SLOT STRING TO DATE
+  // CONVERT SLOT TO DATE
   // =========================================
 
   convertSlotToDate(slot: string): Date {
 
     const [time, modifier] = slot.split(' ');
 
-    let [hours, minutes] = time.split(':').map(Number);
+    let [hours, minutes] =
+
+      time.split(':').map(Number);
 
     if (modifier === 'PM' && hours !== 12) {
+
       hours += 12;
+
     }
 
     if (modifier === 'AM' && hours === 12) {
+
       hours = 0;
+
     }
 
     const date = new Date();
 
     date.setHours(hours);
+
     date.setMinutes(minutes);
+
     date.setSeconds(0);
 
     return date;
 
   }
 
+  // =========================================
+  // SELECT SLOT
+  // =========================================
+
   selectSlot(slot: string): void {
 
     this.selectedSlot = slot;
 
     this.consultationForm.patchValue({
+
       bookingSlot: slot
+
     });
 
   }
 
+  // =========================================
+  // BOOK APPOINTMENT
+  // =========================================
+
   bookAppointment(): void {
 
-    if (!this.selectedDate || !this.selectedSlot) {
+    // =====================================
+    // PREVENT MULTIPLE CLICKS
+    // =====================================
 
-      alert('Please select date and time slot');
+    if (this.isSubmitting) {
 
       return;
 
     }
+
+    // =====================================
+    // VALIDATE DATE & SLOT
+    // =====================================
+
+    if (!this.selectedDate || !this.selectedSlot) {
+
+      this.alertService.showAlert(
+
+        'error',
+
+        'Selection Required',
+
+        'Please select date and time slot'
+
+      );
+
+      return;
+
+    }
+
+    // =====================================
+    // FORM VALIDATION
+    // =====================================
 
     if (this.consultationForm.invalid) {
 
       this.consultationForm.markAllAsTouched();
 
+      this.alertService.showAlert(
+
+        'error',
+
+        'Invalid Form',
+
+        'Please fill all required fields correctly'
+
+      );
+
       return;
 
     }
 
+    // =====================================
+    // START LOADING
+    // =====================================
+
     this.isSubmitting = true;
 
+    // =====================================
+    // API CALL
+    // =====================================
+
     this.consultationService
-      .bookConsultation(this.consultationForm.value)
+
+      .bookConsultation(
+
+        this.consultationForm.value
+
+      )
+
       .subscribe({
+
+        // =================================
+        // SUCCESS
+        // =================================
 
         next: (response) => {
 
           this.isSubmitting = false;
 
-          if (response.success) {
+          if (response?.success) {
 
             this.alertService.showAlert(
 
               'success',
 
-              'Consultation requested Successfully',
+              'Consultation Requested',
 
               response?.message ||
+
               'Thank you for contacting us. Our team will reach out shortly.'
+
             );
+
+            // =============================
+            // RESET FORM
+            // =============================
 
             this.consultationForm.reset();
 
@@ -341,9 +449,10 @@ export class Consultation implements OnInit {
 
               'error',
 
-              'Error',
+              'Booking Failed',
 
               response?.message ||
+
               'Failed to book consultation'
 
             );
@@ -352,13 +461,69 @@ export class Consultation implements OnInit {
 
         },
 
+        // =================================
+        // ERROR
+        // =================================
+
         error: (error) => {
+
+          console.error(
+
+            'Consultation API Error:',
+
+            error
+
+          );
 
           this.isSubmitting = false;
 
-          console.error(error);
+          let errorMessage =
 
-          alert('Something went wrong');
+            'Something went wrong. Please try again later.';
+
+          // ===============================
+          // API ERROR MESSAGE
+          // ===============================
+
+          if (error?.error?.message) {
+
+            errorMessage = error.error.message;
+
+          }
+
+          // ===============================
+          // NETWORK ERROR
+          // ===============================
+
+          else if (error?.status === 0) {
+
+            errorMessage =
+
+              'Unable to connect to server';
+
+          }
+
+          // ===============================
+          // INTERNAL SERVER ERROR
+          // ===============================
+
+          else if (error?.status === 500) {
+
+            errorMessage =
+
+              'Internal server error occurred';
+
+          }
+
+          this.alertService.showAlert(
+
+            'error',
+
+            'API Error',
+
+            errorMessage
+
+          );
 
         }
 
@@ -366,8 +531,14 @@ export class Consultation implements OnInit {
 
   }
 
+  // =========================================
+  // FORM CONTROLS
+  // =========================================
+
   get f() {
+
     return this.consultationForm.controls;
+
   }
 
 }

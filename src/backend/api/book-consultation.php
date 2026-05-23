@@ -1,54 +1,31 @@
 <?php
 
-// ======================================================
-// ENABLE ERRORS
-// ======================================================
-
 error_reporting(E_ALL);
 ini_set('display_errors', 1);
 
-// ======================================================
-// JSON RESPONSE
-// ======================================================
-
 header("Content-Type: application/json");
 
-// ======================================================
-// CORS
-// ======================================================
-
-header("Access-Control-Allow-Origin: *");
-
-header("Access-Control-Allow-Methods: POST, OPTIONS");
-
-header("Access-Control-Allow-Headers: Content-Type");
-
-// =====================================================
-// INCLUDE DATABASE CONNECTION FILE
-// =====================================================
 include "../config/db.php";
 
-// ======================================================
-// HANDLE PREFLIGHT
-// ======================================================
+require_once "../services/MailService.php";
 
-if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
-    http_response_code(200);
-    exit();
+$logFile = __DIR__ . '/mail-debug.log';
+
+function writeLog($message)
+{
+    global $logFile;
+
+    file_put_contents(
+        $logFile,
+        date('Y-m-d H:i:s') . " - " . $message . PHP_EOL,
+        FILE_APPEND
+    );
 }
-
-// ======================================================
-// GET JSON DATA
-// ======================================================
 
 $data = json_decode(
     file_get_contents("php://input"),
     true
 );
-
-// ======================================================
-// VALIDATE
-// ======================================================
 
 if (
     empty($data['fullName']) ||
@@ -65,69 +42,75 @@ if (
     ]);
 
     exit();
-
 }
 
-// ======================================================
-// SANITIZE
-// ======================================================
+$stmt = $conn->prepare("
+    INSERT INTO consultations (
+        full_name,
+        email,
+        company_name,
+        requirement,
+        booking_date,
+        booking_slot
+    )
+    VALUES (?, ?, ?, ?, ?, ?)
+");
 
-$fullName = $conn->real_escape_string($data['fullName']);
+$stmt->bind_param(
+    "ssssss",
+    $data['fullName'],
+    $data['email'],
+    $data['companyName'],
+    $data['requirement'],
+    $data['bookingDate'],
+    $data['bookingSlot']
+);
 
-$email = $conn->real_escape_string($data['email']);
+if ($stmt->execute()) {
 
-$companyName = $conn->real_escape_string($data['companyName']);
+    writeLog("DATABASE INSERT SUCCESS");
 
-$requirement = $conn->real_escape_string($data['requirement']);
+    try {
 
-$bookingDate = $conn->real_escape_string($data['bookingDate']);
+        $mailService = new MailService();
 
-$bookingSlot = $conn->real_escape_string($data['bookingSlot']);
+        writeLog("SENDING ADMIN MAIL");
 
-// ======================================================
-// INSERT QUERY
-// ======================================================
+        $mailService->sendAdminMail($data);
 
-$sql = "INSERT INTO consultations (
+        writeLog("ADMIN MAIL SENT");
 
-    full_name,
-    email,
-    company_name,
-    requirement,
-    booking_date,
-    booking_slot
+        writeLog("SENDING CUSTOMER MAIL");
 
-) VALUES (
+        $mailService->sendCustomerMail($data);
 
-    '$fullName',
-    '$email',
-    '$companyName',
-    '$requirement',
-    '$bookingDate',
-    '$bookingSlot'
+        writeLog("CUSTOMER MAIL SENT");
 
-)";
+        echo json_encode([
+            "success" => true,
+            "message" => "Consultation booked successfully"
+        ]);
 
-// ======================================================
-// EXECUTE
-// ======================================================
+    } catch (Exception $e) {
 
-if ($conn->query($sql) === TRUE) {
+        writeLog("MAIL ERROR: " . $e->getMessage());
 
-    echo json_encode([
-        "success" => true,
-        "message" => "Consultation booked successfully"
-    ]);
+        echo json_encode([
+            "success" => false,
+            "message" => "Mail sending failed"
+        ]);
+    }
 
 } else {
 
+    writeLog("DATABASE ERROR: " . $conn->error);
+
     echo json_encode([
         "success" => false,
-        "message" => "Failed to save booking"
+        "message" => "Database insert failed"
     ]);
-
 }
 
-$conn->close();
+$stmt->close();
 
-?>
+$conn->close();
