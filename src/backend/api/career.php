@@ -1,35 +1,74 @@
 <?php
 
-// =========================================================
-// ENABLE ERROR REPORTING
-// =========================================================
+/**
+ * =========================================================
+ * ERROR REPORTING
+ * =========================================================
+ */
 
 error_reporting(E_ALL);
 ini_set('display_errors', 1);
 
-// =========================================================
-// JSON RESPONSE
-// =========================================================
+/**
+ * =========================================================
+ * JSON RESPONSE
+ * =========================================================
+ */
 
 header("Content-Type: application/json");
 
-// =========================================================
-// CORS CONFIGURATION
-// =========================================================
+/**
+ * =========================================================
+ * CORS CONFIGURATION
+ * =========================================================
+ */
 
 header("Access-Control-Allow-Origin: *");
+
 header("Access-Control-Allow-Methods: POST");
+
 header("Access-Control-Allow-Headers: Content-Type");
 
-// =========================================================
-// DATABASE CONNECTION
-// =========================================================
+/**
+ * =========================================================
+ * DATABASE CONNECTION
+ * =========================================================
+ */
 
 include "../config/db.php";
 
-// =========================================================
-// ALLOW ONLY POST METHOD
-// =========================================================
+require_once "../services/MailService.php";
+
+/**
+ * =========================================================
+ * LOG FILE
+ * =========================================================
+ */
+
+$logFile = __DIR__ . '/mail-debug.log';
+
+/**
+ * =========================================================
+ * LOGGER
+ * =========================================================
+ */
+
+function writeLog($message)
+{
+    global $logFile;
+
+    file_put_contents(
+        $logFile,
+        "[" . date('Y-m-d H:i:s') . "] " . $message . PHP_EOL,
+        FILE_APPEND
+    );
+}
+
+/**
+ * =========================================================
+ * ALLOW ONLY POST METHOD
+ * =========================================================
+ */
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 
@@ -41,146 +80,160 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
-// =========================================================
-// GET FORM VALUES
-// =========================================================
+/**
+ * =========================================================
+ * GET FORM VALUES
+ * =========================================================
+ */
 
 $full_name = trim($_POST['full_name'] ?? '');
+
 $email = trim($_POST['email'] ?? '');
+
 $position = trim($_POST['position'] ?? '');
+
 $experience = trim($_POST['experience'] ?? '');
+
 $cover_letter = trim($_POST['cover_letter'] ?? '');
 
-// =========================================================
-// SERVER SIDE VALIDATION
-// =========================================================
+/**
+ * =========================================================
+ * VALIDATION
+ * =========================================================
+ */
 
-// FULL NAME VALIDATION
+$errors = [];
+
+/**
+ * =========================================================
+ * FULL NAME VALIDATION
+ * =========================================================
+ */
 
 if (empty($full_name)) {
 
-    echo json_encode([
-        "status" => false,
-        "message" => "Full name is required"
-    ]);
+    $errors['full_name'] =
+        "Full name is required";
 
-    exit;
+} elseif (strlen($full_name) < 3) {
+
+    $errors['full_name'] =
+        "Full name must be minimum 3 characters";
 }
 
-// MINIMUM NAME LENGTH
-
-if (strlen($full_name) < 3) {
-
-    echo json_encode([
-        "status" => false,
-        "message" => "Full name must be minimum 3 characters"
-    ]);
-
-    exit;
-}
-
-// EMAIL VALIDATION
+/**
+ * =========================================================
+ * EMAIL VALIDATION
+ * =========================================================
+ */
 
 if (empty($email)) {
 
-    echo json_encode([
-        "status" => false,
-        "message" => "Email is required"
-    ]);
+    $errors['email'] =
+        "Email is required";
 
-    exit;
+} elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+
+    $errors['email'] =
+        "Invalid email address";
 }
 
-// EMAIL FORMAT VALIDATION
-
-if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-
-    echo json_encode([
-        "status" => false,
-        "message" => "Invalid email address"
-    ]);
-
-    exit;
-}
-
-// POSITION VALIDATION
+/**
+ * =========================================================
+ * POSITION VALIDATION
+ * =========================================================
+ */
 
 if (empty($position)) {
 
-    echo json_encode([
-        "status" => false,
-        "message" => "Position is required"
-    ]);
-
-    exit;
+    $errors['position'] =
+        "Position is required";
 }
 
-// EXPERIENCE VALIDATION
+/**
+ * =========================================================
+ * EXPERIENCE VALIDATION
+ * =========================================================
+ */
 
 if (empty($experience)) {
 
-    echo json_encode([
-        "status" => false,
-        "message" => "Experience is required"
-    ]);
-
-    exit;
+    $errors['experience'] =
+        "Experience is required";
 }
 
-// COVER LETTER VALIDATION
+/**
+ * =========================================================
+ * COVER LETTER VALIDATION
+ * =========================================================
+ */
 
 if (empty($cover_letter)) {
 
-    echo json_encode([
-        "status" => false,
-        "message" => "Cover letter is required"
-    ]);
+    $errors['cover_letter'] =
+        "Cover letter is required";
 
-    exit;
+} elseif (strlen($cover_letter) < 20) {
+
+    $errors['cover_letter'] =
+        "Cover letter must be minimum 20 characters";
 }
 
-// COVER LETTER MINIMUM LENGTH
-
-if (strlen($cover_letter) < 20) {
-
-    echo json_encode([
-        "status" => false,
-        "message" => "Cover letter must be minimum 20 characters"
-    ]);
-
-    exit;
-}
-
-// =========================================================
-// FILE VALIDATION
-// =========================================================
+/**
+ * =========================================================
+ * FILE VALIDATION
+ * =========================================================
+ */
 
 if (!isset($_FILES['resume'])) {
 
+    $errors['resume'] =
+        "Resume file is required";
+}
+
+/**
+ * =========================================================
+ * RETURN VALIDATION ERRORS
+ * =========================================================
+ */
+
+if (!empty($errors)) {
+
+    writeLog("VALIDATION FAILED");
+
     echo json_encode([
         "status" => false,
-        "message" => "Resume file is required"
+        "errors" => $errors
     ]);
 
     exit;
 }
 
-// =========================================================
-// FILE VARIABLES
-// =========================================================
+/**
+ * =========================================================
+ * FILE VARIABLES
+ * =========================================================
+ */
 
 $file = $_FILES['resume'];
 
 $file_name = $file['name'];
+
 $file_tmp_name = $file['tmp_name'];
+
 $file_size = $file['size'];
+
 $file_error = $file['error'];
 
-// =========================================================
-// FILE ERROR CHECK
-// =========================================================
+/**
+ * =========================================================
+ * FILE ERROR CHECK
+ * =========================================================
+ */
 
 if ($file_error !== 0) {
+
+    writeLog("FILE UPLOAD ERROR");
 
     echo json_encode([
         "status" => false,
@@ -190,9 +243,11 @@ if ($file_error !== 0) {
     exit;
 }
 
-// =========================================================
-// FILE EXTENSION
-// =========================================================
+/**
+ * =========================================================
+ * FILE EXTENSION
+ * =========================================================
+ */
 
 $file_extension = strtolower(
     pathinfo(
@@ -201,9 +256,11 @@ $file_extension = strtolower(
     )
 );
 
-// =========================================================
-// ALLOWED FILE TYPES
-// =========================================================
+/**
+ * =========================================================
+ * ALLOWED FILE TYPES
+ * =========================================================
+ */
 
 $allowed_extensions = [
     'pdf',
@@ -211,9 +268,11 @@ $allowed_extensions = [
     'docx'
 ];
 
-// =========================================================
-// FILE TYPE VALIDATION
-// =========================================================
+/**
+ * =========================================================
+ * FILE TYPE VALIDATION
+ * =========================================================
+ */
 
 if (!in_array($file_extension, $allowed_extensions)) {
 
@@ -225,9 +284,11 @@ if (!in_array($file_extension, $allowed_extensions)) {
     exit;
 }
 
-// =========================================================
-// FILE SIZE VALIDATION
-// =========================================================
+/**
+ * =========================================================
+ * FILE SIZE VALIDATION
+ * =========================================================
+ */
 
 if ($file_size > 5 * 1024 * 1024) {
 
@@ -239,13 +300,13 @@ if ($file_size > 5 * 1024 * 1024) {
     exit;
 }
 
-// =========================================================
-// CREATE UPLOAD DIRECTORY
-// =========================================================
+/**
+ * =========================================================
+ * CREATE UPLOAD DIRECTORY
+ * =========================================================
+ */
 
 $upload_directory = "uploads/resumes/";
-
-// CHECK DIRECTORY EXISTS
 
 if (!is_dir($upload_directory)) {
 
@@ -256,11 +317,11 @@ if (!is_dir($upload_directory)) {
     );
 }
 
-// =========================================================
-// GENERATE FILE NAME USING CANDIDATE NAME + TIMESTAMP
-// =========================================================
-
-// REMOVE SPECIAL CHARACTERS FROM NAME
+/**
+ * =========================================================
+ * CLEAN FILE NAME
+ * =========================================================
+ */
 
 $clean_name = preg_replace(
     "/[^a-zA-Z0-9]/",
@@ -268,53 +329,62 @@ $clean_name = preg_replace(
     strtolower($full_name)
 );
 
-// REMOVE MULTIPLE UNDERSCORES
-
 $clean_name = preg_replace(
     '/_+/',
     '_',
     $clean_name
 );
 
-// REMOVE STARTING OR ENDING UNDERSCORES
+$clean_name = trim(
+    $clean_name,
+    '_'
+);
 
-$clean_name = trim($clean_name, '_');
-
-// CURRENT TIMESTAMP
+/**
+ * =========================================================
+ * GENERATE FINAL FILE NAME
+ * =========================================================
+ */
 
 $current_timestamp = date("Ymd_His");
 
-// FINAL FILE NAME
-
 $new_file_name =
-    $clean_name
-    . "_"
-    . $current_timestamp
-    . "."
-    . $file_extension;
+    $clean_name .
+    "_" .
+    $current_timestamp .
+    "." .
+    $file_extension;
 
-// =========================================================
-// FINAL FILE PATH
-// =========================================================
+/**
+ * =========================================================
+ * FINAL FILE PATH
+ * =========================================================
+ */
 
 $destination =
-    $upload_directory
-    . $new_file_name;
+    $upload_directory .
+    $new_file_name;
 
-// =========================================================
-// MOVE FILE
-// =========================================================
+/**
+ * =========================================================
+ * MOVE FILE
+ * =========================================================
+ */
 
 $upload_success = move_uploaded_file(
     $file_tmp_name,
     $destination
 );
 
-// =========================================================
-// FILE MOVE CHECK
-// =========================================================
+/**
+ * =========================================================
+ * FILE MOVE CHECK
+ * =========================================================
+ */
 
 if (!$upload_success) {
+
+    writeLog("FAILED TO MOVE FILE");
 
     echo json_encode([
         "status" => false,
@@ -324,9 +394,11 @@ if (!$upload_success) {
     exit;
 }
 
-// =========================================================
-// INSERT QUERY
-// =========================================================
+/**
+ * =========================================================
+ * INSERT QUERY
+ * =========================================================
+ */
 
 $sql = "
 
@@ -345,20 +417,26 @@ VALUES (?, ?, ?, ?, ?, ?)
 
 ";
 
-// =========================================================
-// PREPARE STATEMENT
-// =========================================================
+/**
+ * =========================================================
+ * PREPARE STATEMENT
+ * =========================================================
+ */
 
 $stmt = mysqli_prepare(
     $conn,
     $sql
 );
 
-// =========================================================
-// PREPARE VALIDATION
-// =========================================================
+/**
+ * =========================================================
+ * PREPARE VALIDATION
+ * =========================================================
+ */
 
 if (!$stmt) {
+
+    writeLog("DATABASE PREPARE FAILED");
 
     echo json_encode([
         "status" => false,
@@ -368,9 +446,11 @@ if (!$stmt) {
     exit;
 }
 
-// =========================================================
-// BIND PARAMETERS
-// =========================================================
+/**
+ * =========================================================
+ * BIND PARAMETERS
+ * =========================================================
+ */
 
 mysqli_stmt_bind_param(
     $stmt,
@@ -383,25 +463,181 @@ mysqli_stmt_bind_param(
     $cover_letter
 );
 
-// =========================================================
-// EXECUTE QUERY
-// =========================================================
+/**
+ * =========================================================
+ * EXECUTE QUERY
+ * =========================================================
+ */
 
 $execute = mysqli_stmt_execute($stmt);
 
-// =========================================================
-// SUCCESS RESPONSE
-// =========================================================
+/**
+ * =========================================================
+ * DATABASE INSERT CHECK
+ * =========================================================
+ */
 
 if ($execute) {
+
+    writeLog("CAREER APPLICATION INSERTED");
+
+    /**
+     * =========================================================
+     * INITIALIZE MAIL SERVICE
+     * =========================================================
+     */
+
+    $mailService = new MailService();
+
+    /**
+     * =========================================================
+     * ADMIN EMAIL BODY
+     * =========================================================
+     */
+
+    $adminBody = "
+        <h2>New Career Application</h2>
+
+        <hr>
+
+        <p>
+            <strong>Full Name:</strong>
+            {$full_name}
+        </p>
+
+        <p>
+            <strong>Email:</strong>
+            {$email}
+        </p>
+
+        <p>
+            <strong>Position:</strong>
+            {$position}
+        </p>
+
+        <p>
+            <strong>Experience:</strong>
+            {$experience}
+        </p>
+
+        <p>
+            <strong>Cover Letter:</strong><br>
+            {$cover_letter}
+        </p>
+
+        <p>
+            <strong>Resume:</strong>
+            {$new_file_name}
+        </p>
+    ";
+
+    /**
+     * =========================================================
+     * CUSTOMER EMAIL BODY
+     * =========================================================
+     */
+
+    $customerBody = "
+        <h2>Hello {$full_name},</h2>
+
+        <p>
+            Thank you for applying at
+            Deeptimaan Info Systems.
+        </p>
+
+        <p>
+            We have received your application for
+            the position of <strong>{$position}</strong>.
+        </p>
+
+        <p>
+            Our HR team will review your profile
+            and contact you shortly if shortlisted.
+        </p>
+
+        <br>
+
+        <p>
+            Regards,<br>
+            Deeptimaan Info System
+        </p>
+    ";
+
+    /**
+     * =========================================================
+     * SEND ADMIN EMAIL
+     * =========================================================
+     */
+
+    writeLog("SENDING ADMIN EMAIL");
+
+    $adminMailResponse = $mailService->sendMail([
+
+        'to_email' => 'contact@deeptimaan.com',
+
+        'to_name' => 'Admin',
+
+        'reply_to_email' => $email,
+
+        'reply_to_name' => $full_name,
+
+        'subject' => 'New Career Application',
+
+        'body' => $adminBody,
+
+        'attachments' => [
+            $destination
+        ]
+    ]);
+
+    writeLog(
+        "ADMIN MAIL RESPONSE: " .
+        json_encode($adminMailResponse)
+    );
+
+    /**
+     * =========================================================
+     * SEND CUSTOMER EMAIL
+     * =========================================================
+     */
+
+    writeLog("SENDING CUSTOMER EMAIL");
+
+    $customerMailResponse = $mailService->sendMail([
+
+        'to_email' => $email,
+
+        'to_name' => $full_name,
+
+        'subject' => 'Application Received Successfully',
+
+        'body' => $customerBody
+    ]);
+
+    writeLog(
+        "CUSTOMER MAIL RESPONSE: " .
+        json_encode($customerMailResponse)
+    );
+
+    /**
+     * =========================================================
+     * SUCCESS RESPONSE
+     * =========================================================
+     */
 
     echo json_encode([
         "status" => true,
         "message" => "Application submitted successfully",
-        "file_name" => $new_file_name
+        "file_name" => $new_file_name,
+        "adminMail" => $adminMailResponse,
+        "customerMail" => $customerMailResponse
     ]);
 
 } else {
+
+    writeLog("DATABASE INSERT FAILED");
+
+    writeLog(mysqli_stmt_error($stmt));
 
     echo json_encode([
         "status" => false,
@@ -409,11 +645,14 @@ if ($execute) {
     ]);
 }
 
-// =========================================================
-// CLOSE CONNECTIONS
-// =========================================================
+/**
+ * =========================================================
+ * CLOSE CONNECTIONS
+ * =========================================================
+ */
 
 mysqli_stmt_close($stmt);
+
 mysqli_close($conn);
 
 ?>

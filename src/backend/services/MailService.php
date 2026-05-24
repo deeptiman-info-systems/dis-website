@@ -50,25 +50,21 @@ class MailService
     {
         try {
 
-            $this->log("CREATING PHPMAILER INSTANCE");
-
             $mail = new PHPMailer(true);
 
             $mail->isSMTP();
 
-            $this->log("SMTP ENABLED");
+            $mail->Host       = $this->config['host'];
 
-            $mail->Host = $this->config['host'];
+            $mail->SMTPAuth   = true;
 
-            $mail->SMTPAuth = true;
+            $mail->Username   = $this->config['username'];
 
-            $mail->Username = $this->config['username'];
-
-            $mail->Password = $this->config['password'];
+            $mail->Password   = $this->config['password'];
 
             $mail->SMTPSecure = $this->config['encryption'];
 
-            $mail->Port = $this->config['port'];
+            $mail->Port       = $this->config['port'];
 
             $mail->Timeout = 30;
 
@@ -76,7 +72,7 @@ class MailService
 
             /**
              * =========================================================
-             * ENABLE SMTP DEBUG
+             * SMTP DEBUG
              * =========================================================
              */
 
@@ -87,17 +83,9 @@ class MailService
                 $this->log("SMTP DEBUG [$level]: $str");
             };
 
-            $this->log("SMTP HOST: " . $this->config['host']);
-
-            $this->log("SMTP PORT: " . $this->config['port']);
-
-            $this->log("SMTP USERNAME: " . $this->config['username']);
-
-            $this->log("SMTP ENCRYPTION: " . $this->config['encryption']);
-
             /**
              * =========================================================
-             * FROM EMAIL
+             * FROM
              * =========================================================
              */
 
@@ -105,8 +93,6 @@ class MailService
                 $this->config['from_email'],
                 $this->config['from_name']
             );
-
-            $this->log("FROM EMAIL SET");
 
             $mail->isHTML(true);
 
@@ -122,135 +108,111 @@ class MailService
 
     /**
      * =========================================================
-     * SEND ADMIN EMAIL
+     * REUSABLE SEND MAIL FUNCTION
      * =========================================================
      */
-    public function sendAdminMail($data)
+    public function sendMail($mailData)
     {
         try {
 
-            $this->log("STARTING ADMIN MAIL");
+            $this->log("STARTING SEND MAIL");
 
             $mail = $this->getMailer();
 
-            $mail->addAddress('contact@deeptimaan.com');
+            /**
+             * =========================================================
+             * TO EMAIL
+             * =========================================================
+             */
 
-            $this->log("ADMIN RECIPIENT ADDED");
-
-            $mail->addReplyTo(
-                $data['email'],
-                $data['fullName']
+            $mail->addAddress(
+                $mailData['to_email'],
+                $mailData['to_name'] ?? ''
             );
 
-            $this->log("REPLY TO ADDED");
+            $this->log("RECIPIENT ADDED");
 
-            $mail->Subject = 'New Consultation Booking';
+            /**
+             * =========================================================
+             * REPLY TO
+             * =========================================================
+             */
 
-            $mail->Body = "
-                <h2>New Consultation Request</h2>
+            if (!empty($mailData['reply_to_email'])) {
 
-                <hr>
+                $mail->addReplyTo(
+                    $mailData['reply_to_email'],
+                    $mailData['reply_to_name'] ?? ''
+                );
 
-                <p><strong>Name:</strong> {$data['fullName']}</p>
+                $this->log("REPLY TO ADDED");
+            }
 
-                <p><strong>Email:</strong> {$data['email']}</p>
+            /**
+             * =========================================================
+             * SUBJECT
+             * =========================================================
+             */
 
-                <p><strong>Company:</strong> {$data['companyName']}</p>
+            $mail->Subject = $mailData['subject'];
 
-                <p><strong>Requirement:</strong><br>{$data['requirement']}</p>
+            /**
+             * =========================================================
+             * BODY
+             * =========================================================
+             */
 
-                <p><strong>Date:</strong> {$data['bookingDate']}</p>
+            $mail->Body = $mailData['body'];
 
-                <p><strong>Slot:</strong> {$data['bookingSlot']}</p>
-            ";
+            /**
+             * =========================================================
+             * ALT BODY
+             * =========================================================
+             */
 
-            $this->log("ADMIN EMAIL BODY CREATED");
+            $mail->AltBody = strip_tags($mailData['body']);
+
+            /**
+             * =========================================================
+             * ATTACHMENTS (OPTIONAL)
+             * =========================================================
+             */
+
+            if (!empty($mailData['attachments'])) {
+
+                foreach ($mailData['attachments'] as $attachment) {
+
+                    $mail->addAttachment($attachment);
+                }
+            }
+
+            /**
+             * =========================================================
+             * SEND MAIL
+             * =========================================================
+             */
 
             $result = $mail->send();
 
-            $this->log("ADMIN EMAIL SENT SUCCESSFULLY");
+            $this->log("MAIL SENT SUCCESSFULLY");
 
-            return $result;
+            return [
+                'success' => true,
+                'message' => 'Mail sent successfully'
+            ];
 
         } catch (Exception $e) {
 
-            $this->log("ADMIN MAIL FAILED");
+            $this->log("MAIL FAILED");
 
             $this->log("ERROR MESSAGE: " . $e->getMessage());
 
             $this->log("PHPMAILER ERROR: " . $mail->ErrorInfo);
 
-            return false;
-        }
-    }
-
-    /**
-     * =========================================================
-     * SEND CUSTOMER EMAIL
-     * =========================================================
-     */
-    public function sendCustomerMail($data)
-    {
-        try {
-
-            $this->log("STARTING CUSTOMER MAIL");
-
-            $mail = $this->getMailer();
-
-            $mail->addAddress($data['email']);
-
-            $this->log("CUSTOMER RECIPIENT ADDED");
-
-            $mail->Subject = 'Consultation Request Received';
-
-            $mail->Body = "
-                <h2>Hello {$data['fullName']},</h2>
-
-                <p>
-                    Thank you for booking a consultation with us.
-                </p>
-
-                <p>
-                    Our team will contact you shortly.
-                </p>
-
-                <hr>
-
-                <h3>Booking Details</h3>
-
-                <p>
-                    <strong>Date:</strong> {$data['bookingDate']}
-                </p>
-
-                <p>
-                    <strong>Time:</strong> {$data['bookingSlot']}
-                </p>
-
-                <br>
-
-                <p>
-                    Regards,<br>
-                    Deeptimaan Info Systems
-                </p>
-            ";
-
-            $this->log("CUSTOMER EMAIL BODY CREATED");
-
-            $result = $mail->send();
-
-            $this->log("CUSTOMER EMAIL SENT SUCCESSFULLY");
-
-            return $result;
-
-        } catch (Exception $e) {
-
-            $this->log("CUSTOMER MAIL FAILED");
-
-            $this->log("ERROR MESSAGE: " . $e->getMessage());
-
-            $this->log("PHPMAILER ERROR: " . $mail->ErrorInfo);
-
-            return false;
+            return [
+                'success' => false,
+                'message' => $mail->ErrorInfo
+            ];
         }
     }
 }

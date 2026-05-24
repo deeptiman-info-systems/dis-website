@@ -1,79 +1,138 @@
 <?php
 
-// =====================================================
-// SET RESPONSE TYPE AS JSON
-// =====================================================
+/**
+ * =====================================================
+ * ERROR REPORTING
+ * =====================================================
+ */
+
+error_reporting(E_ALL);
+ini_set('display_errors', 1);
+
+/**
+ * =====================================================
+ * RESPONSE TYPE
+ * =====================================================
+ */
+
 header("Content-Type: application/json");
 
-// =====================================================
-// ALLOW API ACCESS FROM ANY DOMAIN (CORS)
-// =====================================================
+/**
+ * =====================================================
+ * CORS CONFIGURATION
+ * =====================================================
+ */
+
 header("Access-Control-Allow-Origin: *");
 
-// =====================================================
-// ALLOW ONLY POST REQUESTS
-// =====================================================
 header("Access-Control-Allow-Methods: POST");
 
-// =====================================================
-// ALLOW CONTENT-TYPE HEADER
-// =====================================================
 header("Access-Control-Allow-Headers: Content-Type");
 
+/**
+ * =====================================================
+ * INCLUDE FILES
+ * =====================================================
+ */
 
-// =====================================================
-// INCLUDE DATABASE CONNECTION FILE
-// =====================================================
 include "../config/db.php";
 
+require_once "../services/MailService.php";
 
-// =====================================================
-// READ JSON DATA FROM FRONTEND
-// =====================================================
-$data = json_decode(file_get_contents("php://input"));
+/**
+ * =====================================================
+ * LOG FILE
+ * =====================================================
+ */
 
+$logFile = __DIR__ . '/mail-debug.log';
 
-// =====================================================
-// GET VALUES SAFELY
-// =====================================================
-$full_name    = trim($data->full_name ?? '');
-$email        = trim($data->email ?? '');
-$mobile       = trim($data->mobile ?? '');
-$whatsapp     = trim($data->whatsapp ?? '');
-$country      = trim($data->country ?? '');
-$company_name = trim($data->company_name ?? '');
-$message      = trim($data->message ?? '');
+/**
+ * =====================================================
+ * LOGGER FUNCTION
+ * =====================================================
+ */
 
+function writeLog($message)
+{
+    global $logFile;
 
-// =====================================================
-// HANDLE MULTISELECT SERVICES
-// FRONTEND SENDS ARRAY
-// =====================================================
-$services = $data->services ?? [];
+    file_put_contents(
+        $logFile,
+        "[" . date('Y-m-d H:i:s') . "] " . $message . PHP_EOL,
+        FILE_APPEND
+    );
+}
 
+/**
+ * =====================================================
+ * READ JSON DATA
+ * =====================================================
+ */
 
-// =====================================================
-// VALIDATION ARRAY
-// =====================================================
+$data = json_decode(
+    file_get_contents("php://input"),
+    true
+);
+
+/**
+ * =====================================================
+ * GET VALUES SAFELY
+ * =====================================================
+ */
+
+$full_name    = trim($data['full_name'] ?? '');
+
+$email        = trim($data['email'] ?? '');
+
+$mobile       = trim($data['mobile'] ?? '');
+
+$whatsapp     = trim($data['whatsapp'] ?? '');
+
+$country      = trim($data['country'] ?? '');
+
+$company_name = trim($data['company_name'] ?? '');
+
+$message      = trim($data['message'] ?? '');
+
+/**
+ * =====================================================
+ * SERVICES ARRAY
+ * =====================================================
+ */
+
+$services = $data['services'] ?? [];
+
+/**
+ * =====================================================
+ * VALIDATION ARRAY
+ * =====================================================
+ */
+
 $errors = [];
 
+/**
+ * =====================================================
+ * FULL NAME VALIDATION
+ * =====================================================
+ */
 
-// =====================================================
-// FULL NAME VALIDATION
-// =====================================================
 if (empty($full_name)) {
 
     $errors["full_name"] = "Full name is required";
 
 } elseif (strlen($full_name) < 3) {
 
-    $errors["full_name"] = "Full name must be at least 3 characters";
+    $errors["full_name"] =
+        "Full name must be at least 3 characters";
 }
 
+/**
+ * =====================================================
+ * EMAIL VALIDATION
+ * =====================================================
+ */
 
-// =====================================================
-// EMAIL VALIDATION
-// =====================================================
 if (empty($email)) {
 
     $errors["email"] = "Email is required";
@@ -83,10 +142,12 @@ if (empty($email)) {
     $errors["email"] = "Invalid email format";
 }
 
+/**
+ * =====================================================
+ * MOBILE VALIDATION
+ * =====================================================
+ */
 
-// =====================================================
-// MOBILE VALIDATION
-// =====================================================
 if (empty($mobile)) {
 
     $errors["mobile"] = "Mobile number is required";
@@ -96,63 +157,81 @@ if (empty($mobile)) {
     $errors["mobile"] = "Invalid mobile number";
 }
 
+/**
+ * =====================================================
+ * WHATSAPP VALIDATION
+ * =====================================================
+ */
 
-// =====================================================
-// WHATSAPP VALIDATION
-// =====================================================
 if (!empty($whatsapp)) {
 
     if (!preg_match('/^[0-9]{10,15}$/', $whatsapp)) {
 
-        $errors["whatsapp"] = "Invalid WhatsApp number";
+        $errors["whatsapp"] =
+            "Invalid WhatsApp number";
     }
 }
 
+/**
+ * =====================================================
+ * COUNTRY VALIDATION
+ * =====================================================
+ */
 
-// =====================================================
-// COUNTRY VALIDATION
-// =====================================================
 if (empty($country)) {
 
     $errors["country"] = "Country is required";
 }
 
+/**
+ * =====================================================
+ * COMPANY NAME VALIDATION
+ * =====================================================
+ */
 
-// =====================================================
-// COMPANY NAME VALIDATION
-// =====================================================
 if (empty($company_name)) {
 
-    $errors["company_name"] = "Company name is required";
+    $errors["company_name"] =
+        "Company name is required";
 }
 
+/**
+ * =====================================================
+ * SERVICES VALIDATION
+ * =====================================================
+ */
 
-// =====================================================
-// SERVICES VALIDATION
-// =====================================================
 if (empty($services) || !is_array($services)) {
 
-    $errors["services"] = "Please select at least one service";
+    $errors["services"] =
+        "Please select at least one service";
 }
 
+/**
+ * =====================================================
+ * MESSAGE VALIDATION
+ * =====================================================
+ */
 
-// =====================================================
-// MESSAGE VALIDATION
-// =====================================================
 if (empty($message)) {
 
     $errors["message"] = "Message is required";
 
 } elseif (strlen($message) > 500) {
 
-    $errors["message"] = "Message cannot exceed 500 characters";
+    $errors["message"] =
+        "Message cannot exceed 500 characters";
 }
 
+/**
+ * =====================================================
+ * RETURN VALIDATION ERRORS
+ * =====================================================
+ */
 
-// =====================================================
-// RETURN VALIDATION ERRORS
-// =====================================================
 if (!empty($errors)) {
+
+    writeLog("VALIDATION FAILED");
 
     echo json_encode([
         "status" => false,
@@ -162,16 +241,20 @@ if (!empty($errors)) {
     exit;
 }
 
+/**
+ * =====================================================
+ * CONVERT SERVICES ARRAY TO STRING
+ * =====================================================
+ */
 
-// =====================================================
-// CONVERT SERVICES ARRAY TO STRING
-// =====================================================
 $services_string = implode(", ", $services);
 
+/**
+ * =====================================================
+ * PREPARE INSERT QUERY
+ * =====================================================
+ */
 
-// =====================================================
-// PREPARED SQL QUERY (SECURE)
-// =====================================================
 $stmt = $conn->prepare("
     INSERT INTO contacts
     (
@@ -190,25 +273,32 @@ $stmt = $conn->prepare("
     )
 ");
 
+/**
+ * =====================================================
+ * CHECK PREPARE ERROR
+ * =====================================================
+ */
 
-// =====================================================
-// CHECK PREPARE ERROR
-// =====================================================
 if (!$stmt) {
+
+    writeLog("DATABASE PREPARE FAILED");
+
+    writeLog($conn->error);
 
     echo json_encode([
         "status" => false,
-        "message" => "Database prepare failed",
-        "error" => $conn->error
+        "message" => "Database prepare failed"
     ]);
 
     exit;
 }
 
+/**
+ * =====================================================
+ * BIND PARAMETERS
+ * =====================================================
+ */
 
-// =====================================================
-// BIND PARAMETERS
-// =====================================================
 $stmt->bind_param(
     "ssssssss",
     $full_name,
@@ -221,33 +311,202 @@ $stmt->bind_param(
     $message
 );
 
+/**
+ * =====================================================
+ * EXECUTE QUERY
+ * =====================================================
+ */
 
-// =====================================================
-// EXECUTE QUERY
-// =====================================================
 if ($stmt->execute()) {
 
-    // SUCCESS RESPONSE
+    writeLog("CONTACT INSERTED SUCCESSFULLY");
+
+    /**
+     * =====================================================
+     * INITIALIZE MAIL SERVICE
+     * =====================================================
+     */
+
+    $mailService = new MailService();
+
+    /**
+     * =====================================================
+     * ADMIN EMAIL BODY
+     * =====================================================
+     */
+
+    $adminBody = "
+        <h2>New Contact Inquiry</h2>
+
+        <hr>
+
+        <p>
+            <strong>Full Name:</strong>
+            {$full_name}
+        </p>
+
+        <p>
+            <strong>Email:</strong>
+            {$email}
+        </p>
+
+        <p>
+            <strong>Mobile:</strong>
+            {$mobile}
+        </p>
+
+        <p>
+            <strong>WhatsApp:</strong>
+            {$whatsapp}
+        </p>
+
+        <p>
+            <strong>Country:</strong>
+            {$country}
+        </p>
+
+        <p>
+            <strong>Company Name:</strong>
+            {$company_name}
+        </p>
+
+        <p>
+            <strong>Services:</strong>
+            {$services_string}
+        </p>
+
+        <p>
+            <strong>Message:</strong><br>
+            {$message}
+        </p>
+    ";
+
+    /**
+     * =====================================================
+     * CUSTOMER EMAIL BODY
+     * =====================================================
+     */
+
+    $customerBody = "
+        <h2>Hello {$full_name},</h2>
+
+        <p>
+            Thank you for contacting us.
+        </p>
+
+        <p>
+            Our team has received your inquiry and
+            will connect with you shortly.
+        </p>
+
+        <hr>
+
+        <h3>Your Submitted Details</h3>
+
+        <p>
+            <strong>Company:</strong>
+            {$company_name}
+        </p>
+
+        <p>
+            <strong>Services:</strong>
+            {$services_string}
+        </p>
+
+        <br>
+
+        <p>
+            Regards,<br>
+            Deeptimaan Info Systems
+        </p>
+    ";
+
+    /**
+     * =====================================================
+     * SEND ADMIN EMAIL
+     * =====================================================
+     */
+
+    writeLog("SENDING ADMIN EMAIL");
+
+    $adminMailResponse = $mailService->sendMail([
+
+        'to_email' => 'contact@deeptimaan.com',
+
+        'to_name' => 'Admin',
+
+        'reply_to_email' => $email,
+
+        'reply_to_name' => $full_name,
+
+        'subject' => 'New Contact Inquiry',
+
+        'body' => $adminBody
+    ]);
+
+    writeLog(
+        "ADMIN MAIL RESPONSE: " .
+        json_encode($adminMailResponse)
+    );
+
+    /**
+     * =====================================================
+     * SEND CUSTOMER EMAIL
+     * =====================================================
+     */
+
+    writeLog("SENDING CUSTOMER EMAIL");
+
+    $customerMailResponse = $mailService->sendMail([
+
+        'to_email' => $email,
+
+        'to_name' => $full_name,
+
+        'subject' => 'We Received Your Inquiry',
+
+        'body' => $customerBody
+    ]);
+
+    writeLog(
+        "CUSTOMER MAIL RESPONSE: " .
+        json_encode($customerMailResponse)
+    );
+
+    /**
+     * =====================================================
+     * SUCCESS RESPONSE
+     * =====================================================
+     */
+
     echo json_encode([
         "status" => true,
-        "message" => "Contact Saved Successfully"
+        "message" => "Contact saved successfully",
+        "adminMail" => $adminMailResponse,
+        "customerMail" => $customerMailResponse
     ]);
 
 } else {
 
-    // FAILURE RESPONSE
+    writeLog("DATABASE INSERT FAILED");
+
+    writeLog($stmt->error);
+
     echo json_encode([
         "status" => false,
-        "message" => "Failed to Save Contact",
+        "message" => "Failed to save contact",
         "error" => $stmt->error
     ]);
 }
 
+/**
+ * =====================================================
+ * CLOSE CONNECTIONS
+ * =====================================================
+ */
 
-// =====================================================
-// CLOSE CONNECTION
-// =====================================================
 $stmt->close();
+
 $conn->close();
 
 ?>
