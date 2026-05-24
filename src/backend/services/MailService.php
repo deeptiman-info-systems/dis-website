@@ -2,6 +2,7 @@
 
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;
+use PHPMailer\PHPMailer\SMTP;
 
 require_once '../../PHPMailer/src/Exception.php';
 require_once '../../PHPMailer/src/PHPMailer.php';
@@ -11,118 +12,246 @@ class MailService
 {
     private $config;
 
+    private $logFile;
+
     public function __construct()
     {
         $this->config = require '../config/mail-config.php';
+
+        $this->logFile = __DIR__ . '/mail-debug.log';
+
+        $this->log("=================================================");
+
+        $this->log("MAIL SERVICE INITIALIZED");
+
+        $this->log("TIME: " . date('Y-m-d H:i:s'));
     }
 
+    /**
+     * =========================================================
+     * LOGGER
+     * =========================================================
+     */
+    private function log($message)
+    {
+        file_put_contents(
+            $this->logFile,
+            "[" . date('Y-m-d H:i:s') . "] " . $message . PHP_EOL,
+            FILE_APPEND
+        );
+    }
+
+    /**
+     * =========================================================
+     * CREATE MAILER
+     * =========================================================
+     */
     private function getMailer()
     {
-        $mail = new PHPMailer(true);
+        try {
 
-        $mail->isSMTP();
+            $this->log("CREATING PHPMAILER INSTANCE");
 
-        $mail->Host = $this->config['host'];
+            $mail = new PHPMailer(true);
 
-        $mail->SMTPAuth = true;
+            $mail->isSMTP();
 
-        $mail->Username = $this->config['username'];
+            $this->log("SMTP ENABLED");
 
-        $mail->Password = $this->config['password'];
+            $mail->Host = $this->config['host'];
 
-        $mail->SMTPSecure = $this->config['encryption'];
+            $mail->SMTPAuth = true;
 
-        $mail->Port = $this->config['port'];
+            $mail->Username = $this->config['username'];
 
-        $mail->Timeout = 30;
+            $mail->Password = $this->config['password'];
 
-        $mail->SMTPKeepAlive = false;
+            $mail->SMTPSecure = $this->config['encryption'];
 
-        $mail->SMTPDebug = 0;
+            $mail->Port = $this->config['port'];
 
-        $mail->setFrom(
-            $this->config['from_email'],
-            $this->config['from_name']
-        );
+            $mail->Timeout = 30;
 
-        $mail->isHTML(true);
+            $mail->SMTPKeepAlive = false;
 
-        return $mail;
+            /**
+             * =========================================================
+             * ENABLE SMTP DEBUG
+             * =========================================================
+             */
+
+            $mail->SMTPDebug = SMTP::DEBUG_SERVER;
+
+            $mail->Debugoutput = function ($str, $level) {
+
+                $this->log("SMTP DEBUG [$level]: $str");
+            };
+
+            $this->log("SMTP HOST: " . $this->config['host']);
+
+            $this->log("SMTP PORT: " . $this->config['port']);
+
+            $this->log("SMTP USERNAME: " . $this->config['username']);
+
+            $this->log("SMTP ENCRYPTION: " . $this->config['encryption']);
+
+            /**
+             * =========================================================
+             * FROM EMAIL
+             * =========================================================
+             */
+
+            $mail->setFrom(
+                $this->config['from_email'],
+                $this->config['from_name']
+            );
+
+            $this->log("FROM EMAIL SET");
+
+            $mail->isHTML(true);
+
+            return $mail;
+
+        } catch (Exception $e) {
+
+            $this->log("GETMAILER ERROR: " . $e->getMessage());
+
+            throw $e;
+        }
     }
 
+    /**
+     * =========================================================
+     * SEND ADMIN EMAIL
+     * =========================================================
+     */
     public function sendAdminMail($data)
     {
-        $mail = $this->getMailer();
+        try {
 
-        $mail->addAddress('contact@deeptimaan.com');
+            $this->log("STARTING ADMIN MAIL");
 
-        $mail->addReplyTo(
-            $data['email'],
-            $data['fullName']
-        );
+            $mail = $this->getMailer();
 
-        $mail->Subject = 'New Consultation Booking';
+            $mail->addAddress('contact@deeptimaan.com');
 
-        $mail->Body = "
-            <h2>New Consultation Request</h2>
+            $this->log("ADMIN RECIPIENT ADDED");
 
-            <hr>
+            $mail->addReplyTo(
+                $data['email'],
+                $data['fullName']
+            );
 
-            <p><strong>Name:</strong> {$data['fullName']}</p>
+            $this->log("REPLY TO ADDED");
 
-            <p><strong>Email:</strong> {$data['email']}</p>
+            $mail->Subject = 'New Consultation Booking';
 
-            <p><strong>Company:</strong> {$data['companyName']}</p>
+            $mail->Body = "
+                <h2>New Consultation Request</h2>
 
-            <p><strong>Requirement:</strong><br>{$data['requirement']}</p>
+                <hr>
 
-            <p><strong>Date:</strong> {$data['bookingDate']}</p>
+                <p><strong>Name:</strong> {$data['fullName']}</p>
 
-            <p><strong>Slot:</strong> {$data['bookingSlot']}</p>
-        ";
+                <p><strong>Email:</strong> {$data['email']}</p>
 
-        return $mail->send();
+                <p><strong>Company:</strong> {$data['companyName']}</p>
+
+                <p><strong>Requirement:</strong><br>{$data['requirement']}</p>
+
+                <p><strong>Date:</strong> {$data['bookingDate']}</p>
+
+                <p><strong>Slot:</strong> {$data['bookingSlot']}</p>
+            ";
+
+            $this->log("ADMIN EMAIL BODY CREATED");
+
+            $result = $mail->send();
+
+            $this->log("ADMIN EMAIL SENT SUCCESSFULLY");
+
+            return $result;
+
+        } catch (Exception $e) {
+
+            $this->log("ADMIN MAIL FAILED");
+
+            $this->log("ERROR MESSAGE: " . $e->getMessage());
+
+            $this->log("PHPMAILER ERROR: " . $mail->ErrorInfo);
+
+            return false;
+        }
     }
 
+    /**
+     * =========================================================
+     * SEND CUSTOMER EMAIL
+     * =========================================================
+     */
     public function sendCustomerMail($data)
     {
-        $mail = $this->getMailer();
+        try {
 
-        $mail->addAddress($data['email']);
+            $this->log("STARTING CUSTOMER MAIL");
 
-        $mail->Subject = 'Consultation Request Received';
+            $mail = $this->getMailer();
 
-        $mail->Body = "
-            <h2>Hello {$data['fullName']},</h2>
+            $mail->addAddress($data['email']);
 
-            <p>
-                Thank you for booking a consultation with us.
-            </p>
+            $this->log("CUSTOMER RECIPIENT ADDED");
 
-            <p>
-                Our team will contact you shortly.
-            </p>
+            $mail->Subject = 'Consultation Request Received';
 
-            <hr>
+            $mail->Body = "
+                <h2>Hello {$data['fullName']},</h2>
 
-            <h3>Booking Details</h3>
+                <p>
+                    Thank you for booking a consultation with us.
+                </p>
 
-            <p>
-                <strong>Date:</strong> {$data['bookingDate']}
-            </p>
+                <p>
+                    Our team will contact you shortly.
+                </p>
 
-            <p>
-                <strong>Time:</strong> {$data['bookingSlot']}
-            </p>
+                <hr>
 
-            <br>
+                <h3>Booking Details</h3>
 
-            <p>
-                Regards,<br>
-                Deeptimaan Info System
-            </p>
-        ";
+                <p>
+                    <strong>Date:</strong> {$data['bookingDate']}
+                </p>
 
-        return $mail->send();
+                <p>
+                    <strong>Time:</strong> {$data['bookingSlot']}
+                </p>
+
+                <br>
+
+                <p>
+                    Regards,<br>
+                    Deeptimaan Info Systems
+                </p>
+            ";
+
+            $this->log("CUSTOMER EMAIL BODY CREATED");
+
+            $result = $mail->send();
+
+            $this->log("CUSTOMER EMAIL SENT SUCCESSFULLY");
+
+            return $result;
+
+        } catch (Exception $e) {
+
+            $this->log("CUSTOMER MAIL FAILED");
+
+            $this->log("ERROR MESSAGE: " . $e->getMessage());
+
+            $this->log("PHPMAILER ERROR: " . $mail->ErrorInfo);
+
+            return false;
+        }
     }
 }
+?>

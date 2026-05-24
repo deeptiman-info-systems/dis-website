@@ -16,13 +16,9 @@
 
     <div class="careers-header">
 
-      <!-- SMALL TOP BADGE -->
-
       <span class="careers-badge">
         CAREERS
       </span>
-
-      <!-- MAIN TITLE -->
 
       <h2 class="careers-title">
 
@@ -33,8 +29,6 @@
         </span>
 
       </h2>
-
-      <!-- SUBTITLE -->
 
       <p class="careers-subtitle">
 
@@ -50,50 +44,40 @@
     <!-- MAIN CONTENT ROW -->
     <!-- ========================================================= -->
 
-    <div class="row g-5 align-items-center">
+    <div class="row g-5">
 
       <!-- ========================================================= -->
       <!-- LEFT COLUMN -->
       <!-- ========================================================= -->
 
-      <div class="col-lg-6">
-
-        <!-- CAREER CONTENT -->
+      <div class="col-lg-6 career-left-section">
 
         <div class="career-content">
 
-          <!-- LEFT TITLE -->
+          <span class="career-mini-badge">
+            WHY JOIN US
+          </span>
 
           <h3>
             Grow Your Career With Innovation & Excellence
           </h3>
 
-          <!-- DESCRIPTION -->
-
           <p>
-
             At Deeptimaan Info Systems, we believe talented people
-            build extraordinary technology solutions.
-
+            build extraordinary technology solutions. Join our
+            dynamic team and work on impactful projects using
+            modern technologies.
           </p>
 
-          <!-- ========================================================= -->
-          <!-- BENEFITS SECTION -->
-          <!-- ========================================================= -->
+          <!-- BENEFITS -->
 
           <div class="career-benefits">
 
-            <!-- ========================================================= -->
-            <!-- BENEFIT ITEM 1 -->
-            <!-- ========================================================= -->
+            <!-- ITEM 1 -->
 
             <div class="benefit-item">
 
-              <!-- ICON -->
-
               <div class="benefit-icon blue-gradient"></div>
-
-              <!-- TEXT -->
 
               <div>
 
@@ -102,24 +86,19 @@
                 </h4>
 
                 <p>
-                  Gain experience working on modern technologies.
+                  Gain real-world experience with modern tools,
+                  frameworks and enterprise-grade applications.
                 </p>
 
               </div>
 
             </div>
 
-            <!-- ========================================================= -->
-            <!-- BENEFIT ITEM 2 -->
-            <!-- ========================================================= -->
+            <!-- ITEM 2 -->
 
             <div class="benefit-item">
 
-              <!-- ICON -->
-
               <div class="benefit-icon purple-gradient"></div>
-
-              <!-- TEXT -->
 
               <div>
 
@@ -128,7 +107,29 @@
                 </h4>
 
                 <p>
-                  Work with talented professionals.
+                  Work closely with passionate developers,
+                  designers and technology leaders.
+                </p>
+
+              </div>
+
+            </div>
+
+            <!-- ITEM 3 -->
+
+            <div class="benefit-item">
+
+              <div class="benefit-icon cyan-gradient"></div>
+
+              <div>
+
+                <h4>
+                  Learning & Growth
+                </h4>
+
+                <p>
+                  Continuous learning opportunities, mentorship
+                  and professional growth support.
                 </p>
 
               </div>
@@ -147,32 +148,22 @@
 
       <div class="col-lg-6">
 
-        <!-- ========================================================= -->
-        <!-- FORM CARD -->
-        <!-- ========================================================= -->
-
         <div class="career-form-card">
-
-          <!-- FORM LABEL -->
 
           <span class="career-form-label">
             APPLY NOW
           </span>
 
-          <!-- FORM TITLE -->
-
           <h3>
             Submit Your Application
           </h3>
-
-          <!-- FORM SUBTITLE -->
 
           <p>
             Fill out the form below and upload your resume.
           </p>
 
           <!-- ========================================================= -->
-          <!-- REACTIVE FORM -->
+          <!-- FORM -->
           <!-- ========================================================= -->
 
           <form
@@ -185,19 +176,13 @@
 
           >
 
-            <!-- ========================================================= -->
-            <!-- FULL NAME FIELD -->
-            <!-- ========================================================= -->
+            <!-- FULL NAME -->
 
             <div class="form-group">
-
-              <!-- LABEL -->
 
               <label>
                 Full Name
               </label>
-
-              <!-- INPUT -->
 
               <input
 
@@ -209,67 +194,15 @@
 
               >
 
-              <!-- ========================================================= -->
-              <!-- FULL NAME VALIDATION -->
-              <!-- ========================================================= -->
-
-              @if (
-
-                careerForm.get('full_name')?.touched &&
-
-                careerForm.get('full_name')?.invalid
-
-              ) {
-
-                <div class="error-message">
-
-                  <!-- REQUIRED ERROR -->
-
-                  @if (
-
-                    careerForm.get('full_name')?.errors?.['required']
-
-                  ) {
-
-                    <span>
-                      Full name is required
-                    </span>
-
-                  }
-
-                  <!-- MIN LENGTH ERROR -->
-
-                  @if (
-
-                    careerForm.get('full_name')?.errors?.['minlength']
-
-                  ) {
-
-                    <span>
-                      Minimum 3 characters required
-                    </span>
-
-                  }
-
-                </div>
-
-              }
-
             </div>
 
-            <!-- ========================================================= -->
-            <!-- EMAIL FIELD -->
-            <!-- ========================================================= -->
+            <!-- EMAIL -->
 
             <div class="form-group">
-
-              <!-- LABEL -->
 
               <label>
                 Email Address
               </label>
-
-              <!-- INPUT -->
 
               <input
 
@@ -281,67 +214,15 @@
 
               >
 
-              <!-- ========================================================= -->
-              <!-- EMAIL VALIDATION -->
-              <!-- ========================================================= -->
-
-              @if (
-
-                careerForm.get('email')?.touched &&
-
-                careerForm.get('email')?.invalid
-
-              ) {
-
-                <div class="error-message">
-
-                  <!-- REQUIRED ERROR -->
-
-                  @if (
-
-                    careerForm.get('email')?.errors?.['required']
-
-                  ) {
-
-                    <span>
-                      Email is required
-                    </span>
-
-                  }
-
-                  <!-- INVALID EMAIL ERROR -->
-
-                  @if (
-
-                    careerForm.get('email')?.errors?.['email']
-
-                  ) {
-
-                    <span>
-                      Enter valid email address
-                    </span>
-
-                  }
-
-                </div>
-
-              }
-
             </div>
 
-            <!-- ========================================================= -->
-            <!-- POSITION FIELD -->
-            <!-- ========================================================= -->
+            <!-- POSITION -->
 
             <div class="form-group">
-
-              <!-- LABEL -->
 
               <label>
                 Position Applying For
               </label>
-
-              <!-- SELECT -->
 
               <select formControlName="position">
 
@@ -375,39 +256,15 @@
 
               </select>
 
-              <!-- VALIDATION -->
-
-              @if (
-
-                careerForm.get('position')?.touched &&
-
-                careerForm.get('position')?.invalid
-
-              ) {
-
-                <div class="error-message">
-
-                  Position is required
-
-                </div>
-
-              }
-
             </div>
 
-            <!-- ========================================================= -->
-            <!-- EXPERIENCE FIELD -->
-            <!-- ========================================================= -->
+            <!-- EXPERIENCE -->
 
             <div class="form-group">
-
-              <!-- LABEL -->
 
               <label>
                 Experience
               </label>
-
-              <!-- INPUT -->
 
               <input
 
@@ -419,43 +276,17 @@
 
               >
 
-              <!-- VALIDATION -->
-
-              @if (
-
-                careerForm.get('experience')?.touched &&
-
-                careerForm.get('experience')?.invalid
-
-              ) {
-
-                <div class="error-message">
-
-                  Experience is required
-
-                </div>
-
-              }
-
             </div>
 
-            <!-- ========================================================= -->
-            <!-- FILE UPLOAD -->
-            <!-- ========================================================= -->
+            <!-- FILE -->
 
             <div class="form-group">
-
-              <!-- LABEL -->
 
               <label>
                 Upload Resume
               </label>
 
-              <!-- FILE WRAPPER -->
-
               <div class="file-upload">
-
-                <!-- HIDDEN INPUT -->
 
                 <input
 
@@ -469,8 +300,6 @@
 
                 >
 
-                <!-- CUSTOM FILE DESIGN -->
-
                 <label
 
                   for="resumeUpload"
@@ -479,13 +308,9 @@
 
                 >
 
-                  <!-- UPLOAD ICON -->
-
                   <span class="upload-icon">
                     ↑
                   </span>
-
-                  <!-- FILE TEXT -->
 
                   <div>
 
@@ -503,33 +328,15 @@
 
               </div>
 
-              <!-- FILE ERROR -->
-
-              @if (fileError) {
-
-                <div class="error-message">
-
-                  {{ fileError }}
-
-                </div>
-
-              }
-
             </div>
 
-            <!-- ========================================================= -->
             <!-- COVER LETTER -->
-            <!-- ========================================================= -->
 
             <div class="form-group">
-
-              <!-- LABEL -->
 
               <label>
                 Cover Letter
               </label>
-
-              <!-- TEXTAREA -->
 
               <textarea
 
@@ -541,55 +348,9 @@
 
               ></textarea>
 
-              <!-- VALIDATION -->
-
-              @if (
-
-                careerForm.get('cover_letter')?.touched &&
-
-                careerForm.get('cover_letter')?.invalid
-
-              ) {
-
-                <div class="error-message">
-
-                  <!-- REQUIRED -->
-
-                  @if (
-
-                    careerForm.get('cover_letter')?.errors?.['required']
-
-                  ) {
-
-                    <span>
-                      Cover letter is required
-                    </span>
-
-                  }
-
-                  <!-- MIN LENGTH -->
-
-                  @if (
-
-                    careerForm.get('cover_letter')?.errors?.['minlength']
-
-                  ) {
-
-                    <span>
-                      Minimum 20 characters required
-                    </span>
-
-                  }
-
-                </div>
-
-              }
-
             </div>
 
-            <!-- ========================================================= -->
-            <!-- SUBMIT BUTTON -->
-            <!-- ========================================================= -->
+            <!-- BUTTON -->
 
             <button
 
