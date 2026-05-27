@@ -1,19 +1,221 @@
-.footer {
-  background-color: #c7c5cf; /* Light black / dark gray */
-  color: whitesmoke;
-  font-size: 0.9rem;
+/* =========================================================
+   PREMIUM SLIM FOOTER
+========================================================= */
 
-  p {
-    margin: 0;
+.footer-bar {
+
+  position: relative;
+
+  background:
+    linear-gradient(
+      135deg,
+      #0f172a,
+      #111827
+    );
+
+  border-top:
+    1px solid rgba(255,255,255,0.06);
+
+  overflow: hidden;
+}
+
+/* =========================================================
+   CONTAINER
+========================================================= */
+
+.footer-bar .container {
+
+  max-width: 1380px;
+
+  margin: auto;
+
+  padding:
+    14px 28px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  flex-wrap: wrap;
+}
+
+/* =========================================================
+   CONTACT
+========================================================= */
+
+.footer-contact {
+
+  display: flex;
+  align-items: center;
+
+  gap: 16px;
+
+  flex-wrap: wrap;
+}
+
+.footer-item {
+
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  color: rgba(255,255,255,0.72);
+
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.footer-item i {
+
+  color: #60a5fa;
+
+  font-size: 13px;
+}
+
+/* =========================================================
+   DIVIDER
+========================================================= */
+
+.footer-divider {
+
+  width: 1px;
+  height: 18px;
+
+  background:
+    rgba(255,255,255,0.12);
+}
+
+/* =========================================================
+   COPYRIGHT
+========================================================= */
+
+.footer-copy {
+
+  color: rgba(255,255,255,0.55);
+
+  font-size: 12px;
+  font-weight: 500;
+
+  text-align: center;
+}
+
+/* =========================================================
+   SOCIAL
+========================================================= */
+
+.footer-social {
+
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+}
+
+.footer-social a {
+
+  width: 32px;
+  height: 32px;
+
+  border-radius: 10px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  text-decoration: none;
+
+  background:
+    rgba(255,255,255,0.05);
+
+  border:
+    1px solid rgba(255,255,255,0.08);
+
+  color: rgba(255,255,255,0.72);
+
+  transition:
+    all 0.3s ease;
+}
+
+.footer-social a:hover {
+
+  transform: translateY(-2px);
+
+  background:
+    linear-gradient(
+      135deg,
+      #2563eb,
+      #3b82f6
+    );
+
+  color: #ffffff;
+
+  border-color: transparent;
+
+  box-shadow:
+    0 10px 25px rgba(37,99,235,0.30);
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 991px) {
+
+  .footer-bar .container {
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    text-align: center;
+
+    gap: 14px;
   }
 
-  a {
-    color: #ccc;
-    text-decoration: none;
-    transition: color 0.2s ease;
+  .footer-contact {
+
+    justify-content: center;
+  }
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 576px) {
+
+  .footer-bar .container {
+
+    padding:
+      16px 16px;
   }
 
-  a:hover {
-    color: #fff;
+  .footer-contact {
+
+    flex-direction: column;
+
+    gap: 10px;
+  }
+
+  .footer-divider {
+    display: none;
+  }
+
+  .footer-copy {
+
+    font-size: 11px;
+
+    line-height: 1.6;
+  }
+
+  .footer-social a {
+
+    width: 30px;
+    height: 30px;
+
+    border-radius: 8px;
   }
 }

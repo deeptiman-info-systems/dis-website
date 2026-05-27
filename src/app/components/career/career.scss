@@ -534,6 +534,26 @@ body {
   font-weight: 700;
 }
 
+.error-text {
+
+  display: block;
+
+  margin-top: 10px;
+
+  color: #ff4d4f;
+
+  font-size: 13px;
+
+  font-weight: 500;
+
+}
+
+.upload-error {
+
+  border: 1px solid #ff4d4f;
+
+}
+
 /* UPLOAD TEXT */
 
 .upload-box h4 {
@@ -692,4 +712,5 @@ body {
 
     text-align: center;
   }
+
 }

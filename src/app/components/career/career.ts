@@ -1,83 +1,169 @@
 import { Component } from '@angular/core';
+
 import { CommonModule } from '@angular/common';
+
 import { AlertService } from '../../shared/services/alert-service';
 
 import {
+
   FormBuilder,
+
   FormGroup,
+
   Validators,
+
   ReactiveFormsModule
+
 } from '@angular/forms';
 
 import {
+
   HttpClient,
-  
+
 } from '@angular/common/http';
+
 import { AppConstants } from '../common/constants/app-constants.const';
 
 @Component({
+
   selector: 'app-careers',
+
   standalone: true,
+
   imports: [
+
     CommonModule,
+
     ReactiveFormsModule,
+
   ],
+
   templateUrl: './career.html',
+
   styleUrls: ['./career.scss']
+
 })
+
 export class Career {
+
+  // =====================================================
+  // POSITIONS
+  // =====================================================
+
+  positions: string[] = [
+
+    'Frontend Developer',
+
+    'Backend Developer',
+
+    'Full Stack Developer',
+
+    'UI/UX Designer',
+
+    'QA Engineer',
+
+    'DevOps Engineer',
+
+    'Other'
+
+  ];
+
+  // =====================================================
+  // VARIABLES
+  // =====================================================
 
   careerForm!: FormGroup;
 
-  selectedFile!: File;
+  selectedFile: File | null = null;
 
-  selectedFileName = '';
+  selectedFileName: string = '';
 
-  fileError = '';
+  fileError: string = '';
 
-  isSubmitting = false;
+  isSubmitting: boolean = false;
 
   constants = AppConstants;
 
+  // =====================================================
+  // CONSTRUCTOR
+  // =====================================================
+
   constructor(
+
     private fb: FormBuilder,
+
     private http: HttpClient,
-private alertService: AlertService ) {
+
+    private alertService: AlertService
+
+  ) {
 
     this.careerForm = this.fb.group({
 
       full_name: [
+
         '',
+
         [
+
           Validators.required,
+
           Validators.minLength(3)
+
         ]
+
       ],
 
       email: [
+
         '',
+
         [
+
           Validators.required,
+
           Validators.email
+
         ]
+
       ],
 
       position: [
+
         '',
-        Validators.required
+
+        [
+
+          Validators.required
+
+        ]
+
       ],
 
       experience: [
+
         '',
-        Validators.required
+
+        [
+
+          Validators.required
+
+        ]
+
       ],
 
       cover_letter: [
+
         '',
+
         [
+
           Validators.required,
+
           Validators.minLength(20)
+
         ]
+
       ]
 
     });
@@ -88,15 +174,29 @@ private alertService: AlertService ) {
   // FILE SELECT
   // =====================================================
 
-  onFileSelected(event: any): void {
+  onFileSelected(event: Event): void {
 
     this.fileError = '';
 
-    const file = event.target.files[0];
+    const input = event.target as HTMLInputElement;
 
-    if (!file) {
+    // =====================================================
+    // EMPTY FILE VALIDATION
+    // =====================================================
+
+    if (!input.files || input.files.length === 0) {
+
+      this.fileError = 'Please upload your resume';
+
+      this.selectedFile = null;
+
+      this.selectedFileName = '';
+
       return;
+
     }
+
+    const file = input.files[0];
 
     const allowedTypes = [
 
@@ -108,31 +208,57 @@ private alertService: AlertService ) {
 
     ];
 
+    const maxSize = 5 * 1024 * 1024;
+
+    // =====================================================
     // FILE TYPE VALIDATION
+    // =====================================================
 
     if (!allowedTypes.includes(file.type)) {
 
       this.fileError =
+
         'Only PDF, DOC and DOCX files are allowed';
 
+      this.selectedFile = null;
+
+      this.selectedFileName = '';
+
+      input.value = '';
+
       return;
 
     }
 
+    // =====================================================
     // FILE SIZE VALIDATION
+    // =====================================================
 
-    if (file.size > 5 * 1024 * 1024) {
+    if (file.size > maxSize) {
 
       this.fileError =
+
         'File size must be less than 5MB';
+
+      this.selectedFile = null;
+
+      this.selectedFileName = '';
+
+      input.value = '';
 
       return;
 
     }
+
+    // =====================================================
+    // SUCCESS
+    // =====================================================
 
     this.selectedFile = file;
 
     this.selectedFileName = file.name;
+
+    this.fileError = '';
 
   }
 
@@ -144,14 +270,9 @@ private alertService: AlertService ) {
 
     this.fileError = '';
 
-    if (!this.selectedFile) {
-
-      this.fileError =
-        'Please upload your resume';
-
-      return;
-
-    }
+    // =====================================================
+    // FORM VALIDATION
+    // =====================================================
 
     if (this.careerForm.invalid) {
 
@@ -161,37 +282,77 @@ private alertService: AlertService ) {
 
     }
 
+    // =====================================================
+    // FILE VALIDATION
+    // =====================================================
+
+    if (!this.selectedFile) {
+
+      this.fileError =
+
+        'Please upload your resume';
+
+      return;
+
+    }
+
+    // =====================================================
+    // FORM DATA
+    // =====================================================
+
     const formData = new FormData();
 
     formData.append(
+
       'full_name',
+
       this.careerForm.value.full_name
+
     );
 
     formData.append(
+
       'email',
+
       this.careerForm.value.email
+
     );
 
     formData.append(
+
       'position',
+
       this.careerForm.value.position
+
     );
 
     formData.append(
+
       'experience',
+
       this.careerForm.value.experience
+
     );
 
     formData.append(
+
       'cover_letter',
+
       this.careerForm.value.cover_letter
+
     );
 
     formData.append(
+
       'resume',
+
       this.selectedFile
+
     );
+
+    // =====================================================
+    // API CALL
+    // =====================================================
 
     this.isSubmitting = true;
 
@@ -207,7 +368,10 @@ private alertService: AlertService ) {
 
         this.isSubmitting = false;
 
-        //alert(response.message);
+        // =====================================================
+        // SUCCESS ALERT
+        // =====================================================
+
         this.alertService.showAlert(
 
           'success',
@@ -216,12 +380,25 @@ private alertService: AlertService ) {
 
           response?.message ||
 
-          'Thank you for applying your jobs with us. Our team will reach out shortly.'
+          'Thank you for applying for jobs with us. Our team will reach out shortly.'
+
         );
 
-        this.careerForm.reset();
+        // =====================================================
+        // RESET FORM
+        // =====================================================
+
+        this.careerForm.reset({
+
+          position: ''
+
+        });
+
+        this.selectedFile = null;
 
         this.selectedFileName = '';
+
+        this.fileError = '';
 
       },
 
@@ -229,34 +406,39 @@ private alertService: AlertService ) {
 
         this.isSubmitting = false;
 
-        alert('Something went wrong');
-
         console.error(error);
+
         console.error(
-          'Contact form error:',
+
+          'Career form error:',
+
           error
+
         );
 
-        // ===============================================
+        // =====================================================
         // DEFAULT ERROR MESSAGE
-        // ===============================================
+        // =====================================================
 
         let errorMessage =
+
           'Something went wrong. Please try again later.';
 
-        // ===============================================
+        // =====================================================
         // BACKEND ERROR MESSAGE
-        // ===============================================
+        // =====================================================
 
         if (error?.error?.message) {
 
           errorMessage =
+
             error.error.message;
+
         }
 
-        // ===============================================
+        // =====================================================
         // ERROR ALERT
-        // ===============================================
+        // =====================================================
 
         this.alertService.showAlert(
 
@@ -265,6 +447,7 @@ private alertService: AlertService ) {
           'Submission Failed',
 
           errorMessage
+
         );
 
       }

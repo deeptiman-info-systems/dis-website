@@ -2,7 +2,8 @@
 TOP BAR
 =================================== -->
 
-<!-- <div class="top-bar py-2">
+<!--
+<div class="top-bar py-2">
 
   <div class="container d-flex justify-content-between align-items-center flex-wrap">
 
@@ -28,7 +29,8 @@ TOP BAR
 
   </div>
 
-</div> -->
+</div>
+-->
 
 
 
@@ -73,6 +75,7 @@ NAVBAR
     </a>
 
 
+
     <!-- ===================================
     MOBILE TOGGLER
     =================================== -->
@@ -101,7 +104,9 @@ NAVBAR
       <ul class="navbar-nav ms-auto align-items-lg-center">
 
 
-        <!-- HOME -->
+        <!-- ===================================
+        HOME
+        =================================== -->
 
         <li class="nav-item">
 
@@ -119,7 +124,9 @@ NAVBAR
 
 
 
-        <!-- ABOUT -->
+        <!-- ===================================
+        ABOUT US
+        =================================== -->
 
         <li class="nav-item dropdown">
 
@@ -197,25 +204,81 @@ NAVBAR
 
 
 
-        <!-- SERVICES -->
+        <!-- ===================================
+        SERVICES
+        =================================== -->
 
-        <li class="nav-item">
+        <li class="nav-item dropdown">
 
           <a
-            class="nav-link"
-            routerLink="/services"
-            routerLinkActive="active"
-            [routerLinkActiveOptions]="{ exact: true }">
+            class="nav-link dropdown-toggle"
+            role="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false">
 
             Services
 
           </a>
 
+          <ul class="dropdown-menu custom-dropdown">
+
+            <!-- IT STAFFING -->
+
+            <li>
+
+              <a
+                class="dropdown-item"
+                routerLink="/it-staffing"
+                routerLinkActive="active"
+                [routerLinkActiveOptions]="{ exact: true }">
+
+                IT Staffing
+
+              </a>
+
+            </li>
+
+            <!-- IT CONSULTING -->
+
+            <li>
+
+              <a
+                class="dropdown-item"
+                routerLink="/it-consulting"
+                routerLinkActive="active"
+                [routerLinkActiveOptions]="{ exact: true }">
+
+                IT Consulting
+
+              </a>
+
+            </li>
+
+            <!-- SOFTWARE DEVELOPMENT -->
+
+            <li>
+
+              <a
+                class="dropdown-item"
+                routerLink="/it-development"
+                routerLinkActive="active"
+                [routerLinkActiveOptions]="{ exact: true }">
+
+                Software Development
+
+              </a>
+
+            </li>
+
+          </ul>
+
         </li>
 
 
 
-        <!-- CLIENTS -->
+        <!-- ===================================
+        CLIENTS
+        =================================== -->
 
         <li class="nav-item">
 
@@ -232,7 +295,10 @@ NAVBAR
         </li>
 
 
-         <!-- CONTACT -->
+
+        <!-- ===================================
+        CAREERS
+        =================================== -->
 
         <li class="nav-item">
 
@@ -248,7 +314,11 @@ NAVBAR
 
         </li>
 
-        <!-- CONTACT -->
+
+
+        <!-- ===================================
+        CONTACT
+        =================================== -->
 
         <li class="nav-item">
 
@@ -266,16 +336,21 @@ NAVBAR
 
 
 
-        <!-- BUTTON -->
+        <!-- ===================================
+        CTA BUTTON
+        =================================== -->
 
-       <li class="nav-item ms-md-3 mt-3 mt-lg-0">
-  <a
-    routerLink="/consultation"
-    class="btn btn-primary quote-btn text-nowrap">
-    Schedule Consultation
-  </a>
-</li>
+        <li class="nav-item ms-md-3 mt-3 mt-lg-0">
 
+          <a
+            routerLink="/consultation"
+            class="btn btn-primary quote-btn text-nowrap">
+
+            Schedule Consultation
+
+          </a>
+
+        </li>
 
       </ul>
 

@@ -3,15 +3,20 @@ GLOBAL
 =================================== */
 
 *{
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html,
+body{
+  overflow-x:hidden;
 }
 
 body{
-  font-family: 'Montserrat', sans-serif;
-  background: #fff;
-  overflow-x: hidden;
+  font-family:'Montserrat',sans-serif;
+  background:#ffffff;
+  color:#0f172a;
 }
 
 
@@ -20,47 +25,54 @@ TOP BAR
 =================================== */
 
 .top-bar{
-  background: #fafafa;
-  border-bottom: 1px solid #eee;
-  font-size: 14px;
+  background:#f8fafc;
+  border-bottom:1px solid rgba(226,232,240,0.8);
+  font-size:14px;
 }
 
 .top-bar .container{
-  padding-left: 40px;
-  padding-right: 40px;
+  padding-left:40px;
+  padding-right:40px;
 }
 
 .social-link{
-  color: #666;
-  font-size: 16px;
-  transition: 0.3s ease;
+  color:#64748b;
+  font-size:16px;
+  transition:0.3s ease;
 }
 
 .social-link:hover{
-  color: #000;
+  color:#2563eb;
 }
 
 
 /* ===================================
-NAVBAR
+PREMIUM NAVBAR
 =================================== */
 
 .navbar{
-  background: #fff;
-  padding: 14px 0;
-  border-bottom: 1px solid #f1f1f1;
-  z-index: 999;
+
+  position:sticky;
+  top:0;
+  z-index:999;
+
+  padding:16px 0;
+
+  background:rgba(255,255,255,0.82);
+
+  backdrop-filter:blur(22px);
+
+  border-bottom:1px solid rgba(226,232,240,0.7);
+
+  box-shadow:
+    0 10px 40px rgba(15,23,42,0.05);
+
+  transition:all 0.35s ease;
 }
 
 .navbar .container{
-  padding-left: 40px;
-  padding-right: 40px;
-}
-
-.navbar-nav{
-  gap: 10px;
-  margin-left: 80px !important;
-  align-items: center;
+  padding-left:40px;
+  padding-right:40px;
 }
 
 
@@ -69,55 +81,100 @@ LOGO
 =================================== */
 
 .dis-logo{
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  text-decoration: none;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  text-decoration:none;
+  transition:0.3s ease;
+}
+
+.dis-logo:hover{
+  transform:translateY(-2px);
 }
 
 .dis-icon{
-  width: 60px;
-  height: 60px;
-  border-radius: 50%;
-  background: #111;
-  color: #fff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 22px;
-  font-weight: 800;
+
+  width:58px;
+  height:58px;
+
+  border-radius:18px;
+
+  background:#000000;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  color:#ffffff;
+
+  font-size:20px;
+  font-weight:900;
+
+  letter-spacing:1px;
+
+  box-shadow:
+    0 16px 40px rgba(0,0,0,0.22);
 }
 
 .dis-text{
-  display: flex;
-  flex-direction: column;
+  display:flex;
+  flex-direction:column;
 }
 
 .dis-main{
-  font-size: 30px;
-  font-weight: 800;
-  letter-spacing: 2px;
-  color: #000;
+
+  font-size:28px;
+  font-weight:900;
+
+  letter-spacing:1.5px;
+
+  color:#0f172a;
+
+  line-height:1;
 }
 
 .dis-sub-wrapper{
-  display: flex;
-  align-items: center;
-  margin-top: 4px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-top:6px;
 }
 
 .dis-sub{
-  font-size: 10px;
-  letter-spacing: 4px;
-  color: #444;
-  margin: 0 8px;
-  font-weight: bold;
+
+  font-size:10px;
+  font-weight:800;
+
+  letter-spacing:3px;
+
+  color:#64748b;
+
+  white-space:nowrap;
 }
 
 .line{
-  width: 40px;
-  height: 2px;
-  background: #444;
+
+  width:24px;
+  height:1px;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      #94a3b8,
+      transparent
+    );
+}
+
+
+/* ===================================
+NAV ITEMS
+=================================== */
+
+.navbar-nav{
+  gap:8px;
+  margin-left:70px !important;
+  align-items:center;
 }
 
 
@@ -127,173 +184,388 @@ NAV LINKS
 
 .nav-link{
 
-  position: relative;
+  position:relative;
 
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  display:flex;
+  align-items:center;
+  justify-content:center;
 
-  padding: 10px 18px !important;
+  padding:12px 18px !important;
 
-  color: #1a1a1a !important;
+  color:#334155 !important;
 
-  font-size: 15px;
-  font-weight: 700;
+  font-size:14px;
+  font-weight:700;
 
-  text-transform: uppercase;
+  letter-spacing:0.3px;
 
-  border-radius: 12px;
+  border-radius:14px;
 
-  text-decoration: none !important;
+  text-decoration:none !important;
 
-  transition: all 0.3s ease;
+  transition:
+    all 0.3s ease;
+
+  white-space:nowrap;
 }
 
-.navbar .nav-link {
-  white-space: nowrap;
+.nav-link:hover{
+
+  color:#2563eb !important;
+
+  background:
+    rgba(37,99,235,0.06);
 }
 
+.nav-link.active{
 
-/* UNDERLINE */
+  color:#2563eb !important;
 
-.nav-link::after{
-
-  content: '';
-
-  position: absolute;
-
-  left: 50%;
-  bottom: 5px;
-
-  width: 0;
-
-  height: 2px;
-
-  background: #000;
-
-  border-radius: 50px;
-
-  transform: translateX(-50%);
-
-  transition: width 0.3s ease;
-}
-
-
-/* HOVER */
-
-.nav-link:hover::after{
-  width: 55%;
-}
-
-
-/* ACTIVE */
-
-.nav-link.active::after{
-  width: 55%;
-}
-
-
-/* REMOVE FOCUS */
-
-.nav-link:focus,
-.dropdown-toggle:focus{
-  outline: none !important;
-  box-shadow: none !important;
-}
-
-
-/* REMOVE DROPDOWN ARROW BORDER */
-
-.dropdown-toggle::after{
-  border: none !important;
+  background:
+    rgba(37,99,235,0.08);
 }
 
 
 /* ===================================
-DROPDOWN
+MODERN UNDERLINE
+=================================== */
+
+.nav-link::before{
+
+  content:"";
+
+  position:absolute;
+
+  left:18px;
+  bottom:8px;
+
+  width:0;
+  height:2px;
+
+  border-radius:999px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #2563eb,
+      #6366f1
+    );
+
+  transition:0.3s ease;
+}
+
+.nav-link:hover::before,
+.nav-link.active::before{
+
+  width:calc(100% - 36px);
+}
+
+
+/* ===================================
+REMOVE DROPDOWN ARROW
+=================================== */
+
+.dropdown-toggle::after{
+  display:none !important;
+  content:none !important;
+}
+
+
+/* ===================================
+REMOVE FOCUS
+=================================== */
+
+.nav-link:focus,
+.dropdown-toggle:focus,
+.navbar-toggler:focus{
+  outline:none !important;
+  box-shadow:none !important;
+}
+
+
+/* ===================================
+DROPDOWN MENU
 =================================== */
 
 .custom-dropdown{
-  border: none;
-  border-radius: 16px;
-  padding: 10px;
-  min-width: 240px;
-  margin-top: 12px;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+
+  border:none;
+
+  border-radius:22px;
+
+  padding:12px;
+
+  min-width:260px;
+
+  margin-top:14px;
+
+  background:
+    rgba(255,255,255,0.92);
+
+  backdrop-filter:blur(24px);
+
+  box-shadow:
+    0 25px 70px rgba(15,23,42,0.12);
+
+  animation:
+    dropdownFade 0.28s ease;
 }
 
+
+/* ===================================
+DROPDOWN ITEMS
+=================================== */
+
 .custom-dropdown .dropdown-item{
-  padding: 12px 16px;
-  border-radius: 10px;
-  font-size: 14px;
-  font-weight: 600;
-  transition: 0.3s ease;
+
+  padding:
+    14px
+    16px;
+
+  border-radius:14px;
+
+  font-size:14px;
+  font-weight:700;
+
+  color:#0f172a;
+
+  transition:
+    all 0.28s ease;
 }
 
 .custom-dropdown .dropdown-item:hover{
-  background: rgba(0,0,0,0.05);
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(37,99,235,0.08),
+      rgba(99,102,241,0.08)
+    );
+
+  color:#2563eb;
+
+  transform:translateX(4px);
 }
 
 
 /* ===================================
-BUTTON
+CTA BUTTON
 =================================== */
 
 .quote-btn{
-  padding: 10px 24px !important;
-  border-radius: 12px !important;
-  font-size: 14px !important;
-  font-weight: 700 !important;
+
+  position:relative;
+
+  padding:
+    14px
+    24px !important;
+
+  border:none !important;
+
+  border-radius:16px !important;
+
+  background:
+    linear-gradient(
+      135deg,
+      #2563eb,
+      #3b82f6,
+      #6366f1
+    );
+
+  color:#ffffff !important;
+
+  font-size:14px !important;
+  font-weight:800 !important;
+
+  overflow:hidden;
+
+  transition:
+    all 0.35s ease;
+
+  box-shadow:
+    0 20px 50px rgba(37,99,235,0.28);
+}
+
+.quote-btn::before{
+
+  content:"";
+
+  position:absolute;
+
+  top:0;
+  left:-120%;
+
+  width:100%;
+  height:100%;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(255,255,255,0.28),
+      transparent
+    );
+
+  transition:0.7s ease;
+}
+
+.quote-btn:hover::before{
+  left:120%;
+}
+
+.quote-btn:hover{
+
+  transform:translateY(-4px);
+
+  box-shadow:
+    0 28px 70px rgba(37,99,235,0.34);
 }
 
 
 /* ===================================
-RESPONSIVE
+TOGGLER
+=================================== */
+
+.navbar-toggler{
+
+  border:none !important;
+
+  padding:10px 12px;
+
+  border-radius:14px;
+
+  background:
+    rgba(37,99,235,0.08);
+}
+
+
+/* ===================================
+MOBILE NAVBAR
 =================================== */
 
 @media(max-width:991px){
 
+  .navbar{
+    padding:14px 0;
+  }
+
+  .navbar .container{
+    padding-left:18px;
+    padding-right:18px;
+  }
+
+  .navbar-collapse{
+
+    margin-top:18px;
+
+    padding:22px;
+
+    border-radius:24px;
+
+    background:
+      rgba(255,255,255,0.96);
+
+    backdrop-filter:blur(24px);
+
+    box-shadow:
+      0 24px 60px rgba(15,23,42,0.08);
+  }
+
   .navbar-nav{
-    margin-left: 0 !important;
-    padding-top: 18px;
-    align-items: flex-start;
+
+    margin-left:0 !important;
+
+    gap:6px;
+
+    align-items:stretch !important;
   }
 
   .nav-link{
-    width: 100%;
-    justify-content: flex-start;
+
+    width:100%;
+
+    justify-content:flex-start;
+
+    border-radius:14px;
   }
 
-  .quote-btn{
-    margin-top: 10px;
+  .nav-link::before{
+    display:none;
   }
 
   .custom-dropdown{
-    width: 100%;
-    box-shadow: none;
-    border: 1px solid #eee;
+
+    margin-top:10px;
+
+    padding:10px;
+
+    border-radius:18px;
+
+    background:
+      rgba(248,250,252,0.95);
+
+    box-shadow:none;
+  }
+
+  .quote-btn{
+
+    width:100%;
+
+    justify-content:center;
+
+    margin-top:10px;
   }
 }
 
 
+/* ===================================
+SMALL MOBILE
+=================================== */
+
 @media(max-width:768px){
 
   .dis-main{
-    font-size: 22px;
+    font-size:20px;
   }
 
   .dis-sub{
-    font-size: 8px;
-    letter-spacing: 2px;
+    font-size:8px;
+    letter-spacing:2px;
   }
 
   .dis-icon{
-    width: 45px;
-    height: 45px;
-    font-size: 18px;
+
+    width:48px;
+    height:48px;
+
+    font-size:16px;
+
+    border-radius:14px;
   }
 
   .line{
-    width: 18px;
+    width:16px;
+  }
+}
+
+
+/* ===================================
+ANIMATION
+=================================== */
+
+@keyframes dropdownFade{
+
+  from{
+    opacity:0;
+    transform:
+      translateY(12px)
+      scale(0.98);
+  }
+
+  to{
+    opacity:1;
+    transform:
+      translateY(0)
+      scale(1);
   }
 }

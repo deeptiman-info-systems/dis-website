@@ -1,0 +1,475 @@
+/* =========================================================
+   PREMIUM IT CONSULTING PAGE
+========================================================= */
+
+.it-consulting-page {
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(135deg, #f8fafc 0%, #eef2ff 45%, #f8fafc 100%);
+  padding: 120px 0;
+}
+
+.container {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  max-width: 1380px;
+  margin: auto;
+  padding: 0 40px;
+}
+
+/* =========================================================
+   BACKGROUND EFFECTS
+========================================================= */
+
+.bg-gradient {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.16;
+}
+
+.bg-1 {
+  width: 420px;
+  height: 420px;
+  background: #3b82f6;
+  top: -120px;
+  left: -120px;
+}
+
+.bg-2 {
+  width: 350px;
+  height: 350px;
+  background: #6366f1;
+  right: -80px;
+  bottom: 100px;
+}
+
+.grid-overlay {
+  position: absolute;
+  inset: 0;
+
+  background-image:
+    linear-gradient(rgba(15,23,42,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15,23,42,0.03) 1px, transparent 1px);
+
+  background-size: 80px 80px;
+}
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.consulting-hero {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 80px;
+  align-items: center;
+  margin-bottom: 140px;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: rgba(37,99,235,0.08);
+  color: #2563eb;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+  margin-bottom: 28px;
+}
+
+.hero-left h1 {
+  font-size: 74px;
+  line-height: 1;
+  font-weight: 900;
+  color: #0f172a;
+  margin-bottom: 30px;
+  letter-spacing: -3px;
+}
+
+.hero-left h1 span {
+  background: linear-gradient(135deg, #2563eb, #6366f1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-left p {
+  font-size: 18px;
+  line-height: 1.95;
+  color: #475569;
+  max-width: 650px;
+  margin-bottom: 40px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 18px;
+  margin-bottom: 50px;
+  flex-wrap: wrap;
+}
+
+.primary-btn,
+.secondary-btn,
+.cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  padding: 16px 32px;
+  border-radius: 18px;
+  font-size: 15px;
+  font-weight: 800;
+  transition: all 0.35s ease;
+}
+
+.primary-btn,
+.cta-btn {
+  background: linear-gradient(135deg, #2563eb, #6366f1);
+  color: #fff;
+  box-shadow: 0 20px 50px rgba(37,99,235,0.25);
+}
+
+.primary-btn:hover,
+.cta-btn:hover {
+  transform: translateY(-5px);
+}
+
+.secondary-btn {
+  background: rgba(255,255,255,0.7);
+  border: 1px solid rgba(226,232,240,0.9);
+  color: #0f172a;
+  backdrop-filter: blur(12px);
+}
+
+.secondary-btn:hover {
+  transform: translateY(-5px);
+}
+
+/* =========================================================
+   STATS
+========================================================= */
+
+.hero-stats {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.stat-card {
+  min-width: 180px;
+  padding: 24px;
+  border-radius: 26px;
+  background: rgba(255,255,255,0.78);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.9);
+  box-shadow: 0 20px 50px rgba(15,23,42,0.06);
+}
+
+.stat-card h3 {
+  font-size: 34px;
+  font-weight: 900;
+  color: #2563eb;
+  margin-bottom: 8px;
+}
+
+.stat-card span {
+  color: #64748b;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* =========================================================
+   RIGHT CARD
+========================================================= */
+
+.consulting-card {
+  position: relative;
+  padding: 42px;
+  border-radius: 34px;
+  background: rgba(255,255,255,0.75);
+  backdrop-filter: blur(24px);
+  border: 1px solid rgba(255,255,255,0.9);
+  box-shadow: 0 35px 80px rgba(15,23,42,0.12);
+}
+
+.consulting-header {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(37,99,235,0.08);
+  color: #2563eb;
+  font-size: 13px;
+  font-weight: 800;
+  margin-bottom: 24px;
+}
+
+.pulse-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #2563eb;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+.consulting-card h2 {
+  font-size: 36px;
+  line-height: 1.2;
+  margin-bottom: 28px;
+  color: #0f172a;
+}
+
+.consulting-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.consulting-card ul li {
+  position: relative;
+  padding-left: 28px;
+  margin-bottom: 18px;
+  color: #334155;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.consulting-card ul li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 11px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #2563eb, #6366f1);
+}
+
+/* =========================================================
+   SERVICES
+========================================================= */
+
+.section-heading {
+  text-align: center;
+  max-width: 820px;
+  margin: auto;
+  margin-bottom: 70px;
+}
+
+.section-heading span {
+  display: inline-block;
+  margin-bottom: 16px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #2563eb;
+}
+
+.section-heading h2 {
+  font-size: 56px;
+  line-height: 1.1;
+  margin-bottom: 24px;
+  color: #0f172a;
+}
+
+.section-heading p {
+  font-size: 18px;
+  line-height: 1.9;
+  color: #64748b;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.service-card {
+  position: relative;
+  padding: 36px;
+  border-radius: 30px;
+  background: rgba(255,255,255,0.75);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255,255,255,0.9);
+  transition: all 0.35s ease;
+  overflow: hidden;
+}
+
+.service-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 30px 70px rgba(15,23,42,0.08);
+}
+
+.service-icon {
+  width: 70px;
+  height: 70px;
+  border-radius: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+  font-size: 22px;
+  font-weight: 900;
+  color: #fff;
+  background: linear-gradient(135deg, #2563eb, #6366f1);
+}
+
+.service-card h3 {
+  font-size: 24px;
+  margin-bottom: 18px;
+  color: #0f172a;
+}
+
+.service-card p {
+  color: #64748b;
+  line-height: 1.9;
+  font-size: 15px;
+}
+
+/* =========================================================
+   CTA SECTION
+========================================================= */
+
+.consulting-cta {
+  margin-top: 140px;
+  padding: 60px;
+  border-radius: 40px;
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  color: #fff;
+}
+
+.cta-content span {
+  color: #93c5fd;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.cta-content h2 {
+  font-size: 54px;
+  line-height: 1.1;
+  margin: 18px 0;
+}
+
+.cta-content p {
+  font-size: 17px;
+  line-height: 1.9;
+  color: rgba(255,255,255,0.7);
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 1024px) {
+
+  .consulting-hero {
+    grid-template-columns: 1fr;
+    gap: 60px;
+  }
+
+  .hero-left,
+  .section-heading {
+    text-align: center;
+  }
+
+  .hero-actions,
+  .hero-stats {
+    justify-content: center;
+  }
+
+  .services-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .consulting-cta {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .hero-left h1 {
+    font-size: 58px;
+  }
+
+  .section-heading h2 {
+    font-size: 44px;
+  }
+}
+
+@media (max-width: 768px) {
+
+  .container {
+    padding: 0 20px;
+  }
+
+  .it-consulting-page {
+    padding: 80px 0;
+  }
+
+  .hero-left h1 {
+    font-size: 42px;
+    letter-spacing: -2px;
+  }
+
+  .hero-left p {
+    font-size: 15px;
+  }
+
+  .consulting-card h2 {
+    font-size: 28px;
+  }
+
+  .section-heading h2 {
+    font-size: 36px;
+  }
+
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .consulting-cta {
+    padding: 40px 24px;
+    border-radius: 28px;
+  }
+
+  .cta-content h2 {
+    font-size: 36px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+  }
+
+  .primary-btn,
+  .secondary-btn,
+  .cta-btn {
+    width: 100%;
+  }
+
+  .consulting-card,
+  .service-card {
+    padding: 28px;
+  }
+}
+

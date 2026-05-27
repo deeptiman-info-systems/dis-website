@@ -54,17 +54,17 @@ class MailService
 
             $mail->isSMTP();
 
-            $mail->Host       = $this->config['host'];
+            $mail->Host = $this->config['host'];
 
-            $mail->SMTPAuth   = true;
+            $mail->SMTPAuth = true;
 
-            $mail->Username   = $this->config['username'];
+            $mail->Username = $this->config['username'];
 
-            $mail->Password   = $this->config['password'];
+            $mail->Password = $this->config['password'];
 
             $mail->SMTPSecure = $this->config['encryption'];
 
-            $mail->Port       = $this->config['port'];
+            $mail->Port = $this->config['port'];
 
             $mail->Timeout = 30;
 
@@ -76,7 +76,7 @@ class MailService
              * =========================================================
              */
 
-            $mail->SMTPDebug = SMTP::DEBUG_SERVER;
+            $mail->SMTPDebug = SMTP::DEBUG_OFF;
 
             $mail->Debugoutput = function ($str, $level) {
 
@@ -108,14 +108,44 @@ class MailService
 
     /**
      * =========================================================
-     * REUSABLE SEND MAIL FUNCTION
+     * ASYNC SEND MAIL
      * =========================================================
      */
     public function sendMail($mailData)
     {
         try {
 
-            $this->log("STARTING SEND MAIL");
+            /**
+             * =========================================================
+             * RETURN RESPONSE IMMEDIATELY
+             * =========================================================
+             */
+
+            if (function_exists('fastcgi_finish_request')) {
+
+                ignore_user_abort(true);
+
+                ob_start();
+
+                echo json_encode([
+                    'success' => true,
+                    'message' => 'Mail request accepted'
+                ]);
+
+                header('Content-Type: application/json');
+
+                header('Connection: close');
+
+                header('Content-Length: ' . ob_get_length());
+
+                ob_end_flush();
+
+                flush();
+
+                fastcgi_finish_request();
+            }
+
+            $this->log("STARTING ASYNC MAIL SEND");
 
             $mail = $this->getMailer();
 
@@ -174,7 +204,7 @@ class MailService
 
             /**
              * =========================================================
-             * ATTACHMENTS (OPTIONAL)
+             * ATTACHMENTS
              * =========================================================
              */
 
@@ -182,7 +212,10 @@ class MailService
 
                 foreach ($mailData['attachments'] as $attachment) {
 
-                    $mail->addAttachment($attachment);
+                    if (file_exists($attachment)) {
+
+                        $mail->addAttachment($attachment);
+                    }
                 }
             }
 
@@ -192,14 +225,11 @@ class MailService
              * =========================================================
              */
 
-            $result = $mail->send();
+            $mail->send();
 
             $this->log("MAIL SENT SUCCESSFULLY");
 
-            return [
-                'success' => true,
-                'message' => 'Mail sent successfully'
-            ];
+            return true;
 
         } catch (Exception $e) {
 
@@ -207,13 +237,14 @@ class MailService
 
             $this->log("ERROR MESSAGE: " . $e->getMessage());
 
-            $this->log("PHPMAILER ERROR: " . $mail->ErrorInfo);
+            if (isset($mail)) {
 
-            return [
-                'success' => false,
-                'message' => $mail->ErrorInfo
-            ];
+                $this->log("PHPMAILER ERROR: " . $mail->ErrorInfo);
+            }
+
+            return false;
         }
     }
 }
+
 ?>

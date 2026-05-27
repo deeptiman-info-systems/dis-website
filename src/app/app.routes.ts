@@ -51,6 +51,27 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./components/consultation/consultation').then((m) => m.Consultation),
   },
+  {
+    path: 'it-staffing',
+    loadComponent: () =>
+      import('./components/services/it-staffing/it-staffing').then((m) => m.ItStaffingComponent),
+  },
+{
+    path: 'it-development',
+    loadComponent: () =>
+      import('./components/services/it-development/it-development').then((m) => m.ItDevelopment),
+  },
+  {
+    path: 'it-consulting',
+    loadComponent: () =>
+      import('./components/services/it-consulting/it-consulting').then((m) => m.ItConsulting),
+  },
+
+  {
+    path: 'hire-developer',
+    loadComponent: () =>
+      import('./components/hire-developer/hire-developer').then((m) => m.HireDeveloper),
+  },
   
   {
     path: '**',

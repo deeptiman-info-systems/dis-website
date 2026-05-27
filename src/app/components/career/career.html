@@ -194,6 +194,25 @@
 
               >
 
+              @if (
+                careerForm.get('full_name')?.invalid &&
+                careerForm.get('full_name')?.touched
+              ) {
+
+                <small class="error-text">
+
+                  @if (careerForm.get('full_name')?.errors?.['required']) {
+                    Full name is required
+                  }
+
+                  @if (careerForm.get('full_name')?.errors?.['minlength']) {
+                    Full name must be at least 3 characters
+                  }
+
+                </small>
+
+              }
+
             </div>
 
             <!-- EMAIL -->
@@ -214,6 +233,25 @@
 
               >
 
+              @if (
+                careerForm.get('email')?.invalid &&
+                careerForm.get('email')?.touched
+              ) {
+
+                <small class="error-text">
+
+                  @if (careerForm.get('email')?.errors?.['required']) {
+                    Email address is required
+                  }
+
+                  @if (careerForm.get('email')?.errors?.['email']) {
+                    Please enter a valid email address
+                  }
+
+                </small>
+
+              }
+
             </div>
 
             <!-- POSITION -->
@@ -226,35 +264,30 @@
 
               <select formControlName="position">
 
-                <option value="">
-                  Select Position
+              <option value="">
+                Select Position
+              </option>
+
+              @for (position of positions; track position) {
+
+                <option [value]="position">
+                  {{ position }}
                 </option>
 
-                <option value="Frontend Developer">
-                  Frontend Developer
-                </option>
+              }
 
-                <option value="Backend Developer">
-                  Backend Developer
-                </option>
+            </select>
 
-                <option value="Full Stack Developer">
-                  Full Stack Developer
-                </option>
+              @if (
+                careerForm.get('position')?.invalid &&
+                careerForm.get('position')?.touched
+              ) {
 
-                <option value="UI/UX Designer">
-                  UI/UX Designer
-                </option>
+                <small class="error-text">
+                  Please select a position
+                </small>
 
-                <option value="QA Engineer">
-                  QA Engineer
-                </option>
-
-                <option value="DevOps Engineer">
-                  DevOps Engineer
-                </option>
-
-              </select>
+              }
 
             </div>
 
@@ -276,6 +309,17 @@
 
               >
 
+              @if (
+                careerForm.get('experience')?.invalid &&
+                careerForm.get('experience')?.touched
+              ) {
+
+                <small class="error-text">
+                  Experience is required
+                </small>
+
+              }
+
             </div>
 
             <!-- FILE -->
@@ -296,6 +340,8 @@
 
                   hidden
 
+                  accept=".pdf,.doc,.docx"
+
                   (change)="onFileSelected($event)"
 
                 >
@@ -305,6 +351,8 @@
                   for="resumeUpload"
 
                   class="upload-box"
+
+                  [class.upload-error]="fileError"
 
                 >
 
@@ -325,6 +373,14 @@
                   </div>
 
                 </label>
+
+                @if (fileError) {
+
+                  <small class="error-text">
+                    {{ fileError }}
+                  </small>
+
+                }
 
               </div>
 
@@ -347,6 +403,25 @@
                 formControlName="cover_letter"
 
               ></textarea>
+
+              @if (
+                careerForm.get('cover_letter')?.invalid &&
+                careerForm.get('cover_letter')?.touched
+              ) {
+
+                <small class="error-text">
+
+                  @if (careerForm.get('cover_letter')?.errors?.['required']) {
+                    Cover letter is required
+                  }
+
+                  @if (careerForm.get('cover_letter')?.errors?.['minlength']) {
+                    Cover letter must be at least 20 characters
+                  }
+
+                </small>
+
+              }
 
             </div>
 

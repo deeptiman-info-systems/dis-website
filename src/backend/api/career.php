@@ -559,7 +559,7 @@ if ($execute) {
 
         <p>
             Regards,<br>
-            Deeptimaan Info System
+            Deeptimaan Info Systems
         </p>
     ";
 

@@ -1,0 +1,326 @@
+<div class="it-staffing-page">
+
+  <!-- HERO SECTION -->
+  <section class="hero-section">
+
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+
+      <!-- LEFT CONTENT -->
+      <div class="hero-left">
+
+        <span class="section-badge">
+          <mat-icon>verified</mat-icon>
+          Trusted IT Staffing Partner
+        </span>
+
+        <h1>
+          Accelerate Business Growth With High-Performance IT Talent
+        </h1>
+
+        <p>
+          We help startups, enterprises, and technology companies hire highly
+          skilled software engineers, dedicated development teams, and
+          specialized IT professionals to deliver projects faster and scale
+          operations efficiently.
+        </p>
+
+        <div class="hero-highlights">
+
+          <div class="highlight-item">
+            <mat-icon>check_circle</mat-icon>
+            <span>Pre-Screened IT Professionals</span>
+          </div>
+
+          <div class="highlight-item">
+            <mat-icon>check_circle</mat-icon>
+            <span>Flexible Hiring Models</span>
+          </div>
+
+          <div class="highlight-item">
+            <mat-icon>check_circle</mat-icon>
+            <span>Fast Resource Deployment</span>
+          </div>
+
+          <div class="highlight-item">
+            <mat-icon>check_circle</mat-icon>
+            <span>Enterprise Grade Hiring Solutions</span>
+          </div>
+
+        </div>
+
+        <div class="hero-buttons">
+
+          <button mat-raised-button color="primary" [routerLink]="['/hire-developer']">
+            <mat-icon>rocket_launch</mat-icon>
+            Hire Developers
+          </button>
+
+          <button mat-stroked-button [routerLink]="['/schedule-consultation']">
+            <mat-icon>support_agent</mat-icon>
+            Schedule Consultation
+          </button>
+
+        </div>
+
+      </div>
+
+      <!-- RIGHT CARD -->
+      <div class="hero-right">
+
+        <mat-card class="hero-card">
+
+          <mat-card-content>
+
+            <div
+              class="stat-box"
+              *ngFor="let stat of statistics">
+
+              <div class="stat-icon">
+                <mat-icon>{{ stat.icon }}</mat-icon>
+              </div>
+
+              <div class="stat-content">
+                <h2>{{ stat.value }}</h2>
+                <p>{{ stat.label }}</p>
+              </div>
+
+            </div>
+
+          </mat-card-content>
+
+        </mat-card>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services-section">
+
+    <div class="section-header">
+
+      <span class="small-title">
+        OUR SERVICES
+      </span>
+
+      <h2>
+        Flexible IT Staffing Solutions For Modern Businesses
+      </h2>
+
+      <p>
+        We provide scalable hiring solutions that help organizations build
+        high-performing technology teams quickly and efficiently.
+      </p>
+
+    </div>
+
+    <div class="services-grid">
+
+      <mat-card
+        class="service-card"
+        *ngFor="let service of services">
+
+        <mat-card-content>
+
+          <div class="service-icon">
+            <mat-icon>{{ service.icon }}</mat-icon>
+          </div>
+
+          <h3>{{ service.title }}</h3>
+
+          <p>
+            {{ service.description }}
+          </p>
+
+          <button
+            mat-button
+            color="primary">
+            Learn More
+          </button>
+
+        </mat-card-content>
+
+      </mat-card>
+
+    </div>
+
+  </section>
+
+  <!-- BUSINESS SECTION -->
+  <section class="business-section">
+
+    <div class="business-left">
+
+      <span class="small-title">
+        BUSINESS ADVANTAGES
+      </span>
+
+      <h2>
+        Helping Businesses Scale Faster With Reliable IT Staffing Solutions
+      </h2>
+
+      <p>
+        Our staffing solutions help businesses reduce recruitment time,
+        optimize operational costs, and gain access to highly skilled
+        technology professionals across multiple domains.
+      </p>
+
+      <div class="business-points">
+
+        <div class="business-point">
+          <mat-icon>task_alt</mat-icon>
+          <span>Fast & Efficient Hiring</span>
+        </div>
+
+        <div class="business-point">
+          <mat-icon>task_alt</mat-icon>
+          <span>Specialized Technology Talent</span>
+        </div>
+
+        <div class="business-point">
+          <mat-icon>task_alt</mat-icon>
+          <span>Flexible Team Scaling</span>
+        </div>
+
+        <div class="business-point">
+          <mat-icon>task_alt</mat-icon>
+          <span>Reduced Recruitment Costs</span>
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="business-right">
+
+      <mat-card class="business-card">
+
+        <div class="business-number">
+          98%
+        </div>
+
+        <h3>
+          Client Satisfaction Rate
+        </h3>
+
+        <p>
+          Trusted by businesses for delivering scalable and
+          reliable IT staffing solutions.
+        </p>
+
+      </mat-card>
+
+    </div>
+
+  </section>
+
+  <!-- TECHNOLOGIES -->
+  <section class="technologies-section">
+
+    <div class="section-header light">
+
+      <span class="small-title light-text">
+        TECHNOLOGY EXPERTISE
+      </span>
+
+      <h2>
+        Technologies We Support
+      </h2>
+
+      <p>
+        Access highly experienced professionals across modern
+        technologies and platforms.
+      </p>
+
+    </div>
+
+    <div class="tech-grid">
+
+      <div
+        class="tech-chip"
+        *ngFor="let tech of technologies">
+
+        <mat-icon>verified</mat-icon>
+        {{ tech }}
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- WHY US -->
+  <section class="why-us-section">
+
+    <div class="section-header">
+
+      <span class="small-title">
+        WHY CHOOSE US
+      </span>
+
+      <h2>
+        Your Strategic Technology Hiring Partner
+      </h2>
+
+      <p>
+        We combine technical expertise, fast recruitment,
+        and flexible engagement models to deliver exceptional staffing results.
+      </p>
+
+    </div>
+
+    <div class="why-us-grid">
+
+      <div
+        class="why-item"
+        *ngFor="let item of benefits">
+
+        <mat-icon>{{ item.icon }}</mat-icon>
+
+        <div>
+          <h4>{{ item.title }}</h4>
+          <p>{{ item.description }}</p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+
+    <mat-card class="cta-card">
+
+      <mat-card-content>
+
+        <h2>
+          Looking For Skilled IT Professionals?
+        </h2>
+
+        <p>
+          Partner with us to build scalable technology teams
+          and accelerate your digital transformation journey.
+        </p>
+
+        <button
+          mat-raised-button
+          color="primary">
+
+          <mat-icon>send</mat-icon>
+          Get Started Today
+
+        </button>
+
+      </mat-card-content>
+
+    </mat-card>
+
+  </section>
+
+</div>

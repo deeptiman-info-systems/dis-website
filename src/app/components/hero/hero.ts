@@ -15,4 +15,22 @@ import { HeroConstants } from './hero-constants';
 export class Hero {
   sliderTexts = HeroConstants.HERO_SLIDER_TXT;
 
+  sliderImages = [
+  {
+    url: 'assets/images/hero.png',
+    title: 'IT Staffing Solutions',
+    subtitle: 'Hire highly skilled software professionals'
+  },
+  {
+    url: 'assets/images/it-consulting.jpg',
+    title: 'IT Consulting Services',
+    subtitle: 'Transform business with modern technology'
+  },
+  {
+    url: 'assets/images/it-development.jpg',
+    title: 'Software Development',
+    subtitle: 'Build scalable enterprise applications'
+  }
+];
+
 }
