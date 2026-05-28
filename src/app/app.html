@@ -1,16 +1,18 @@
-<!-- Header Section -->
- <app-header></app-header>
+<!-- Header -->
+<app-header></app-header>
 
-
+<!-- Main content -->
 <router-outlet></router-outlet>
 
+<!-- Alerts -->
 <app-alert></app-alert>
-<!-- <about-us></about-us> -->
-<!-- <app-services></app-services>
-<app-clients></app-clients>
-<app-contact></app-contact>
-<app-consultation></app-consultation> -->
+
+<!-- SCROLL TO TOP BUTTON -->
+<div class="scroll-controls">
+  <button class="scroll-btn" (click)="scrollTop()">
+    <i class="bi bi-arrow-up"></i>
+  </button>
+</div>
+
+<!-- Footer -->
 <app-footer></app-footer>
-
-
-

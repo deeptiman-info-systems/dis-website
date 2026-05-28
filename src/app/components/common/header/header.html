@@ -46,7 +46,10 @@ NAVBAR
     LOGO
     =================================== -->
 
-    <a class="dis-logo text-decoration-none" routerLink="/">
+    <a
+      class="dis-logo text-decoration-none"
+      routerLink="/"
+      (click)="closeMenu()">
 
       <div class="dis-icon">
         DIS
@@ -99,7 +102,10 @@ NAVBAR
     NAV ITEMS
     =================================== -->
 
-    <div class="collapse navbar-collapse" id="mainNavbar">
+    <div
+      #navbarCollapse
+      class="collapse navbar-collapse"
+      id="mainNavbar">
 
       <ul class="navbar-nav ms-auto align-items-lg-center">
 
@@ -114,7 +120,8 @@ NAVBAR
             class="nav-link"
             routerLink="/"
             routerLinkActive="active"
-            [routerLinkActiveOptions]="{ exact: true }">
+            [routerLinkActiveOptions]="{ exact: true }"
+            (click)="closeMenu()">
 
             Home
 
@@ -148,7 +155,8 @@ NAVBAR
                 class="dropdown-item"
                 routerLink="/about-us"
                 routerLinkActive="active"
-                [routerLinkActiveOptions]="{ exact: true }">
+                [routerLinkActiveOptions]="{ exact: true }"
+                (click)="closeMenu()">
 
                 Our Company
 
@@ -162,7 +170,8 @@ NAVBAR
                 class="dropdown-item"
                 routerLink="/vision"
                 routerLinkActive="active"
-                [routerLinkActiveOptions]="{ exact: true }">
+                [routerLinkActiveOptions]="{ exact: true }"
+                (click)="closeMenu()">
 
                 Mission & Vision
 
@@ -176,7 +185,8 @@ NAVBAR
                 class="dropdown-item"
                 routerLink="/careers"
                 routerLinkActive="active"
-                [routerLinkActiveOptions]="{ exact: true }">
+                [routerLinkActiveOptions]="{ exact: true }"
+                (click)="closeMenu()">
 
                 Careers
 
@@ -190,7 +200,8 @@ NAVBAR
                 class="dropdown-item"
                 routerLink="/testimonials"
                 routerLinkActive="active"
-                [routerLinkActiveOptions]="{ exact: true }">
+                [routerLinkActiveOptions]="{ exact: true }"
+                (click)="closeMenu()">
 
                 Client Testimonials
 
@@ -230,7 +241,8 @@ NAVBAR
                 class="dropdown-item"
                 routerLink="/it-staffing"
                 routerLinkActive="active"
-                [routerLinkActiveOptions]="{ exact: true }">
+                [routerLinkActiveOptions]="{ exact: true }"
+                (click)="closeMenu()">
 
                 IT Staffing
 
@@ -246,7 +258,8 @@ NAVBAR
                 class="dropdown-item"
                 routerLink="/it-consulting"
                 routerLinkActive="active"
-                [routerLinkActiveOptions]="{ exact: true }">
+                [routerLinkActiveOptions]="{ exact: true }"
+                (click)="closeMenu()">
 
                 IT Consulting
 
@@ -262,7 +275,8 @@ NAVBAR
                 class="dropdown-item"
                 routerLink="/it-development"
                 routerLinkActive="active"
-                [routerLinkActiveOptions]="{ exact: true }">
+                [routerLinkActiveOptions]="{ exact: true }"
+                (click)="closeMenu()">
 
                 Software Development
 
@@ -286,7 +300,8 @@ NAVBAR
             class="nav-link"
             routerLink="/clients"
             routerLinkActive="active"
-            [routerLinkActiveOptions]="{ exact: true }">
+            [routerLinkActiveOptions]="{ exact: true }"
+            (click)="closeMenu()">
 
             Clients
 
@@ -306,7 +321,8 @@ NAVBAR
             class="nav-link"
             routerLink="/careers"
             routerLinkActive="active"
-            [routerLinkActiveOptions]="{ exact: true }">
+            [routerLinkActiveOptions]="{ exact: true }"
+            (click)="closeMenu()">
 
             Careers
 
@@ -326,7 +342,8 @@ NAVBAR
             class="nav-link"
             routerLink="/contact"
             routerLinkActive="active"
-            [routerLinkActiveOptions]="{ exact: true }">
+            [routerLinkActiveOptions]="{ exact: true }"
+            (click)="closeMenu()">
 
             Contact
 
@@ -344,7 +361,8 @@ NAVBAR
 
           <a
             routerLink="/consultation"
-            class="btn btn-primary quote-btn text-nowrap">
+            class="btn btn-primary quote-btn text-nowrap"
+            (click)="closeMenu()">
 
             Schedule Consultation
 
