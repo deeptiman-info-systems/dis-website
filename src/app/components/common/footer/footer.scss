@@ -1,5 +1,5 @@
 /* =========================================================
-   PREMIUM SLIM FOOTER
+PREMIUM SLIM FOOTER
 ========================================================= */
 
 .footer-bar {
@@ -17,149 +17,136 @@
     1px solid rgba(255,255,255,0.06);
 
   overflow: hidden;
+
 }
 
+
 /* =========================================================
-   CONTAINER
+CONTAINER
 ========================================================= */
 
 .footer-bar .container {
 
-  max-width: 1380px;
-
-  margin: auto;
-
-  padding:
-    14px 28px;
-
   display: flex;
+
   align-items: center;
+
   justify-content: space-between;
 
   gap: 20px;
 
   flex-wrap: wrap;
+
+  padding-top: 14px;
+
+  padding-bottom: 14px;
+
 }
 
+
 /* =========================================================
-   CONTACT
+CONTACT
 ========================================================= */
 
 .footer-contact {
 
   display: flex;
+
   align-items: center;
 
   gap: 16px;
 
   flex-wrap: wrap;
+
 }
+
 
 .footer-item {
 
   display: flex;
+
   align-items: center;
 
   gap: 8px;
 
-  color: rgba(255,255,255,0.72);
+  color:
+    rgba(255,255,255,0.72);
 
   font-size: 13px;
+
   font-weight: 500;
+
 }
+
 
 .footer-item i {
 
   color: #60a5fa;
 
   font-size: 13px;
+
 }
 
+
 /* =========================================================
-   DIVIDER
+DIVIDER
 ========================================================= */
 
 .footer-divider {
 
   width: 1px;
+
   height: 18px;
 
   background:
     rgba(255,255,255,0.12);
+
 }
 
+
 /* =========================================================
-   COPYRIGHT
+COPYRIGHT
 ========================================================= */
 
 .footer-copy {
 
-  color: rgba(255,255,255,0.55);
+  color:
+    rgba(255,255,255,0.55);
 
   font-size: 12px;
+
   font-weight: 500;
 
   text-align: center;
+
 }
 
+
 /* =========================================================
-   SOCIAL
+SOCIAL
 ========================================================= */
 
 .footer-social {
 
   display: flex;
+
   align-items: center;
 
   gap: 10px;
+
 }
+
 
 .footer-social a {
 
-  width: 32px;
-  height: 32px;
-
-  border-radius: 10px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  text-decoration: none;
-
-  background:
-    rgba(255,255,255,0.05);
-
-  border:
-    1px solid rgba(255,255,255,0.08);
-
-  color: rgba(255,255,255,0.72);
-
-  transition:
-    all 0.3s ease;
-}
-
-.footer-social a:hover {
-
-  transform: translateY(-2px);
-
-  background:
-    linear-gradient(
-      135deg,
-      #2563eb,
-      #3b82f6
-    );
-
-  color: #ffffff;
-
-  border-color: transparent;
-
   box-shadow:
-    0 10px 25px rgba(37,99,235,0.30);
+    0 10px 25px rgba(37,99,235,0.18);
+
 }
+
 
 /* =========================================================
-   RESPONSIVE
+RESPONSIVE
 ========================================================= */
 
 @media (max-width: 991px) {
@@ -173,24 +160,30 @@
     text-align: center;
 
     gap: 14px;
+
   }
 
   .footer-contact {
 
     justify-content: center;
+
   }
+
 }
 
+
 /* =========================================================
-   MOBILE
+MOBILE
 ========================================================= */
 
 @media (max-width: 576px) {
 
   .footer-bar .container {
 
-    padding:
-      16px 16px;
+    padding-top: 16px;
+
+    padding-bottom: 16px;
+
   }
 
   .footer-contact {
@@ -198,10 +191,13 @@
     flex-direction: column;
 
     gap: 10px;
+
   }
 
   .footer-divider {
+
     display: none;
+
   }
 
   .footer-copy {
@@ -209,13 +205,17 @@
     font-size: 11px;
 
     line-height: 1.6;
+
   }
 
   .footer-social a {
 
     width: 30px;
+
     height: 30px;
 
     border-radius: 8px;
+
   }
+
 }

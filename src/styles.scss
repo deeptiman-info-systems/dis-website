@@ -1,47 +1,282 @@
 @import "@angular/material/prebuilt-themes/indigo-pink.css";
+
+/* =========================================================
+   ROOT DESIGN SYSTEM
+========================================================= */
+
 :root {
---brand: #0d6efd; // bootstrap primary
---accent: #6f42c1;
+
+  --primary: #2563eb;
+  --primary-light: #3b82f6;
+  --secondary: #7c3aed;
+
+  --text: #0f172a;
+  --muted: #64748b;
+
+  --white: #ffffff;
+  --border: #e2e8f0;
+
+  --danger: #ef4444;
+
+  --transition: 0.3s ease;
+
+  --shadow-sm: 0 10px 30px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 18px 50px rgba(37, 99, 235, 0.18);
+  --shadow-lg: 0 25px 70px rgba(15, 23, 42, 0.12);
+
 }
 
+/* =========================================================
+   GLOBAL RESET
+========================================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
 html, body, app-root {
-height: 100%;
+
+  width: 100%;
+  min-height: 100%;
+
+  overflow-x: hidden;
+
+  font-family: "Montserrat", sans-serif;
+
+  color: var(--text);
+
+  background: #ffffff;
+
+  scroll-behavior: smooth;
 }
 
+/* =========================================================
+   TYPOGRAPHY SYSTEM
+========================================================= */
 
-body {
-font-family: Roboto, 'Helvetica Neue', Arial, sans-serif;
-background: #f8f9fa;
-margin: 0;
+h1, h2, h3, h4, h5, h6 {
+  color: var(--text);
+  font-weight: 800;
 }
 
-
-/* Header */
-.header-brand {
-font-weight: 700;
-letter-spacing: 0.2px;
+p {
+  color: var(--muted);
+  line-height: 1.8;
 }
 
+/* =========================================================
+   GLOBAL CONTAINER
+========================================================= */
 
-.hero {
-background: linear-gradient(90deg, rgba(13,110,253,0.08), rgba(111,66,193,0.04));
-padding: 4rem 0;
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 20px;
 }
 
+/* =========================================================
+   BUTTON RESET (IMPORTANT FIX)
+========================================================= */
 
-.service-card {
-min-height: 180px;
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  background: none;
 }
 
+/* =========================================================
+   PRIMARY BUTTON (GLOBAL SAFE)
+========================================================= */
 
-// .footer {
-// background: #0b1220;
-// color: rgba(255,255,255,0.85);
-// padding: 2rem 0;
-// }
+.primary-btn {
 
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 
-@media (max-width: 767px) {
-.hero { padding: 2.5rem 0; }
+  padding: 14px 26px;
+
+  border-radius: 14px;
+
+  font-weight: 600;
+
+  color: #fff !important;
+
+  background: linear-gradient(
+    135deg,
+    var(--primary),
+    var(--primary-light)
+  );
+
+  box-shadow: var(--shadow-md);
+
+  transition: var(--transition);
+}
+
+.primary-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* =========================================================
+   SECTION BUTTON FIX (ABOUT / CAREER / ETC)
+========================================================= */
+
+.about-btn,
+.career-btn,
+.book-btn {
+
+  color: #fff !important;
+
+  background: linear-gradient(
+    135deg,
+    var(--primary),
+    var(--primary-light)
+  );
+
+  font-weight: 600;
+
+  transition: var(--transition);
+}
+
+/* =========================================================
+   FORM SYSTEM (FIXED - NO GLOBAL BREAKING)
+========================================================= */
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: var(--text);
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select,
+.booking-form input,
+.booking-form textarea,
+.booking-form select {
+
+  width: 100%;
+
+  padding: 14px 16px;
+
+  border-radius: 12px;
+
+  border: 1px solid var(--border);
+
+  background: #fff;
+
+  font-size: 14px;
+
+  transition: var(--transition);
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.booking-form input:focus,
+.booking-form textarea:focus,
+.booking-form select:focus {
+
+  border-color: var(--primary);
+
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+
+}
+
+/* =========================================================
+   TEXTAREA FIX
+========================================================= */
+
+textarea {
+  resize: none;
+  min-height: 120px;
+}
+
+/* =========================================================
+   FILE UPLOAD (GLOBAL)
+========================================================= */
+
+.upload-box {
+
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  padding: 20px;
+
+  border-radius: 16px;
+
+  border: 2px dashed #cbd5e1;
+
+  background: linear-gradient(180deg, #ffffff, #f8fbff);
+
+  transition: var(--transition);
+}
+
+.upload-box:hover {
+  border-color: var(--primary);
+}
+
+.upload-icon {
+
+  width: 56px;
+  height: 56px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 14px;
+
+  background: linear-gradient(
+    135deg,
+    var(--primary),
+    var(--primary-light)
+  );
+
+  color: #fff;
+
+  font-weight: 700;
+}
+
+/* =========================================================
+   ERROR
+========================================================= */
+
+.error-text {
+  color: var(--danger);
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+/* =========================================================
+   UTILITY CLASSES
+========================================================= */
+
+.text-muted { color: var(--muted); }
+
+.shadow-sm { box-shadow: var(--shadow-sm); }
+
+.shadow-md { box-shadow: var(--shadow-md); }
+
+.shadow-lg { box-shadow: var(--shadow-lg); }
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 16px;
+  }
 }

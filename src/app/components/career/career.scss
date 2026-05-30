@@ -1,42 +1,12 @@
 /* =========================================================
-   RESET
-========================================================= */
-
-* {
-
-  margin: 0;
-
-  padding: 0;
-
-  box-sizing: border-box;
-}
-
-/* =========================================================
-   BODY
-========================================================= */
-
-body {
-
-  font-family:
-    Inter,
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    Roboto,
-    sans-serif;
-
-  background: #f8fbff;
-
-  color: #0f172a;
-
-  overflow-x: hidden;
-}
-
-/* =========================================================
    CAREERS SECTION
 ========================================================= */
 
 .careers-section {
+
+  position: relative;
+
+  overflow: hidden;
 
   padding: 120px 0;
 
@@ -46,20 +16,20 @@ body {
       #ffffff 0%,
       #f6f9ff 100%
     );
+
 }
 
+
 /* =========================================================
-   CONTAINER
+   CONTAINER WIDTH
 ========================================================= */
 
-.container {
+.careers-section .container {
 
   max-width: 1180px;
 
-  margin: auto;
-
-  padding: 0 24px;
 }
+
 
 /* =========================================================
    HEADER
@@ -72,9 +42,13 @@ body {
   max-width: 760px;
 
   margin: 0 auto 80px;
+
 }
 
-/* BADGE */
+
+/* =========================================================
+   BADGE
+========================================================= */
 
 .careers-badge {
 
@@ -86,7 +60,7 @@ body {
 
   background: #eaf2ff;
 
-  color: #2563eb;
+  color: var(--primary);
 
   font-size: .85rem;
 
@@ -95,9 +69,13 @@ body {
   letter-spacing: 1px;
 
   margin-bottom: 24px;
+
 }
 
-/* TITLE */
+
+/* =========================================================
+   TITLE
+========================================================= */
 
 .careers-title {
 
@@ -108,25 +86,29 @@ body {
   line-height: 1.1;
 
   margin-bottom: 24px;
+
 }
 
-/* HIGHLIGHT */
 
 .careers-title span {
 
   background:
     linear-gradient(
       135deg,
-      #2563eb,
-      #7c3aed
+      var(--primary),
+      var(--secondary)
     );
 
   -webkit-background-clip: text;
 
   -webkit-text-fill-color: transparent;
+
 }
 
-/* SUBTITLE */
+
+/* =========================================================
+   SUBTITLE
+========================================================= */
 
 .careers-subtitle {
 
@@ -134,8 +116,10 @@ body {
 
   line-height: 2;
 
-  color: #64748b;
+  color: var(--muted);
+
 }
+
 
 /* =========================================================
    ROW
@@ -144,7 +128,9 @@ body {
 .careers-section .row {
 
   align-items: stretch;
+
 }
+
 
 /* =========================================================
    COLUMN SPACING
@@ -161,12 +147,16 @@ body {
   height: 100%;
 
   padding-right: 35px;
+
 }
+
 
 .col-lg-6:last-child {
 
   padding-left: 35px;
+
 }
+
 
 /* =========================================================
    LEFT CONTENT
@@ -179,9 +169,13 @@ body {
   max-width: 540px;
 
   text-align: left;
+
 }
 
-/* MINI BADGE */
+
+/* =========================================================
+   MINI BADGE
+========================================================= */
 
 .career-mini-badge {
 
@@ -202,9 +196,13 @@ body {
   letter-spacing: 1px;
 
   margin-bottom: 24px;
+
 }
 
-/* LEFT TITLE */
+
+/* =========================================================
+   LEFT TITLE
+========================================================= */
 
 .career-content h3 {
 
@@ -215,9 +213,13 @@ body {
   line-height: 1.3;
 
   margin-bottom: 24px;
+
 }
 
-/* LEFT DESCRIPTION */
+
+/* =========================================================
+   LEFT DESCRIPTION
+========================================================= */
 
 .career-content p {
 
@@ -225,10 +227,12 @@ body {
 
   line-height: 1.9;
 
-  color: #64748b;
+  color: var(--muted);
 
   margin-bottom: 24px;
+
 }
+
 
 /* =========================================================
    BENEFITS
@@ -243,9 +247,13 @@ body {
   gap: 22px;
 
   margin-top: 40px;
+
 }
 
-/* BENEFIT ITEM */
+
+/* =========================================================
+   BENEFIT ITEM
+========================================================= */
 
 .benefit-item {
 
@@ -267,21 +275,24 @@ body {
   box-shadow:
     0 18px 40px rgba(15,23,42,.05);
 
-  transition: .3s ease;
+  transition: var(--transition-fast);
+
 }
 
-/* HOVER */
 
 .benefit-item:hover {
 
-  transform:
-    translateY(-5px);
+  transform: translateY(-5px);
 
   box-shadow:
     0 24px 50px rgba(37,99,235,.12);
+
 }
 
-/* ICON */
+
+/* =========================================================
+   BENEFIT ICON
+========================================================= */
 
 .benefit-icon {
 
@@ -291,10 +302,31 @@ body {
 
   border-radius: 18px;
 
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
   flex-shrink: 0;
+
+  color: #ffffff;
+
+  font-size: 1.3rem;
+
 }
 
-/* BENEFIT TITLE */
+
+/* =========================================================
+   BENEFIT CONTENT
+========================================================= */
+
+.benefit-content {
+
+  flex: 1;
+
+}
+
 
 .benefit-item h4 {
 
@@ -303,9 +335,9 @@ body {
   font-weight: 700;
 
   margin-bottom: 8px;
+
 }
 
-/* BENEFIT TEXT */
 
 .benefit-item p {
 
@@ -314,7 +346,9 @@ body {
   font-size: .96rem;
 
   line-height: 1.8;
+
 }
+
 
 /* =========================================================
    FORM CARD
@@ -326,7 +360,7 @@ body {
 
   padding: 48px 42px;
 
-  background: white;
+  background: #ffffff;
 
   border-radius: 30px;
 
@@ -335,9 +369,13 @@ body {
 
   box-shadow:
     0 25px 60px rgba(15,23,42,.06);
+
 }
 
-/* FORM LABEL */
+
+/* =========================================================
+   FORM LABEL
+========================================================= */
 
 .career-form-label {
 
@@ -349,7 +387,7 @@ body {
 
   background: rgba(37,99,235,.08);
 
-  color: #2563eb;
+  color: var(--primary);
 
   font-size: .82rem;
 
@@ -358,9 +396,13 @@ body {
   letter-spacing: 1px;
 
   margin-bottom: 20px;
+
 }
 
-/* FORM TITLE */
+
+/* =========================================================
+   FORM TITLE
+========================================================= */
 
 .career-form-card h3 {
 
@@ -369,9 +411,13 @@ body {
   font-weight: 800;
 
   margin-bottom: 16px;
+
 }
 
-/* FORM TEXT */
+
+/* =========================================================
+   FORM TEXT
+========================================================= */
 
 .career-form-card p {
 
@@ -379,10 +425,12 @@ body {
 
   line-height: 1.8;
 
-  color: #64748b;
+  color: var(--muted);
 
   margin-bottom: 34px;
+
 }
+
 
 /* =========================================================
    FORM GROUP
@@ -391,9 +439,13 @@ body {
 .form-group {
 
   margin-bottom: 24px;
+
 }
 
-/* LABEL */
+
+/* =========================================================
+   LABEL
+========================================================= */
 
 .form-group label {
 
@@ -404,60 +456,9 @@ body {
   font-weight: 700;
 
   margin-bottom: 12px;
+
 }
 
-/* INPUTS */
-
-.form-group input,
-.form-group select,
-.form-group textarea {
-
-  width: 100%;
-
-  padding: 17px 18px;
-
-  border-radius: 16px;
-
-  border:
-    1px solid #dbe4f0;
-
-  background: #fff;
-
-  font-size: .96rem;
-
-  outline: none;
-
-  transition: .3s ease;
-}
-
-/* PLACEHOLDER */
-
-.form-group input::placeholder,
-.form-group textarea::placeholder {
-
-  color: #94a3b8;
-}
-
-/* FOCUS */
-
-.form-group input:focus,
-.form-group select:focus,
-.form-group textarea:focus {
-
-  border-color: #2563eb;
-
-  box-shadow:
-    0 0 0 4px rgba(37,99,235,.08);
-}
-
-/* TEXTAREA */
-
-.form-group textarea {
-
-  resize: none;
-
-  line-height: 1.8;
-}
 
 /* =========================================================
    FILE UPLOAD
@@ -466,9 +467,13 @@ body {
 .file-upload {
 
   width: 100%;
+
 }
 
-/* UPLOAD BOX */
+
+/* =========================================================
+   UPLOAD BOX
+========================================================= */
 
 .upload-box {
 
@@ -494,17 +499,21 @@ body {
 
   cursor: pointer;
 
-  transition: .3s ease;
+  transition: var(--transition-fast);
+
 }
 
-/* HOVER */
 
 .upload-box:hover {
 
-  border-color: #2563eb;
+  border-color: var(--primary);
+
 }
 
-/* ICON */
+
+/* =========================================================
+   UPLOAD ICON
+========================================================= */
 
 .upload-icon {
 
@@ -520,19 +529,27 @@ body {
 
   border-radius: 16px;
 
+  flex-shrink: 0;
+
   background:
     linear-gradient(
       135deg,
-      #2563eb,
-      #3b82f6
+      var(--primary),
+      var(--primary-light)
     );
 
-  color: white;
+  color: #ffffff;
 
   font-size: 1.4rem;
 
   font-weight: 700;
+
 }
+
+
+/* =========================================================
+   ERROR TEXT
+========================================================= */
 
 .error-text {
 
@@ -540,7 +557,7 @@ body {
 
   margin-top: 10px;
 
-  color: #ff4d4f;
+  color: var(--danger);
 
   font-size: 13px;
 
@@ -548,13 +565,17 @@ body {
 
 }
 
+
 .upload-error {
 
-  border: 1px solid #ff4d4f;
+  border: 1px solid var(--danger);
 
 }
 
-/* UPLOAD TEXT */
+
+/* =========================================================
+   UPLOAD TEXT
+========================================================= */
 
 .upload-box h4 {
 
@@ -563,16 +584,20 @@ body {
   font-weight: 700;
 
   margin-bottom: 6px;
+
 }
+
 
 .upload-box p {
 
   font-size: .92rem;
 
-  color: #64748b;
+  color: var(--muted);
 
   margin: 0;
+
 }
+
 
 /* =========================================================
    BUTTON
@@ -581,6 +606,14 @@ body {
 .career-btn {
 
   width: 100%;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 10px;
 
   padding: 18px 24px;
 
@@ -591,11 +624,11 @@ body {
   background:
     linear-gradient(
       135deg,
-      #2563eb,
-      #1d4ed8
+      var(--primary),
+      var(--primary-light)
     );
 
-  color: white;
+  color: #ffffff !important;
 
   font-size: 1rem;
 
@@ -603,22 +636,23 @@ body {
 
   cursor: pointer;
 
-  transition: .35s ease;
+  transition: var(--transition-medium);
 
   box-shadow:
     0 16px 35px rgba(37,99,235,.18);
+
 }
 
-/* BUTTON HOVER */
 
 .career-btn:hover {
 
-  transform:
-    translateY(-4px);
+  transform: translateY(-4px);
 
   box-shadow:
     0 24px 45px rgba(37,99,235,.24);
+
 }
+
 
 /* =========================================================
    GRADIENTS
@@ -629,10 +663,12 @@ body {
   background:
     linear-gradient(
       135deg,
-      #2563eb,
-      #3b82f6
+      var(--primary),
+      var(--primary-light)
     );
+
 }
+
 
 .purple-gradient {
 
@@ -642,7 +678,9 @@ body {
       #7c3aed,
       #8b5cf6
     );
+
 }
+
 
 .cyan-gradient {
 
@@ -652,7 +690,9 @@ body {
       #06b6d4,
       #0891b2
     );
+
 }
+
 
 /* =========================================================
    RESPONSIVE
@@ -660,9 +700,16 @@ body {
 
 @media (max-width: 992px) {
 
+  .careers-section {
+
+    padding: 90px 0;
+
+  }
+
   .careers-title {
 
     font-size: 2.5rem;
+
   }
 
   .career-left-section {
@@ -670,40 +717,69 @@ body {
     padding-right: 12px;
 
     margin-bottom: 50px;
+
   }
 
   .col-lg-6:last-child {
 
     padding-left: 12px;
+
   }
 
   .career-content {
 
     max-width: 100%;
+
   }
+
 }
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
 
 @media (max-width: 576px) {
 
   .careers-section {
 
     padding: 70px 0;
+
+  }
+
+  .careers-header {
+
+    margin-bottom: 50px;
+
   }
 
   .careers-title {
 
     font-size: 2rem;
+
   }
 
   .career-content h3,
   .career-form-card h3 {
 
     font-size: 1.7rem;
+
   }
 
   .career-form-card {
 
     padding: 30px 22px;
+
+    border-radius: 24px;
+
+  }
+
+  .benefit-item {
+
+    padding: 20px;
+
+    border-radius: 20px;
+
   }
 
   .upload-box {
@@ -711,6 +787,13 @@ body {
     flex-direction: column;
 
     text-align: center;
+
+  }
+
+  .career-btn {
+
+    padding: 16px 20px;
+
   }
 
 }
