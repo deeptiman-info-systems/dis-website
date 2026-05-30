@@ -93,7 +93,6 @@
 
 .hero-left h1 span {
   background: linear-gradient(135deg, #2563eb, #6366f1);
-  background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -380,72 +379,35 @@
    CTA SECTION
 ========================================================= */
 
-/* =========================================================
-   CTA SECTION
-========================================================= */
-
 .development-cta {
   margin-top: 140px;
   padding: 60px;
   border-radius: 40px;
-  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  background: linear-gradient(135deg, #0f172a, #1e293b);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 40px;
-  position: relative;
-  overflow: hidden;
-  color: #ffffff !important;
-  box-shadow: 0 30px 80px rgba(15, 23, 42, 0.25);
+  color: #fff;
 }
 
-.cta-content {
-  flex: 1;
-}
-
-.development-cta .cta-content span {
-  display: inline-block;
-  margin-bottom: 12px;
-  color: #93c5fd !important;
+.cta-content span {
+  color: #93c5fd;
   font-size: 13px;
   font-weight: 800;
   letter-spacing: 1px;
-  text-transform: uppercase;
 }
 
-.development-cta .cta-content h2 {
-  color: #ffffff !important;
+.cta-content h2 {
   font-size: 54px;
-  font-weight: 900;
   line-height: 1.1;
   margin: 18px 0;
 }
 
-.development-cta .cta-content p {
-  color: rgba(255, 255, 255, 0.92) !important;
+.cta-content p {
   font-size: 17px;
   line-height: 1.9;
-  max-width: 700px;
-}
-
-.development-cta .cta-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 220px;
-  padding: 18px 36px;
-  border-radius: 18px;
-  background: linear-gradient(135deg, #2563eb, #6366f1);
-  color: #ffffff !important;
-  text-decoration: none;
-  font-weight: 800;
-  box-shadow: 0 20px 50px rgba(37, 99, 235, 0.35);
-  transition: all 0.35s ease;
-}
-
-.development-cta .cta-btn:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 30px 70px rgba(37, 99, 235, 0.45);
+  color: rgba(255,255,255,0.72);
 }
 
 /* =========================================================

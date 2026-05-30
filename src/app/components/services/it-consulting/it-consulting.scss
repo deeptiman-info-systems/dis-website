@@ -351,31 +351,44 @@
   margin-top: 140px;
   padding: 60px;
   border-radius: 40px;
-  background: linear-gradient(135deg, #0f172a, #1e293b);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 40px;
-  color: #fff;
+
+  background: linear-gradient(
+    135deg,
+    #0f172a,
+    #1e293b
+  );
+
+  color: #ffffff;
 }
 
 .cta-content span {
-  color: #93c5fd;
-  font-size: 13px;
+  color: #bfdbfe; /* brighter blue */
+
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: 1px;
+
+  text-transform: uppercase;
 }
 
 .cta-content h2 {
   font-size: 54px;
   line-height: 1.1;
+
   margin: 18px 0;
+
+  color: #ffffff;
+  font-weight: 900;
 }
 
 .cta-content p {
-  font-size: 17px;
+  font-size: 18px;
   line-height: 1.9;
-  color: rgba(255,255,255,0.7);
+
+  color: rgba(255,255,255,0.92); /* much brighter */
+  max-width: 700px;
+
+  font-weight: 500;
 }
 
 /* =========================================================
