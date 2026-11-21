@@ -1,4 +1,5 @@
 import { Component, ElementRef, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
@@ -26,6 +27,8 @@ export class  Header {
   @ViewChild('navbarCollapse')
   navbarCollapse!: ElementRef;
 
+  constructor(private router: Router) {}
+
   closeMenu(): void {
 
     // MOBILE ONLY
@@ -46,5 +49,9 @@ export class  Header {
         'false'
       );
     }
+  }
+
+  navigateToConsultation(): void {
+    this.router.navigate(['/consultation']);
   }
 }
