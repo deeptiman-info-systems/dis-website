@@ -26,15 +26,17 @@ NAVBAR
 
   z-index: 999;
 
-  padding: 16px 0;
+  padding: 12px 0;
 
-  border-bottom:
-    1px solid rgba(226,232,240,0.7);
+  background: rgba(255, 255, 255, 0.98);
+  
+  backdrop-filter: blur(10px);
 
-  box-shadow: var(--shadow-sm);
+  border-bottom: 1px solid rgba(226, 232, 240, 0.9);
 
-  transition:
-    all var(--transition-medium);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+
+  transition: all var(--transition-medium);
 
 }
 
@@ -167,24 +169,25 @@ NAV LINKS
 
   justify-content: center;
 
-  padding: 12px 18px !important;
+  padding: 10px 16px !important;
 
   color: #334155 !important;
 
   font-size: 14px;
 
-  font-weight: 700;
+  font-weight: 600;
 
   letter-spacing: 0.3px;
 
-  border-radius: 14px;
+  border-radius: 8px;
 
   text-decoration: none !important;
 
-  transition:
-    all var(--transition-fast);
+  transition: all 0.25s ease;
 
   white-space: nowrap;
+
+  cursor: pointer;
 
 }
 
@@ -193,8 +196,9 @@ NAV LINKS
 
   color: var(--primary) !important;
 
-  background:
-    rgba(37,99,235,0.06);
+  background: rgba(37, 99, 235, 0.08);
+
+  transform: translateY(-1px);
 
 }
 
@@ -203,8 +207,9 @@ NAV LINKS
 
   color: var(--primary) !important;
 
-  background:
-    rgba(37,99,235,0.08);
+  background: rgba(37, 99, 235, 0.1);
+
+  font-weight: 700;
 
 }
 
@@ -310,17 +315,34 @@ CTA BUTTON
 
 .quote-btn {
 
-  padding:
-    14px 24px !important;
+  padding: 12px 28px !important;
 
-  border-radius: 16px !important;
+  border-radius: 10px !important;
 
-  font-size: 14px !important;
+  font-size: 13px !important;
 
-  font-weight: 800 !important;
+  font-weight: 700 !important;
 
-  box-shadow:
-    var(--shadow-md);
+  box-shadow: 0 4px 16px rgba(37, 99, 235, 0.3);
+
+  background: linear-gradient(135deg, #2563eb 0%, #1a56db 100%) !important;
+
+  color: white !important;
+
+  border: none !important;
+
+  transition: all 0.3s ease;
+
+  letter-spacing: 0.5px;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(37, 99, 235, 0.4);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
 
 }
 

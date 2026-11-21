@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 
 import { Observable } from 'rxjs';
 import { AppConstants } from '../components/common/constants/app-constants.const';
@@ -13,7 +13,6 @@ export class ConsultationService {
 
   constanst = AppConstants
 
-  // CHANGE THIS URL
   private apiUrl =
     this.constanst.CONSULTATION_API_URI;
 
@@ -23,9 +22,14 @@ export class ConsultationService {
 
   bookConsultation(data: any): Observable<any> {
 
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json'
+    });
+
     return this.http.post<any>(
       this.apiUrl,
-      data
+      data,
+      { headers }
     );
 
   }

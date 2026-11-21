@@ -2,7 +2,9 @@ import {
   Component,
   Inject,
   PLATFORM_ID,
-  signal
+  signal,
+  OnInit,
+  ErrorHandler
 } from '@angular/core';
 
 import {
@@ -18,6 +20,8 @@ import { filter } from 'rxjs';
 import { Header } from './components/common/header/header';
 import { Footer } from './components/common/footer/footer';
 import { AppAlertComponent } from './shared/components/alert/alert';
+import { AppConfigService } from './shared/services/app-config.service';
+import { GlobalErrorHandler } from './shared/services/global-error.handler';
 
 @Component({
   selector: 'app-root',
@@ -30,14 +34,18 @@ import { AppAlertComponent } from './shared/components/alert/alert';
     AppAlertComponent
   ],
   templateUrl: './app.html',
-  styleUrls: ['./app.scss']
+  styleUrls: ['./app.scss'],
+  providers: [
+    { provide: ErrorHandler, useClass: GlobalErrorHandler }
+  ]
 })
-export class App {
+export class App implements OnInit {
 
   protected readonly title = signal('DIS');
 
   constructor(
     private router: Router,
+    private appConfigService: AppConfigService,
     @Inject(PLATFORM_ID) private platformId: Object
   ) {
 
@@ -57,6 +65,10 @@ export class App {
 
       });
 
+  }
+
+  ngOnInit(): void {
+    this.appConfigService.initializeApp();
   }
 
   scrollTop(): void {

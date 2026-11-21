@@ -1,0 +1,415 @@
+/* =========================================================
+   PREMIUM DESIGN SYSTEM ENHANCEMENTS
+   These enhancements complement existing styles
+========================================================= */
+
+/* =========================================================
+   ENHANCED COLOR SYSTEM
+========================================================= */
+
+:root {
+  /* Enhanced Primary Colors */
+  --primary-50: #f0f5ff;
+  --primary-100: #e0eaff;
+  --primary-200: #c1d5ff;
+  --primary-300: #a2bfff;
+  --primary-400: #2563eb;
+  --primary-500: #1a56db;
+  --primary-600: #1e40af;
+  --primary-700: #1e3a8a;
+
+  /* Enhanced Gradients */
+  --gradient-primary-enhanced: linear-gradient(135deg, #1a56db 0%, #0ea5e9 50%, #06b6d4 100%);
+  --gradient-secondary-enhanced: linear-gradient(135deg, #7c3aed 0%, #a78bfa 50%, #c084fc 100%);
+  --gradient-dark-enhanced: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+
+  /* Enhanced Shadows */
+  --shadow-soft: 0 2px 8px rgba(0, 0, 0, 0.04);
+  --shadow-medium-enhanced: 0 10px 25px rgba(37, 99, 235, 0.12);
+  --shadow-large-enhanced: 0 20px 50px rgba(37, 99, 235, 0.15);
+}
+
+/* =========================================================
+   TYPOGRAPHY ENHANCEMENTS
+========================================================= */
+
+/* Import premium fonts */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@500;600;700&display=swap');
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  letter-spacing: -0.5px;
+  line-height: 1.1;
+}
+
+p {
+  line-height: 1.75;
+  letter-spacing: 0.3px;
+}
+
+/* =========================================================
+   BUTTON ENHANCEMENTS
+========================================================= */
+
+.btn {
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+    z-index: -1;
+  }
+
+  &:hover::before {
+    width: 300px;
+    height: 300px;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+.btn-primary {
+  background: var(--gradient-primary-enhanced);
+  color: white;
+  border: none;
+  box-shadow: 0 4px 15px rgba(37, 99, 235, 0.25);
+
+  &:hover {
+    box-shadow: 0 10px 30px rgba(37, 99, 235, 0.35);
+  }
+}
+
+.btn-secondary {
+  background: white;
+  color: #1a56db;
+  border: 2px solid #1a56db;
+
+  &:hover {
+    background: #1a56db;
+    color: white;
+  }
+}
+
+/* =========================================================
+   CARD ENHANCEMENTS
+========================================================= */
+
+.card, [class*="card"] {
+  border-radius: 16px;
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+
+  &:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 40px rgba(37, 99, 235, 0.12);
+    border-color: rgba(37, 99, 235, 0.3);
+  }
+}
+
+/* =========================================================
+   FORM ENHANCEMENTS
+========================================================= */
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="phone"],
+input[type="url"],
+textarea,
+select {
+  border-radius: 10px;
+  border: 2px solid #e2e8f0;
+  padding: 12px 16px;
+  transition: all 0.3s ease;
+  font-size: 16px; /* Prevent iOS zoom */
+
+  &:focus {
+    outline: none;
+    border-color: #1a56db;
+    box-shadow: 0 0 0 4px rgba(26, 86, 219, 0.1);
+  }
+
+  &::placeholder {
+    color: #94a3b8;
+  }
+}
+
+/* =========================================================
+   SECTION ENHANCEMENTS
+========================================================= */
+
+section {
+  scroll-margin-top: 80px;
+
+  &:nth-child(even) {
+    background: linear-gradient(180deg, transparent 0%, rgba(248, 250, 252, 0.5) 100%);
+  }
+}
+
+/* =========================================================
+   NAVIGATION ENHANCEMENTS
+========================================================= */
+
+.navbar {
+  transition: all 0.3s ease;
+  
+  &.scrolled {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  }
+}
+
+.nav-link {
+  position: relative;
+  
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--primary);
+    transition: width 0.3s ease;
+  }
+
+  &:hover::after,
+  &.active::after {
+    width: 100%;
+  }
+}
+
+/* =========================================================
+   ANIMATION ENHANCEMENTS
+========================================================= */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleUp {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fadeInUp {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.animate-slideInRight {
+  animation: slideInRight 0.6s ease-out;
+}
+
+.animate-slideInLeft {
+  animation: slideInLeft 0.6s ease-out;
+}
+
+.animate-scaleUp {
+  animation: scaleUp 0.6s ease-out;
+}
+
+/* =========================================================
+   RESPONSIVE ENHANCEMENTS
+========================================================= */
+
+@media (max-width: 768px) {
+  h1 {
+    font-size: 1.75rem;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+
+  section {
+    padding: 3rem 0 !important;
+  }
+
+  .btn {
+    width: 100%;
+    padding: 12px 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  h2 {
+    font-size: 1.25rem;
+  }
+
+  section {
+    padding: 2rem 0 !important;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  textarea {
+    font-size: 16px;
+  }
+}
+
+/* =========================================================
+   ACCESSIBILITY ENHANCEMENTS
+========================================================= */
+
+/* Focus visible for keyboard navigation */
+*:focus-visible {
+  outline: 2px solid #1a56db;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Respect user's motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* =========================================================
+   UTILITY CLASSES
+========================================================= */
+
+.text-gradient {
+  background: var(--gradient-primary-enhanced);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.shadow-hover {
+  transition: box-shadow 0.3s ease;
+
+  &:hover {
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+  }
+}
+
+.scale-on-hover {
+  transition: transform 0.3s ease;
+
+  &:hover {
+    transform: scale(1.05);
+  }
+}
+
+.lift-on-hover {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+  }
+}
+
+/* =========================================================
+   DARK MODE SUPPORT
+========================================================= */
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background: #0f172a;
+    color: #f1f5f9;
+  }
+
+  .card, [class*="card"] {
+    background: #1e293b;
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  textarea {
+    background: #1e293b;
+    color: #f1f5f9;
+    border-color: rgba(255, 255, 255, 0.2);
+  }
+}
+
+/* =========================================================
+   PRINT STYLES
+========================================================= */
+
+@media print {
+  .navbar,
+  .footer,
+  .scroll-controls {
+    display: none !important;
+  }
+
+  body {
+    background: white;
+    color: black;
+  }
+
+  a {
+    text-decoration: underline;
+  }
+}

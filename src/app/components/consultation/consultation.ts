@@ -482,24 +482,24 @@ export class Consultation implements OnInit {
             'Something went wrong. Please try again later.';
 
           // ===============================
-          // API ERROR MESSAGE
+          // NETWORK ERROR (CORS or timeout)
           // ===============================
 
-          if (error?.error?.message) {
+          if (error?.status === 0) {
 
-            errorMessage = error.error.message;
+            errorMessage =
+
+              'Unable to connect to server. Please check your internet connection or contact support if the issue persists.';
 
           }
 
           // ===============================
-          // NETWORK ERROR
+          // API ERROR MESSAGE
           // ===============================
 
-          else if (error?.status === 0) {
+          else if (error?.error?.message) {
 
-            errorMessage =
-
-              'Unable to connect to server';
+            errorMessage = error.error.message;
 
           }
 
@@ -511,7 +511,31 @@ export class Consultation implements OnInit {
 
             errorMessage =
 
-              'Internal server error occurred';
+              'Internal server error occurred. Please try again later.';
+
+          }
+
+          // ===============================
+          // NOT FOUND
+          // ===============================
+
+          else if (error?.status === 404) {
+
+            errorMessage =
+
+              'Service not found. Please contact support.';
+
+          }
+
+          // ===============================
+          // UNAUTHORIZED
+          // ===============================
+
+          else if (error?.status === 401) {
+
+            errorMessage =
+
+              'Unauthorized access. Please try again.';
 
           }
 
