@@ -189,6 +189,8 @@ NAV LINKS
 
   cursor: pointer;
 
+  outline: none;
+
 }
 
 
@@ -266,6 +268,11 @@ REMOVE DROPDOWN ARROW
 
   content: none !important;
 
+}
+
+.dropdown-toggle {
+  text-decoration: none !important;
+  border-bottom: none !important;
 }
 
 
