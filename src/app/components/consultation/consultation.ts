@@ -227,19 +227,10 @@ export class Consultation implements OnInit {
 
     );
 
-    const fullDate = `${day} ${this.currentDate.toLocaleString(
-
-      'default',
-
-      {
-
-        month: 'long',
-
-        year: 'numeric'
-
-      }
-
-    )}`;
+    const year = this.currentDate.getFullYear();
+    const month = String(this.currentDate.getMonth() + 1).padStart(2, '0');
+    const date = String(day).padStart(2, '0');
+    const fullDate = `${year}-${month}-${date}`;
 
     this.consultationForm.patchValue({
 

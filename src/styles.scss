@@ -52,6 +52,15 @@ html, body, app-root {
   scroll-behavior: smooth;
 }
 
+html {
+  scroll-padding-top: 88px;
+}
+
+section[id],
+#services {
+  scroll-margin-top: 88px;
+}
+
 /* =========================================================
    TYPOGRAPHY SYSTEM
 ========================================================= */
@@ -472,22 +481,6 @@ section {
 
 .nav-link {
   position: relative;
-  
-  &::after {
-    content: '';
-    position: absolute;
-    bottom: -4px;
-    left: 0;
-    width: 0;
-    height: 2px;
-    background: var(--primary);
-    transition: width 0.3s ease;
-  }
-
-  &:hover::after,
-  &.active::after {
-    width: 100%;
-  }
 }
 
 /* =========================================================

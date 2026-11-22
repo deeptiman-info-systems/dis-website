@@ -1,280 +1,145 @@
-<section class="booking-section">
-
-  <div class="container">
-
-    <div class="booking-wrapper">
-
-      <!-- LEFT INFO -->
-
-      <div class="booking-info">
-
-        <h1>Schedule Your Consultation</h1>
-
-        <p>
-          Book a one-on-one consultation session with our IT consulting and staffing experts.
-        </p>
-
-        <div class="info-card">
-
-          <h3>Included in Session</h3>
-
-          <ul>
-            <li>Technology roadmap discussion</li>
-            <li>Staffing & resource planning</li>
-            <li>Cloud & digital transformation guidance</li>
-            <li>Custom solution recommendations</li>
-          </ul>
-
-        </div>
-
+<main class="booking-page">
+  <section class="booking-hero">
+    <div class="page-container booking-hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">Executive consultation</span>
+        <h1>Plan the next move<br><em>with the right experts.</em></h1>
+        <p>Select a convenient time and share your priority. Our team will prepare for a focused, practical discussion.</p>
       </div>
 
-      <!-- CALENDAR -->
+      <aside class="session-summary" aria-label="Consultation details">
+        <span class="summary-label">Session overview</span>
+        <h2>30-minute discovery call</h2>
+        <dl>
+          <div><dt>Format</dt><dd>Virtual meeting</dd></div>
+          <div><dt>Audience</dt><dd>Leadership / Technical</dd></div>
+          <div><dt>Follow-up</dt><dd>Recommended next steps</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </section>
 
-      <div class="calendar-container">
+  <section class="booking-section">
+    <div class="page-container booking-layout">
+      <aside class="booking-aside">
+        <span class="aside-index">01 / Preparation</span>
+        <h2>What we can cover</h2>
+        <ul>
+          <li>Technology strategy and modernization</li>
+          <li>Specialist hiring and team capacity</li>
+          <li>Architecture and delivery priorities</li>
+          <li>Digital product and cloud planning</li>
+        </ul>
 
-        <div class="calendar-header">
+        <div class="consultant-card">
+          <span class="consultant-status"><i></i> Consultation team available</span>
+          <strong>One focused conversation.<br>Clear next steps.</strong>
+        </div>
+      </aside>
 
-          <h2>
-            {{ currentDate | date:'MMMM yyyy' }}
-          </h2>
-
-          <div class="calendar-nav">
-
-            <button
-              type="button"
-              (click)="changeMonth(-1)"
-            >
-              ‹
-            </button>
-
-            <button
-              type="button"
-              (click)="changeMonth(1)"
-            >
-              ›
-            </button>
-
-          </div>
-
+      <div class="scheduler-card">
+        <div class="scheduler-heading">
+          <span>02 / Select a time</span>
+          <h2>{{ currentDate | date:'MMMM yyyy' }}</h2>
         </div>
 
-        <!-- WEEK DAYS -->
+        <div class="calendar-toolbar">
+          <div>
+            <strong>{{ currentDate | date:'MMMM' }}</strong>
+            <span>{{ currentDate | date:'yyyy' }}</span>
+          </div>
+          <div class="calendar-nav">
+            <button type="button" aria-label="Previous month" (click)="changeMonth(-1)">←</button>
+            <button type="button" aria-label="Next month" (click)="changeMonth(1)">→</button>
+          </div>
+        </div>
 
         <div class="weekdays">
-
-          <div>Sun</div>
-          <div>Mon</div>
-          <div>Tue</div>
-          <div>Wed</div>
-          <div>Thu</div>
-          <div>Fri</div>
-          <div>Sat</div>
-
+          <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
         </div>
 
-        <!-- CALENDAR GRID -->
-
         <div class="calendar-grid">
-
-          @for (blank of blankDays; track $index) {
-            <div class="empty-day"></div>
-          }
-
+          @for (blank of blankDays; track $index) { <span class="empty-day"></span> }
           @for (day of days; track day) {
-
-            <div
+            <button
+              type="button"
               class="date"
               [class.active]="selectedDate === day"
               [class.disabled-date]="isPastDate(day)"
-              (click)="!isPastDate(day) && selectDate(day)"
-            >
-
-              {{ day }}
-
-            </div>
-
+              [disabled]="isPastDate(day)"
+              (click)="selectDate(day)"
+            >{{ day }}</button>
           }
-
         </div>
-
-        <!-- TIME SLOTS -->
 
         <div class="slots-container">
-
-          <h3>Available Time Slots</h3>
-
-          @if (selectedDate) {
-
-            <div class="slots">
-
-              @if (timeSlots.length > 0) {
-
-                @for (slot of timeSlots; track slot) {
-
-                  <div
-                    class="slot"
-                    [class.active]="selectedSlot === slot"
-                    (click)="selectSlot(slot)"
-                  >
-
-                    {{ slot }}
-
-                  </div>
-
-                }
-
-              } @else {
-
-                <div class="no-slots">
-                  No time slots available for today
-                </div>
-
-              }
-
-            </div>
-
-          } @else {
-
-            <div class="select-date-message">
-              Please select a date first
-            </div>
-
-          }
-
-        </div>
-
-      </div>
-
-      <!-- FORM -->
-
-      <div class="booking-form">
-
-        <h2>Confirm Booking</h2>
-
-        <form
-          [formGroup]="consultationForm"
-          (ngSubmit)="bookAppointment()"
-        >
-
-          <!-- SUMMARY -->
-
-          <div class="summary">
-
-            <strong>Date:</strong>
-
-            {{
-              selectedDate
-                ? selectedDate + ' ' + (currentDate | date:'MMMM yyyy')
-                : 'Not Selected'
-            }}
-
-            <br>
-
-            <strong>Time:</strong>
-
-            {{ selectedSlot || 'Not Selected' }}
-
+          <div class="slots-heading">
+            <h3>Available times</h3>
+            <span>India Standard Time</span>
           </div>
 
-          <!-- FULL NAME -->
-
-          <input
-            type="text"
-            placeholder="Full Name"
-            formControlName="fullName"
-          >
-
-          @if (
-            f['fullName'].touched &&
-            f['fullName'].invalid
-          ) {
-
-            <small class="error">
-              Full name is required
-            </small>
-
+          @if (selectedDate) {
+            <div class="slots">
+              @if (timeSlots.length > 0) {
+                @for (slot of timeSlots; track slot) {
+                  <button type="button" class="slot" [class.active]="selectedSlot === slot" (click)="selectSlot(slot)">
+                    {{ slot }}
+                  </button>
+                }
+              } @else {
+                <div class="no-slots">No remaining times for this date</div>
+              }
+            </div>
+          } @else {
+            <div class="select-date-message">Select a date to view available times</div>
           }
-
-          <!-- EMAIL -->
-
-          <input
-            type="email"
-            placeholder="Email Address"
-            formControlName="email"
-          >
-
-          @if (
-            f['email'].touched &&
-            f['email'].invalid
-          ) {
-
-            <small class="error">
-              Valid email is required
-            </small>
-
-          }
-
-          <!-- COMPANY -->
-
-          <input
-            type="text"
-            placeholder="Company Name"
-            formControlName="companyName"
-          >
-
-          @if (
-            f['companyName'].touched &&
-            f['companyName'].invalid
-          ) {
-
-            <small class="error">
-              Company name is required
-            </small>
-
-          }
-
-          <!-- REQUIREMENT -->
-
-          <textarea
-            rows="5"
-            placeholder="Tell us about your requirement"
-            formControlName="requirement"
-          ></textarea>
-
-          @if (
-            f['requirement'].touched &&
-            f['requirement'].invalid
-          ) {
-
-            <small class="error">
-              Requirement must be minimum 10 characters
-            </small>
-
-          }
-
-          <!-- SUBMIT -->
-
-          <button
-            type="submit"
-            class="book-btn"
-            [disabled]="isSubmitting"
-          >
-
-            {{
-              isSubmitting
-                ? 'Scheduling...'
-                : 'Schedule Consultation'
-            }}
-
-          </button>
-
-        </form>
-
+        </div>
       </div>
 
+      <div class="booking-form-card">
+        <div class="form-heading">
+          <span>03 / Confirm</span>
+          <h2>Your details</h2>
+        </div>
+
+        <div class="booking-summary">
+          <div><span>Date</span><strong>{{ selectedDate ? selectedDate + ' ' + (currentDate | date:'MMMM yyyy') : 'Not selected' }}</strong></div>
+          <div><span>Time</span><strong>{{ selectedSlot || 'Not selected' }}</strong></div>
+        </div>
+
+        <form [formGroup]="consultationForm" (ngSubmit)="bookAppointment()">
+          <div class="form-group">
+            <label for="fullName">Full name</label>
+            <input id="fullName" type="text" placeholder="Enter your full name" formControlName="fullName">
+            @if (f['fullName'].touched && f['fullName'].invalid) {
+              <small class="error">{{ f['fullName'].errors?.['minlength'] ? 'Full name must be at least 3 characters' : 'Full name is required' }}</small>
+            }
+          </div>
+
+          <div class="form-group">
+            <label for="emailAddress">Work email</label>
+            <input id="emailAddress" type="email" placeholder="name@company.com" formControlName="email">
+            @if (f['email'].touched && f['email'].invalid) { <small class="error">A valid email address is required</small> }
+          </div>
+
+          <div class="form-group">
+            <label for="companyName">Company</label>
+            <input id="companyName" type="text" placeholder="Company name" formControlName="companyName">
+            @if (f['companyName'].touched && f['companyName'].invalid) { <small class="error">Company name is required</small> }
+          </div>
+
+          <div class="form-group">
+            <label for="requirement">What would you like to discuss?</label>
+            <textarea id="requirement" rows="4" placeholder="Briefly describe your priority, challenge, or project" formControlName="requirement"></textarea>
+            @if (f['requirement'].touched && f['requirement'].invalid) { <small class="error">Requirement must be at least 10 characters</small> }
+          </div>
+
+          <button type="submit" class="book-btn" [disabled]="isSubmitting">
+            <span>{{ isSubmitting ? 'Scheduling...' : 'Schedule consultation' }}</span>
+            <span aria-hidden="true">↗</span>
+          </button>
+        </form>
+      </div>
     </div>
-
-  </div>
-
-</section>
+  </section>
+</main>

@@ -1,326 +1,77 @@
-<div class="it-staffing-page">
-
-  <!-- HERO SECTION -->
-  <section class="hero-section">
-
-    <div class="hero-overlay"></div>
-
-    <div class="hero-content">
-
-      <!-- LEFT CONTENT -->
-      <div class="hero-left">
-
-        <span class="section-badge">
-          <mat-icon>verified</mat-icon>
-          Trusted IT Staffing Partner
-        </span>
-
-        <h1>
-          Accelerate Business Growth With High-Performance IT Talent
-        </h1>
-
-        <p>
-          We help startups, enterprises, and technology companies hire highly
-          skilled software engineers, dedicated development teams, and
-          specialized IT professionals to deliver projects faster and scale
-          operations efficiently.
-        </p>
-
-        <div class="hero-highlights">
-
-          <div class="highlight-item">
-            <mat-icon>check_circle</mat-icon>
-            <span>Pre-Screened IT Professionals</span>
-          </div>
-
-          <div class="highlight-item">
-            <mat-icon>check_circle</mat-icon>
-            <span>Flexible Hiring Models</span>
-          </div>
-
-          <div class="highlight-item">
-            <mat-icon>check_circle</mat-icon>
-            <span>Fast Resource Deployment</span>
-          </div>
-
-          <div class="highlight-item">
-            <mat-icon>check_circle</mat-icon>
-            <span>Enterprise Grade Hiring Solutions</span>
-          </div>
-
+<main class="service-detail staffing-page">
+  <section class="detail-hero">
+    <div class="page-container hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">IT staffing</span>
+        <h1>Build the team that<br><em>moves the work forward.</em></h1>
+        <p>Get screened technology specialists and dedicated teams matched to your stack, delivery timeline, and working model.</p>
+        <div class="hero-actions">
+          <a routerLink="/hire-developer" class="primary-action">Hire technology talent <span aria-hidden="true">↗</span></a>
+          <a routerLink="/consultation" class="secondary-action">Discuss your team <span aria-hidden="true">→</span></a>
         </div>
-
-        <div class="hero-buttons">
-
-          <button mat-raised-button color="primary" [routerLink]="['/hire-developer']">
-            <mat-icon>rocket_launch</mat-icon>
-            Hire Developers
-          </button>
-
-          <button mat-stroked-button [routerLink]="['/schedule-consultation']">
-            <mat-icon>support_agent</mat-icon>
-            Schedule Consultation
-          </button>
-
-        </div>
-
       </div>
+      <aside class="hero-panel">
+        <div class="panel-head"><span>Talent capability</span><span class="status"><i></i> Ready to scale</span></div>
+        <blockquote>Specialist talent, delivered with speed and accountability.</blockquote>
+        <div class="panel-metrics">
+          <div><strong>500+</strong><span>specialists</span></div>
+          <div><strong>48 hrs</strong><span>candidate start</span></div>
+          <div><strong>10+</strong><span>domains</span></div>
+        </div>
+      </aside>
+    </div>
+  </section>
 
-      <!-- RIGHT CARD -->
-      <div class="hero-right">
-
-        <mat-card class="hero-card">
-
-          <mat-card-content>
-
-            <div
-              class="stat-box"
-              *ngFor="let stat of statistics">
-
-              <div class="stat-icon">
-                <mat-icon>{{ stat.icon }}</mat-icon>
-              </div>
-
-              <div class="stat-content">
-                <h2>{{ stat.value }}</h2>
-                <p>{{ stat.label }}</p>
-              </div>
-
-            </div>
-
-          </mat-card-content>
-
-        </mat-card>
-
+  <section class="options-section">
+    <div class="page-container">
+      <div class="section-heading">
+        <div class="section-index"><span>01</span><p>Hiring options</p></div>
+        <h2>The right talent model<br><em>for every stage of growth.</em></h2>
       </div>
-
-    </div>
-
-  </section>
-
-  <!-- SERVICES -->
-  <section class="services-section">
-
-    <div class="section-header">
-
-      <span class="small-title">
-        OUR SERVICES
-      </span>
-
-      <h2>
-        Flexible IT Staffing Solutions For Modern Businesses
-      </h2>
-
-      <p>
-        We provide scalable hiring solutions that help organizations build
-        high-performing technology teams quickly and efficiently.
-      </p>
-
-    </div>
-
-    <div class="services-grid">
-
-      <mat-card
-        class="service-card"
-        *ngFor="let service of services">
-
-        <mat-card-content>
-
-          <div class="service-icon">
-            <mat-icon>{{ service.icon }}</mat-icon>
-          </div>
-
-          <h3>{{ service.title }}</h3>
-
-          <p>
-            {{ service.description }}
-          </p>
-
-          <button
-            mat-button
-            color="primary">
-            Learn More
-          </button>
-
-        </mat-card-content>
-
-      </mat-card>
-
-    </div>
-
-  </section>
-
-  <!-- BUSINESS SECTION -->
-  <section class="business-section">
-
-    <div class="business-left">
-
-      <span class="small-title">
-        BUSINESS ADVANTAGES
-      </span>
-
-      <h2>
-        Helping Businesses Scale Faster With Reliable IT Staffing Solutions
-      </h2>
-
-      <p>
-        Our staffing solutions help businesses reduce recruitment time,
-        optimize operational costs, and gain access to highly skilled
-        technology professionals across multiple domains.
-      </p>
-
-      <div class="business-points">
-
-        <div class="business-point">
-          <mat-icon>task_alt</mat-icon>
-          <span>Fast & Efficient Hiring</span>
-        </div>
-
-        <div class="business-point">
-          <mat-icon>task_alt</mat-icon>
-          <span>Specialized Technology Talent</span>
-        </div>
-
-        <div class="business-point">
-          <mat-icon>task_alt</mat-icon>
-          <span>Flexible Team Scaling</span>
-        </div>
-
-        <div class="business-point">
-          <mat-icon>task_alt</mat-icon>
-          <span>Reduced Recruitment Costs</span>
-        </div>
-
+      <div class="option-grid">
+        @for (service of services; track service.title; let i = $index) {
+          <article class="option-card">
+            <span class="card-index">{{ i + 1 | number:'2.0' }}</span>
+            <div class="card-icon"><mat-icon>{{ service.icon }}</mat-icon></div>
+            <h3>{{ service.title }}</h3>
+            <p>{{ service.description }}</p>
+          </article>
+        }
       </div>
-
     </div>
-
-    <div class="business-right">
-
-      <mat-card class="business-card">
-
-        <div class="business-number">
-          98%
-        </div>
-
-        <h3>
-          Client Satisfaction Rate
-        </h3>
-
-        <p>
-          Trusted by businesses for delivering scalable and
-          reliable IT staffing solutions.
-        </p>
-
-      </mat-card>
-
-    </div>
-
   </section>
 
-  <!-- TECHNOLOGIES -->
-  <section class="technologies-section">
-
-    <div class="section-header light">
-
-      <span class="small-title light-text">
-        TECHNOLOGY EXPERTISE
-      </span>
-
-      <h2>
-        Technologies We Support
-      </h2>
-
-      <p>
-        Access highly experienced professionals across modern
-        technologies and platforms.
-      </p>
-
-    </div>
-
-    <div class="tech-grid">
-
-      <div
-        class="tech-chip"
-        *ngFor="let tech of technologies">
-
-        <mat-icon>verified</mat-icon>
-        {{ tech }}
-
+  <section class="process-section">
+    <div class="page-container process-grid">
+      <div class="process-heading">
+        <div class="section-index light"><span>02</span><p>How it works</p></div>
+        <h2>From requirement<br><em>to productive team.</em></h2>
       </div>
-
-    </div>
-
-  </section>
-
-  <!-- WHY US -->
-  <section class="why-us-section">
-
-    <div class="section-header">
-
-      <span class="small-title">
-        WHY CHOOSE US
-      </span>
-
-      <h2>
-        Your Strategic Technology Hiring Partner
-      </h2>
-
-      <p>
-        We combine technical expertise, fast recruitment,
-        and flexible engagement models to deliver exceptional staffing results.
-      </p>
-
-    </div>
-
-    <div class="why-us-grid">
-
-      <div
-        class="why-item"
-        *ngFor="let item of benefits">
-
-        <mat-icon>{{ item.icon }}</mat-icon>
-
-        <div>
-          <h4>{{ item.title }}</h4>
-          <p>{{ item.description }}</p>
-        </div>
-
+      <div class="process-list">
+        <article><span>01</span><div><h3>Define the need</h3><p>Align on skills, experience, team size, timeline, and delivery model.</p></div></article>
+        <article><span>02</span><div><h3>Match and evaluate</h3><p>Shortlist pre-screened professionals for role, culture, and technical fit.</p></div></article>
+        <article><span>03</span><div><h3>Integrate quickly</h3><p>Onboard and connect the team to your tools, process, and stakeholders.</p></div></article>
+        <article><span>04</span><div><h3>Scale with confidence</h3><p>Add or adjust resources as priorities and delivery demand change.</p></div></article>
       </div>
-
     </div>
-
   </section>
 
-  <!-- CTA -->
-  <section class="cta-section">
-
-    <mat-card class="cta-card">
-
-      <mat-card-content>
-
-        <h2>
-          Looking For Skilled IT Professionals?
-        </h2>
-
-        <p>
-          Partner with us to build scalable technology teams
-          and accelerate your digital transformation journey.
-        </p>
-
-        <button
-          mat-raised-button
-          color="primary">
-
-          <mat-icon>send</mat-icon>
-          Get Started Today
-
-        </button>
-
-      </mat-card-content>
-
-    </mat-card>
-
+  <section class="technology-section">
+    <div class="page-container technology-grid">
+      <div class="technology-heading">
+        <div class="section-index"><span>03</span><p>Technology coverage</p></div>
+        <h2>Talent across<br><em>the modern stack.</em></h2>
+      </div>
+      <div class="tech-grid">
+        @for (tech of technologies; track tech) { <span>{{ tech }}</span> }
+      </div>
+    </div>
   </section>
 
-</div>
+  <section class="service-cta">
+    <div class="page-container cta-panel">
+      <div><span class="eyebrow">Build your team</span><h2>Need talent who can deliver now?</h2></div>
+      <a routerLink="/hire-developer" class="cta-button">Start hiring <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+</main>

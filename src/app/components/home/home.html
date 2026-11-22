@@ -1,9 +1,102 @@
-<main>
-  <section class="hero">
-    <div class="container">
-      <app-hero></app-hero>
+<main class="landing-page">
+  <app-hero></app-hero>
+
+  <section class="proof-strip" aria-label="Company highlights" data-reveal>
+    <div class="page-container proof-grid">
+      <div class="proof-item">
+        <strong>500+</strong>
+        <span>Technology specialists</span>
+      </div>
+      <div class="proof-item">
+        <strong>98%</strong>
+        <span>Client retention</span>
+      </div>
+      <div class="proof-item">
+        <strong>12+</strong>
+        <span>Years of experience</span>
+      </div>
+      <div class="proof-item">
+        <strong>Global</strong>
+        <span>Delivery coverage</span>
+      </div>
     </div>
   </section>
 
+  <section id="services" class="services-section">
+    <div class="page-container">
+      <div class="section-heading" data-reveal>
+        <span class="eyebrow">What we do</span>
+        <h2>Technology expertise,<br><em>built around your goals.</em></h2>
+        <p>From specialist talent to complete digital delivery, our teams help you move faster without compromising quality.</p>
+      </div>
+
+      <div class="service-grid">
+        <article class="service-card" data-reveal>
+          <div class="service-number">01</div>
+          <div class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <h3>IT Staffing</h3>
+          <p>Access vetted engineers and dedicated teams that integrate with your workflow from day one.</p>
+          <a routerLink="/it-staffing">Explore staffing <span aria-hidden="true">↗</span></a>
+        </article>
+
+        <article class="service-card featured" data-reveal>
+          <div class="service-number">02</div>
+          <div class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.42 1.42-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1.04 1.56V20h-2v-.48A1.7 1.7 0 0 0 12.36 18a1.7 1.7 0 0 0-1.88.34l-.06.06-1.42-1.42.06-.06A1.7 1.7 0 0 0 9.4 15a1.7 1.7 0 0 0-1.56-1.04H7.36v-2h.48A1.7 1.7 0 0 0 9.4 10.92a1.7 1.7 0 0 0-.34-1.88l-.06-.06L10.42 7.56l.06.06A1.7 1.7 0 0 0 12.36 7.96a1.7 1.7 0 0 0 1.04-1.56V5.92h2v.48a1.7 1.7 0 0 0 1.04 1.56 1.7 1.7 0 0 0 1.88-.34l.06-.06 1.42 1.42-.06.06a1.7 1.7 0 0 0-.34 1.88 1.7 1.7 0 0 0 1.56 1.04h.48v2h-.48A1.7 1.7 0 0 0 19.4 15Z"/></svg>
+          </div>
+          <h3>IT Consulting</h3>
+          <p>Turn complex technology decisions into clear strategies, roadmaps, and scalable architectures.</p>
+          <a routerLink="/it-consulting">Explore consulting <span aria-hidden="true">↗</span></a>
+        </article>
+
+        <article class="service-card" data-reveal>
+          <div class="service-number">03</div>
+          <div class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="m8 9 3 3-3 3M13 15h3"/></svg>
+          </div>
+          <h3>Software Development</h3>
+          <p>Build secure, high-performance digital products with modern engineering practices.</p>
+          <a routerLink="/it-development">Explore development <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="approach-section">
+    <div class="page-container approach-grid">
+      <div class="approach-copy" data-reveal>
+        <span class="eyebrow light">Why DeepTimaan</span>
+        <h2>Senior capability.<br><em>Practical delivery.</em></h2>
+        <p>We bring the rigor of an enterprise partner and the speed of a specialist team—giving you a dependable route from strategy to execution.</p>
+        <a routerLink="/about-us" class="text-link">Discover our company <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="approach-list" data-reveal>
+        <div class="approach-row">
+          <span>01</span>
+          <div><h3>Outcome-led approach</h3><p>Every engagement starts with clear business outcomes and measurable success criteria.</p></div>
+        </div>
+        <div class="approach-row">
+          <span>02</span>
+          <div><h3>Flexible engagement</h3><p>Scale teams and expertise up or down as priorities, timelines, and scope evolve.</p></div>
+        </div>
+        <div class="approach-row">
+          <span>03</span>
+          <div><h3>Transparent delivery</h3><p>Direct communication, visible progress, and accountable ownership throughout.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="page-container cta-panel" data-reveal>
+      <div>
+        <span class="eyebrow">Start a conversation</span>
+        <h2>Ready to build what’s next?</h2>
+      </div>
+      <a routerLink="/consultation" class="cta-button">Schedule a consultation <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
 </main>
 

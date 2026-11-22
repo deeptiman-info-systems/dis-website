@@ -1,683 +1,84 @@
-/* =========================================================
-   VISION SECTION
-========================================================= */
+:host { display: block; }
 
-.vision-section {
+.vision-page { background: #f7f8fa; color: #101828; }
+.page-container { width: min(1180px, calc(100% - 48px)); margin-inline: auto; }
 
-  position: relative;
-
-  padding: 120px 0;
-
-  overflow: hidden;
-
-  background:
-    radial-gradient(
-      circle at top left,
-      rgba(37,99,235,.08),
-      transparent 30%
-    ),
-
-    radial-gradient(
-      circle at bottom right,
-      rgba(124,58,237,.08),
-      transparent 30%
-    ),
-
-    linear-gradient(
-      180deg,
-      #ffffff 0%,
-      #f7faff 100%
-    );
-}
-
-/* =========================================================
-   CONTAINER
-========================================================= */
-
-.container {
-
-  position: relative;
-
-  z-index: 2;
-
-  max-width: 1180px;
-
-  margin: auto;
-
-  padding: 0 24px;
-}
-
-/* =========================================================
-   HEADER
-========================================================= */
-
-.vision-header {
-
-  max-width: 760px;
-
-  margin: 0 auto 80px;
-
-  text-align: center;
-}
-
-/* BADGE */
-
-.vision-badge {
-
-  display: inline-flex;
-
+.vision-hero {
+  min-height: 500px;
+  display: flex;
   align-items: center;
-
-  gap: 10px;
-
-  padding: 12px 22px;
-
-  border-radius: 999px;
-
-  background: rgba(255,255,255,.85);
-
-  border: 1px solid rgba(37,99,235,.08);
-
-  backdrop-filter: blur(12px);
-
-  color: #2563eb;
-
-  font-size: .85rem;
-
-  font-weight: 700;
-
-  letter-spacing: 1px;
-
-  margin-bottom: 26px;
-
-  box-shadow:
-    0 10px 30px rgba(15,23,42,.05);
+  background: radial-gradient(circle at 82% 30%, rgba(69, 99, 184, .12), transparent 25%), linear-gradient(135deg, #eef3f8, #f8fafc);
+  border-bottom: 1px solid #dde4ed;
 }
-
-/* BADGE DOT */
-
-.vision-badge::before {
-
-  content: "";
-
-  width: 10px;
-  height: 10px;
-
-  border-radius: 50%;
-
-  background: #2563eb;
-
-  box-shadow:
-    0 0 12px rgba(37,99,235,.35);
+.vision-hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 330px;
+  gap: 80px;
+  align-items: end;
+  padding: 68px 0;
 }
+.eyebrow { display: inline-block; margin-bottom: 18px; color: #4263eb; font-size: 12px; font-weight: 800; letter-spacing: 1.8px; text-transform: uppercase; }
+.vision-copy h1 { margin: 0; font-size: clamp(54px, 7vw, 82px); line-height: .98; letter-spacing: -4.5px; }
+.vision-copy h1 em { color: #667085; font-family: Georgia, 'Times New Roman', serif; font-weight: 400; }
+.vision-copy p { max-width: 650px; margin: 24px 0 30px; color: #667085; font-size: 18px; line-height: 1.75; }
+.hero-link { color: #344054; font-size: 13px; font-weight: 800; text-decoration: none; border-bottom: 1px solid #98a2b3; padding-bottom: 8px; }
+.hero-link span { display: inline-block; margin-left: 10px; transition: transform .25s ease; }
+.hero-link:hover span { transform: translateX(4px); }
+.vision-position { min-height: 260px; display: flex; flex-direction: column; justify-content: space-between; border-left: 1px solid #ced6e2; padding: 12px 0 6px 36px; }
+.vision-position > span { color: #4263eb; font-size: 11px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; }
+.vision-position div { display: flex; flex-direction: column; }
+.vision-position i { width: 44px; height: 2px; margin-bottom: 22px; background: #4263eb; }
+.vision-position strong { color: #101828; font-size: 24px; line-height: 1.25; letter-spacing: -1px; }
 
-/* =========================================================
-   TITLE
-========================================================= */
+.purpose-section { padding: 96px 0; background: #fff; }
+.purpose-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.purpose-card { position: relative; min-height: 280px; padding: 32px; border: 1px solid #e1e5eb; border-radius: 4px; background: #fff; transition: transform .25s ease, box-shadow .25s ease; }
+.purpose-card:hover { transform: translateY(-6px); box-shadow: 0 24px 60px rgba(16, 24, 40, .08); }
+.purpose-card.primary-card { background: #4263eb; border-color: #4263eb; color: #fff; }
+.purpose-card span { display: block; margin-bottom: 88px; color: #98a2b3; font-size: 11px; letter-spacing: 1px; }
+.purpose-card.primary-card span { color: #dce5ff; }
+.purpose-card h2 { margin: 0 0 12px; font-size: 23px; letter-spacing: -.6px; }
+.purpose-card.primary-card h2 { color: #fff; }
+.purpose-card p { margin: 0; color: #667085; line-height: 1.7; }
+.purpose-card.primary-card p { color: #eef3ff; }
 
-.vision-title {
+.principles-section { padding: 112px 0; background: #111827; }
+.principles-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 90px; }
+.principles-heading h2 { margin: 0; color: #fff; font-size: clamp(42px, 5vw, 64px); line-height: 1.02; letter-spacing: -3.5px; }
+.principles-heading h2 em { color: #abb5c7; font-family: Georgia, 'Times New Roman', serif; font-weight: 400; }
+.principles-list { border-top: 1px solid #30394a; }
+.principles-list article { display: grid; grid-template-columns: 50px 1fr; gap: 16px; padding: 26px 0; border-bottom: 1px solid #30394a; transition: padding-left .25s ease; }
+.principles-list article:hover { padding-left: 10px; }
+.principles-list article > span { color: #91a7ff; font-size: 11px; }
+.principles-list h3 { margin: 0 0 8px; color: #fff; font-size: 19px; }
+.principles-list p { margin: 0; color: #abb5c7; line-height: 1.65; }
 
-  font-size: 3.2rem;
+.vision-cta { padding: 64px 0; background: #fff; }
+.cta-panel { min-height: 210px; display: flex; align-items: center; justify-content: space-between; gap: 40px; padding: 48px 56px; background: #edf1ff; border-radius: 4px; }
+.cta-panel h2 { margin: 0; font-size: clamp(38px, 5vw, 58px); letter-spacing: -3px; }
+.cta-button { min-width: 210px; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 17px 18px; border-radius: 3px; background: #4263eb; color: #fff; font-size: 13px; font-weight: 800; text-decoration: none; }
+.cta-button span { transition: transform .25s ease; }
+.cta-button:hover span { transform: translate(3px, -3px); }
 
-  font-weight: 800;
-
-  line-height: 1.1;
-
-  letter-spacing: -2px;
-
-  color: #0f172a;
-
-  margin-bottom: 24px;
+@media (max-width: 820px) {
+  .vision-hero-grid { grid-template-columns: 1fr; }
+  .vision-position { display: none; }
+  .purpose-grid { grid-template-columns: 1fr; }
+  .purpose-card { min-height: 240px; }
+  .purpose-card span { margin-bottom: 56px; }
+  .principles-grid { grid-template-columns: 1fr; gap: 50px; }
+  .cta-panel { align-items: flex-start; flex-direction: column; }
+  .cta-button { width: 100%; }
 }
-
-/* GRADIENT TEXT */
-
-.vision-title span {
-
-  background:
-    linear-gradient(
-      135deg,
-      #2563eb,
-      #7c3aed
-    );
-
-  -webkit-background-clip: text;
-
-  -webkit-text-fill-color: transparent;
-}
-
-/* SUBTITLE */
-
-.vision-subtitle {
-
-  font-size: 1.08rem;
-
-  line-height: 2;
-
-  color: #64748b;
-
-  max-width: 720px;
-
-  margin: auto;
-}
-
-/* =========================================================
-   VISION CARD
-========================================================= */
-
-.vision-card {
-
-  position: relative;
-
-  height: 100%;
-
-  padding: 42px 34px;
-
-  border-radius: 28px;
-
-  overflow: hidden;
-
-  background:
-    rgba(255,255,255,.78);
-
-  backdrop-filter: blur(14px);
-
-  border:
-    1px solid rgba(255,255,255,.45);
-
-  box-shadow:
-    0 25px 60px rgba(15,23,42,.06);
-
-  transition: all .4s ease;
-}
-
-/* CARD GLOW */
-
-.vision-card::before {
-
-  content: "";
-
-  position: absolute;
-
-  top: -60px;
-  right: -60px;
-
-  width: 180px;
-  height: 180px;
-
-  border-radius: 50%;
-
-  background:
-    rgba(37,99,235,.08);
-
-  filter: blur(40px);
-}
-
-/* HOVER */
-
-.vision-card:hover {
-
-  transform:
-    translateY(-10px);
-
-  box-shadow:
-    0 35px 80px rgba(37,99,235,.14);
-}
-
-/* =========================================================
-   ICON
-========================================================= */
-
-.vision-icon {
-
-  width: 58px;
-  height: 58px;
-
-  border-radius: 18px;
-
-  margin-bottom: 24px;
-
-  position: relative;
-}
-
-/* INNER DOT */
-
-.vision-icon::before {
-
-  content: "";
-
-  position: absolute;
-
-  top: 50%;
-  left: 50%;
-
-  transform:
-    translate(-50%, -50%);
-
-  width: 18px;
-  height: 18px;
-
-  border-radius: 50%;
-
-  background: white;
-}
-
-/* =========================================================
-   CARD TITLE
-========================================================= */
-
-.vision-card h3 {
-
-  font-size: 1.4rem;
-
-  font-weight: 700;
-
-  color: #0f172a;
-
-  margin-bottom: 18px;
-}
-
-/* CARD TEXT */
-
-.vision-card p {
-
-  font-size: 1rem;
-
-  line-height: 1.9;
-
-  color: #64748b;
-
-  margin: 0;
-}
-
-/* =========================================================
-   PRINCIPLES WRAPPER
-========================================================= */
-
-.principles-wrapper {
-
-  margin-top: 100px;
-}
-
-/* =========================================================
-   LEFT CONTENT
-========================================================= */
-
-.principles-content h3 {
-
-  font-size: 2.4rem;
-
-  font-weight: 800;
-
-  line-height: 1.2;
-
-  color: #0f172a;
-
-  margin-bottom: 20px;
-}
-
-.principles-content p {
-
-  font-size: 1.05rem;
-
-  line-height: 1.9;
-
-  color: #64748b;
-
-  margin-bottom: 36px;
-}
-
-/* =========================================================
-   PRINCIPLE LIST
-========================================================= */
-
-.principle-list {
-
-  display: flex;
-
-  flex-direction: column;
-
-  gap: 20px;
-}
-
-/* LINE */
-
-.principle-line {
-
-  display: flex;
-
-  align-items: center;
-
-  gap: 16px;
-
-  padding: 20px 24px;
-
-  border-radius: 20px;
-
-  background:
-    rgba(255,255,255,.8);
-
-  border:
-    1px solid rgba(37,99,235,.06);
-
-  box-shadow:
-    0 12px 30px rgba(15,23,42,.04);
-
-  transition: all .3s ease;
-}
-
-/* HOVER */
-
-.principle-line:hover {
-
-  transform:
-    translateX(6px);
-
-  box-shadow:
-    0 18px 40px rgba(37,99,235,.08);
-}
-
-/* SMALL DOT */
-
-.small-dot {
-
-  width: 16px;
-  height: 16px;
-
-  border-radius: 50%;
-
-  flex-shrink: 0;
-}
-
-/* TEXT */
-
-.principle-line span {
-
-  font-size: 1rem;
-
-  font-weight: 500;
-
-  color: #334155;
-}
-
-/* =========================================================
-   HIGHLIGHT CARD
-========================================================= */
-
-.vision-highlight-card {
-
-  position: relative;
-
-  padding: 42px 36px;
-
-  border-radius: 32px;
-
-  overflow: hidden;
-
-  background:
-    rgba(255,255,255,.82);
-
-  backdrop-filter: blur(16px);
-
-  border:
-    1px solid rgba(255,255,255,.45);
-
-  box-shadow:
-    0 30px 70px rgba(15,23,42,.08);
-}
-
-/* CARD GLOW */
-
-.vision-highlight-card::before {
-
-  content: "";
-
-  position: absolute;
-
-  top: -80px;
-  right: -80px;
-
-  width: 220px;
-  height: 220px;
-
-  border-radius: 50%;
-
-  background:
-    rgba(124,58,237,.08);
-
-  filter: blur(50px);
-}
-
-/* LABEL */
-
-.highlight-label {
-
-  display: inline-block;
-
-  padding: 10px 18px;
-
-  border-radius: 999px;
-
-  background:
-    rgba(124,58,237,.10);
-
-  color: #7c3aed;
-
-  font-size: .82rem;
-
-  font-weight: 700;
-
-  letter-spacing: 1px;
-
-  margin-bottom: 24px;
-}
-
-/* TITLE */
-
-.vision-highlight-card h3 {
-
-  font-size: 2rem;
-
-  font-weight: 800;
-
-  line-height: 1.3;
-
-  color: #0f172a;
-
-  margin-bottom: 20px;
-}
-
-/* TEXT */
-
-.vision-highlight-card p {
-
-  font-size: 1rem;
-
-  line-height: 1.9;
-
-  color: #64748b;
-
-  margin-bottom: 36px;
-}
-
-/* =========================================================
-   STATS
-========================================================= */
-
-.highlight-stats {
-
-  display: flex;
-
-  flex-direction: column;
-
-  gap: 18px;
-}
-
-/* BOX */
-
-.highlight-box {
-
-  padding: 22px 24px;
-
-  border-radius: 20px;
-
-  background:
-    rgba(248,250,255,.9);
-
-  border:
-    1px solid rgba(37,99,235,.06);
-
-  transition: all .3s ease;
-}
-
-/* HOVER */
-
-.highlight-box:hover {
-
-  transform:
-    translateY(-4px);
-
-  background: white;
-
-  box-shadow:
-    0 16px 35px rgba(15,23,42,.05);
-}
-
-/* HEADING */
-
-.highlight-box h4 {
-
-  font-size: 1.08rem;
-
-  font-weight: 700;
-
-  color: #0f172a;
-
-  margin-bottom: 8px;
-}
-
-/* TEXT */
-
-.highlight-box p {
-
-  margin: 0;
-
-  font-size: .95rem;
-
-  line-height: 1.7;
-
-  color: #64748b;
-}
-
-/* =========================================================
-   GRADIENTS
-========================================================= */
-
-.blue-gradient {
-
-  background:
-    linear-gradient(
-      135deg,
-      #2563eb,
-      #3b82f6
-    );
-}
-
-.purple-gradient {
-
-  background:
-    linear-gradient(
-      135deg,
-      #7c3aed,
-      #8b5cf6
-    );
-}
-
-.cyan-gradient {
-
-  background:
-    linear-gradient(
-      135deg,
-      #06b6d4,
-      #0891b2
-    );
-}
-
-.dark-gradient {
-
-  background:
-    linear-gradient(
-      135deg,
-      #0f172a,
-      #334155
-    );
-}
-
-/* =========================================================
-   RESPONSIVE
-========================================================= */
-
-@media (max-width: 992px) {
-
-  .vision-section {
-
-    padding: 90px 0;
-  }
-
-  .vision-title {
-
-    font-size: 2.5rem;
-  }
-
-  .principles-wrapper {
-
-    margin-top: 70px;
-  }
-
-  .vision-highlight-card {
-
-    margin-top: 20px;
-  }
-}
-
-@media (max-width: 576px) {
-
-  .vision-section {
-
-    padding: 70px 0;
-  }
-
-  .vision-title {
-
-    font-size: 2rem;
-
-    letter-spacing: -1px;
-  }
-
-  .vision-subtitle,
-  .vision-card p,
-  .principles-content p,
-  .vision-highlight-card p {
-
-    font-size: 1rem;
-
-    line-height: 1.8;
-  }
-
-  .vision-card,
-  .vision-highlight-card {
-
-    padding: 30px 22px;
-  }
-
-  .principles-content h3,
-  .vision-highlight-card h3 {
-
-    font-size: 1.7rem;
-  }
-
-  .principle-line {
-
-    padding: 18px;
-  }
+@media (max-width: 640px) {
+  .page-container { width: calc(100% - 32px); }
+  .vision-hero { min-height: 430px; }
+  .vision-hero-grid { padding: 54px 0; }
+  .vision-copy h1 { font-size: 48px; letter-spacing: -3px; }
+  .vision-copy p { font-size: 16px; }
+  .purpose-section, .principles-section { padding: 78px 0; }
+  .principles-heading h2 { letter-spacing: -2.5px; }
+  .vision-cta { padding: 32px 0; }
+  .cta-panel { min-height: 220px; padding: 38px 28px; }
+  .cta-panel h2 { letter-spacing: -2px; }
 }

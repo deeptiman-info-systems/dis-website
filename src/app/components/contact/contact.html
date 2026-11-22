@@ -1,537 +1,153 @@
-<!-- ===================================================== -->
-<!-- CONTACT PAGE -->
-<!-- ===================================================== -->
-
 <section class="contact-page">
-
-  <div class="container">
-
-    <!-- =====================================================
-         HEADER
-    ===================================================== -->
-
-    <div class="header">
-
-      <h1>
-        Contact Us
-      </h1>
-
-      <p>
-        Connect with our technology experts to discuss your
-        business challenges, hiring needs, and software
-        requirements. We deliver innovative, scalable,
-        and result-driven IT solutions for modern organizations.
-      </p>
-
+  <div class="contact-hero">
+    <div class="page-container">
+      <span class="eyebrow">Contact our team</span>
+      <h1>Let’s turn your next<br><em>idea into impact.</em></h1>
+      <p>Tell us what you are building. Our specialists will respond with the right approach, team, and next steps.</p>
     </div>
-
-    <!-- =====================================================
-         MAIN GRID
-    ===================================================== -->
-
-    <div class="layout">
-
-      <!-- =================================================
-           LEFT CONTACT CARD
-      ================================================= -->
-
-      <mat-card class="card">
-
-        <h2>
-          Get in Touch
-        </h2>
-
-        <!-- EMAIL -->
-
-        <div class="info-row">
-
-          <div class="icon-wrapper">
-
-            <mat-icon class="contact-icon">
-              email
-            </mat-icon>
-
-          </div>
-
-          <div class="info-content">
-
-            <small>
-              Email Address
-            </small>
-
-            <span>
-              {{ constants.EMAIL }}
-            </span>
-
-          </div>
-
-        </div>
-
-        <!-- PHONE -->
-
-        <div class="info-row">
-
-          <div class="icon-wrapper">
-
-            <mat-icon class="contact-icon">
-              phone
-            </mat-icon>
-
-          </div>
-
-          <div class="info-content">
-
-            <small>
-              Phone Number
-            </small>
-
-            <span>
-              {{ constants.MOBILE_NUMBER }}
-            </span>
-
-          </div>
-
-        </div>
-
-        <!-- LOCATION -->
-
-        <div class="info-row">
-
-          <div class="icon-wrapper">
-
-            <mat-icon class="contact-icon">
-              location_on
-            </mat-icon>
-
-          </div>
-
-          <div class="info-content">
-
-            <small>
-              Office Address
-            </small>
-
-            <span>
-              {{ constants.HYDERABAD_ADDRESS }}
-            </span>
-
-          </div>
-
-        </div>
-
-      </mat-card>
-
-      <!-- =================================================
-           RIGHT FORM CARD
-      ================================================= -->
-
-      <mat-card class="card">
-
-        <h2>
-          Send Message
-        </h2>
-
-        <!-- =================================================
-             CONTACT FORM
-        ================================================= -->
-
-        <form
-          #contactForm="ngForm"
-          (ngSubmit)="submitForm(contactForm)"
-        >
-
-          <!-- =================================================
-               FULL NAME
-          ================================================= -->
-
-          <mat-form-field
-            appearance="outline"
-            class="full"
-          >
-
-            <mat-label>
-              Full Name
-            </mat-label>
-
-            <input
-              matInput
-              type="text"
-              name="full_name"
-              [(ngModel)]="contact.full_name"
-              required
-              #fullName="ngModel"
-            />
-
-            @if(
-              fullName.invalid &&
-              (fullName.touched || contactForm.submitted)
-            ){
-
-              <mat-error>
-                Full name is required
-              </mat-error>
-
-            }
-
-          </mat-form-field>
-
-          <!-- =================================================
-               EMAIL
-          ================================================= -->
-
-          <mat-form-field
-            appearance="outline"
-            class="full"
-          >
-
-            <mat-label>
-              Email Address
-            </mat-label>
-
-            <input
-              matInput
-              type="email"
-              name="email"
-              [(ngModel)]="contact.email"
-              required
-              email
-              #email="ngModel"
-            />
-
-            @if(
-              email.invalid &&
-              (email.touched || contactForm.submitted)
-            ){
-
-              <mat-error>
-
-                @if(email.errors?.['required']){
-
-                  Email is required
-
-                }
-
-                @if(email.errors?.['email']){
-
-                  Enter valid email address
-
-                }
-
-              </mat-error>
-
-            }
-
-          </mat-form-field>
-
-          <!-- =================================================
-               MOBILE
-          ================================================= -->
-
-          <mat-form-field
-            appearance="outline"
-            class="full"
-          >
-
-            <mat-label>
-              Mobile Number
-            </mat-label>
-
-            <input
-              matInput
-              type="tel"
-              name="mobile"
-              [(ngModel)]="contact.mobile"
-              required
-              pattern="^[0-9]{10}$"
-              #mobile="ngModel"
-            />
-
-            @if(
-              mobile.invalid &&
-              (mobile.touched || contactForm.submitted)
-            ){
-
-              <mat-error>
-
-                @if(mobile.errors?.['required']){
-
-                  Mobile number is required
-
-                }
-
-                @if(mobile.errors?.['pattern']){
-
-                  Enter valid 10-digit mobile number
-
-                }
-
-              </mat-error>
-
-            }
-
-          </mat-form-field>
-
-          <!-- =================================================
-               WHATSAPP
-          ================================================= -->
-
-          <mat-form-field
-            appearance="outline"
-            class="full"
-          >
-
-            <mat-label>
-              WhatsApp Number
-            </mat-label>
-
-            <input
-              matInput
-              type="tel"
-              name="whatsapp"
-              [(ngModel)]="contact.whatsapp"
-              required
-              pattern="^[0-9]{10}$"
-              #whatsapp="ngModel"
-            />
-
-            @if(
-              whatsapp.invalid &&
-              (whatsapp.touched || contactForm.submitted)
-            ){
-
-              <mat-error>
-
-                @if(whatsapp.errors?.['required']){
-
-                  WhatsApp number is required
-
-                }
-
-                @if(whatsapp.errors?.['pattern']){
-
-                  Enter valid 10-digit WhatsApp number
-
-                }
-
-              </mat-error>
-
-            }
-
-          </mat-form-field>
-
-          <!-- =================================================
-               COUNTRY
-          ================================================= -->
-
-          <mat-form-field
-            appearance="outline"
-            class="full"
-          >
-
-            <mat-label>
-              Country
-            </mat-label>
-
-            <input
-              matInput
-              type="text"
-              name="country"
-              [(ngModel)]="contact.country"
-              required
-              #country="ngModel"
-            />
-
-            @if(
-              country.invalid &&
-              (country.touched || contactForm.submitted)
-            ){
-
-              <mat-error>
-                Country is required
-              </mat-error>
-
-            }
-
-          </mat-form-field>
-
-          <!-- =================================================
-               COMPANY NAME
-          ================================================= -->
-
-          <mat-form-field
-            appearance="outline"
-            class="full"
-          >
-
-            <mat-label>
-              Company Name
-            </mat-label>
-
-            <input
-              matInput
-              type="text"
-              name="company_name"
-              [(ngModel)]="contact.company_name"
-              required
-              #company="ngModel"
-            />
-
-            @if(
-              company.invalid &&
-              (company.touched || contactForm.submitted)
-            ){
-
-              <mat-error>
-                Company name is required
-              </mat-error>
-
-            }
-
-          </mat-form-field>
-
-          <!-- =================================================
-               PREMIUM MULTI SELECT
-          ================================================= -->
-
-          <mat-form-field
-            appearance="outline"
-            class="full premium-multi-select"
-          >
-
-            <mat-label>
-              Select Services
-            </mat-label>
-
-            <mat-select
-              name="service"
-              [(ngModel)]="contact.services"
-              multiple
-              required
-              #service="ngModel"
-              panelClass="premium-dropdown-panel"
-            >
-
-              <!-- =================================================
-                   LOOP SERVICES
-              ================================================= -->
-
-              @for(
-                item of services;
-                track item.value
-              ){
-
-                <mat-option
-                  [value]="item.value"
-                >
-
-                  <div class="simple-option">
-
-                    <div class="simple-option-content">
-
-                      <span class="service-title">
-                        {{ item.value }}
-                      </span>
-
-                      <small>
-                        {{ item.description }}
-                      </small>
-
-                    </div>
-
-                  </div>
-
-                </mat-option>
-
-              }
-
-            </mat-select>
-
-            @if(
-              service.invalid &&
-              (service.touched || contactForm.submitted)
-            ){
-
-              <mat-error>
-                Please select at least one service
-              </mat-error>
-
-            }
-
-          </mat-form-field>
-
-          <!-- =================================================
-               MESSAGE
-          ================================================= -->
-
-          <mat-form-field
-            appearance="outline"
-            class="full"
-          >
-
-            <mat-label>
-              Your Message
-            </mat-label>
-
-            <textarea
-              matInput
-              rows="5"
-              name="message"
-              [(ngModel)]="contact.message"
-              required
-              minlength="10"
-              #message="ngModel"
-            ></textarea>
-
-            @if(
-              message.invalid &&
-              (message.touched || contactForm.submitted)
-            ){
-
-              <mat-error>
-
-                @if(message.errors?.['required']){
-
-                  Message is required
-
-                }
-
-                @if(message.errors?.['minlength']){
-
-                  Minimum 10 characters required
-
-                }
-
-              </mat-error>
-
-            }
-
-          </mat-form-field>
-
-          <!-- =================================================
-               SUBMIT BUTTON
-          ================================================= -->
-
-          <button
-            mat-raised-button
-            class="btn"
-            type="submit"
-            [disabled]="isSubmitting"
-          >
-
-            {{
-              isSubmitting
-              ? 'Sending Message...'
-              : 'Send Message'
-            }}
-
-          </button>
-
-        </form>
-
-      </mat-card>
-
-    </div>
-
   </div>
 
+  <div class="page-container contact-layout">
+    <aside class="contact-panel" aria-label="Contact information">
+      <div class="panel-intro">
+        <span class="panel-label">Direct contact</span>
+        <h2>Start a conversation.</h2>
+        <p>Our team typically responds within one business day.</p>
+      </div>
+
+      <div class="contact-list">
+        <a class="contact-row" [href]="'mailto:' + constants.EMAIL">
+          <span class="contact-icon" aria-hidden="true">
+            <mat-icon>mail_outline</mat-icon>
+          </span>
+          <span class="contact-content">
+            <small>Email</small>
+            <strong>{{ constants.EMAIL }}</strong>
+          </span>
+          <span class="row-arrow" aria-hidden="true">↗</span>
+        </a>
+
+        <a class="contact-row" [href]="'tel:' + constants.MOBILE_NUMBER.replaceAll('-', '')">
+          <span class="contact-icon" aria-hidden="true">
+            <mat-icon>phone</mat-icon>
+          </span>
+          <span class="contact-content">
+            <small>Phone</small>
+            <strong>{{ constants.MOBILE_NUMBER }}</strong>
+          </span>
+          <span class="row-arrow" aria-hidden="true">↗</span>
+        </a>
+
+        <div class="contact-row address-row">
+          <span class="contact-icon" aria-hidden="true">
+            <mat-icon>location_on</mat-icon>
+          </span>
+          <span class="contact-content">
+            <small>Hyderabad office</small>
+            <strong>{{ constants.HYDERABAD_ADDRESS }}</strong>
+          </span>
+        </div>
+      </div>
+
+      <div class="response-note">
+        <span class="status-dot" aria-hidden="true"></span>
+        <div>
+          <strong>Available for new projects</strong>
+          <small>Staffing · Consulting · Development</small>
+        </div>
+      </div>
+    </aside>
+
+    <mat-card class="form-card" appearance="outlined">
+      <div class="form-heading">
+        <span class="form-step">01 / Project inquiry</span>
+        <h2>Tell us about your project</h2>
+      </div>
+
+      <form #contactForm="ngForm" (ngSubmit)="submitForm(contactForm)">
+        <div class="form-grid">
+          <mat-form-field appearance="outline" class="full">
+            <mat-label>Full name</mat-label>
+            <input matInput type="text" name="full_name" [(ngModel)]="contact.full_name" required #fullName="ngModel" />
+            @if (fullName.invalid && (fullName.touched || contactForm.submitted)) {
+              <mat-error>Full name is required</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full">
+            <mat-label>Work email</mat-label>
+            <input matInput type="email" name="email" [(ngModel)]="contact.email" required email #email="ngModel" />
+            @if (email.invalid && (email.touched || contactForm.submitted)) {
+              <mat-error>{{ email.errors?.['required'] ? 'Email is required' : 'Enter a valid email address' }}</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full">
+            <mat-label>Mobile number</mat-label>
+            <input matInput type="tel" name="mobile" [(ngModel)]="contact.mobile" required pattern="^[0-9]{10}$" #mobile="ngModel" />
+            @if (mobile.invalid && (mobile.touched || contactForm.submitted)) {
+              <mat-error>{{ mobile.errors?.['required'] ? 'Mobile number is required' : 'Enter a valid 10-digit number' }}</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full">
+            <mat-label>WhatsApp number</mat-label>
+            <input matInput type="tel" name="whatsapp" [(ngModel)]="contact.whatsapp" required pattern="^[0-9]{10}$" #whatsapp="ngModel" />
+            @if (whatsapp.invalid && (whatsapp.touched || contactForm.submitted)) {
+              <mat-error>{{ whatsapp.errors?.['required'] ? 'WhatsApp number is required' : 'Enter a valid 10-digit number' }}</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full">
+            <mat-label>Company</mat-label>
+            <input matInput type="text" name="company_name" [(ngModel)]="contact.company_name" required #company="ngModel" />
+            @if (company.invalid && (company.touched || contactForm.submitted)) {
+              <mat-error>Company name is required</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full">
+            <mat-label>Country</mat-label>
+            <input matInput type="text" name="country" [(ngModel)]="contact.country" required #country="ngModel" />
+            @if (country.invalid && (country.touched || contactForm.submitted)) {
+              <mat-error>Country is required</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full services-field premium-multi-select">
+            <mat-label>Services needed</mat-label>
+            <mat-select name="service" [(ngModel)]="contact.services" multiple required #service="ngModel" panelClass="premium-dropdown-panel">
+              @for (item of services; track item.value) {
+                <mat-option [value]="item.value">
+                  <div class="simple-option">
+                    <span class="service-title">{{ item.value }}</span>
+                    <small>{{ item.description }}</small>
+                  </div>
+                </mat-option>
+              }
+            </mat-select>
+            @if (service.invalid && (service.touched || contactForm.submitted)) {
+              <mat-error>Please select at least one service</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full message-field">
+            <mat-label>Project details</mat-label>
+            <textarea matInput rows="5" name="message" [(ngModel)]="contact.message" required minlength="10" #message="ngModel"></textarea>
+            @if (message.invalid && (message.touched || contactForm.submitted)) {
+              <mat-error>{{ message.errors?.['required'] ? 'Message is required' : 'Minimum 10 characters required' }}</mat-error>
+            }
+          </mat-form-field>
+        </div>
+
+        <div class="form-footer">
+          <p>By sending this inquiry, you agree to be contacted by our team.</p>
+          <button mat-raised-button class="submit-button" type="submit" [disabled]="isSubmitting">
+            <span>{{ isSubmitting ? 'Sending inquiry...' : 'Send inquiry' }}</span>
+            <span class="button-arrow" aria-hidden="true">↗</span>
+          </button>
+        </div>
+      </form>
+    </mat-card>
+  </div>
 </section>

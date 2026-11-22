@@ -17,31 +17,11 @@ NAVBAR
       class="dis-logo text-decoration-none"
       routerLink="/"
       (click)="closeMenu()">
-
-      <div class="dis-icon">
-        DIS
-      </div>
-
-      <div class="dis-text">
-
-        <div class="dis-main">
-          DEEPTIMAAN
-        </div>
-
-        <div class="dis-sub-wrapper">
-
-          <div class="line"></div>
-
-          <div class="dis-sub">
-            INFO SYSTEMS
-          </div>
-
-          <div class="line"></div>
-
-        </div>
-
-      </div>
-
+      <img
+        class="brand-logo"
+        src="assets/images/deeptimaan-logo.png?v=20261122"
+        alt="Deeptimaan Info Systems"
+      />
     </a>
 
 
@@ -109,9 +89,8 @@ NAVBAR
             role="button"
             data-bs-toggle="dropdown"
             aria-expanded="false">
-
-            About Us
-
+            <span>About Us</span>
+            <span class="nav-chevron" aria-hidden="true">⌄</span>
           </a>
 
           <ul class="dropdown-menu custom-dropdown">
@@ -125,7 +104,8 @@ NAVBAR
                 [routerLinkActiveOptions]="{ exact: true }"
                 (click)="closeMenu()">
 
-                Our Company
+                <span class="dropdown-title">Our Company</span>
+                <span class="dropdown-caption">Profile and operating principles</span>
 
               </a>
 
@@ -140,7 +120,8 @@ NAVBAR
                 [routerLinkActiveOptions]="{ exact: true }"
                 (click)="closeMenu()">
 
-                Mission & Vision
+                <span class="dropdown-title">Mission & Vision</span>
+                <span class="dropdown-caption">Purpose and strategic direction</span>
 
               </a>
 
@@ -155,7 +136,8 @@ NAVBAR
                 [routerLinkActiveOptions]="{ exact: true }"
                 (click)="closeMenu()">
 
-                Careers
+                <span class="dropdown-title">Careers</span>
+                <span class="dropdown-caption">Build your career with us</span>
 
               </a>
 
@@ -170,7 +152,8 @@ NAVBAR
                 [routerLinkActiveOptions]="{ exact: true }"
                 (click)="closeMenu()">
 
-                Client Testimonials
+                <span class="dropdown-title">Client Testimonials</span>
+                <span class="dropdown-caption">Partnerships and trust</span>
 
               </a>
 
@@ -193,9 +176,8 @@ NAVBAR
             role="button"
             data-bs-toggle="dropdown"
             aria-expanded="false">
-
-            Services
-
+            <span>Services</span>
+            <span class="nav-chevron" aria-hidden="true">⌄</span>
           </a>
 
           <ul class="dropdown-menu custom-dropdown">
@@ -211,7 +193,8 @@ NAVBAR
                 [routerLinkActiveOptions]="{ exact: true }"
                 (click)="closeMenu()">
 
-                IT Staffing
+                <span class="dropdown-title">IT Staffing</span>
+                <span class="dropdown-caption">Build and scale technology teams</span>
 
               </a>
 
@@ -228,7 +211,8 @@ NAVBAR
                 [routerLinkActiveOptions]="{ exact: true }"
                 (click)="closeMenu()">
 
-                IT Consulting
+                <span class="dropdown-title">IT Consulting</span>
+                <span class="dropdown-caption">Strategy, architecture, and roadmap</span>
 
               </a>
 
@@ -245,7 +229,8 @@ NAVBAR
                 [routerLinkActiveOptions]="{ exact: true }"
                 (click)="closeMenu()">
 
-                Software Development
+                <span class="dropdown-title">Software Development</span>
+                <span class="dropdown-caption">Digital products and modernization</span>
 
               </a>
 
@@ -331,7 +316,8 @@ NAVBAR
             type="button"
             (click)="navigateToConsultation(); closeMenu()">
 
-            Schedule Consultation
+            <span>Schedule Consultation</span>
+            <span aria-hidden="true">↗</span>
 
           </button>
 

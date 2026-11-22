@@ -23,6 +23,7 @@ import {
 } from '@angular/common/http';
 
 import { AppConstants } from '../common/constants/app-constants.const';
+import { MatCardModule } from '@angular/material/card';
 
 @Component({
 
@@ -35,6 +36,7 @@ import { AppConstants } from '../common/constants/app-constants.const';
     CommonModule,
 
     ReactiveFormsModule,
+    MatCardModule,
 
   ],
 

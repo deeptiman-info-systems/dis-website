@@ -1,0 +1,60 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model Consultation {
+  id          Int      @id @default(autoincrement())
+  fullName    String   @map("full_name") @db.VarChar(255)
+  email       String   @db.VarChar(255)
+  companyName String?  @map("company_name") @db.VarChar(255)
+  requirement String?  @db.Text
+  bookingDate DateTime? @map("booking_date") @db.Date
+  bookingSlot String?  @map("booking_slot") @db.VarChar(50)
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@index([email], map: "idx_consultations_email")
+  @@index([bookingDate], map: "idx_consultations_booking_date")
+  @@index([createdAt], map: "idx_consultations_created_at")
+  @@map("consultations")
+}
+
+model Contact {
+  id          Int      @id @default(autoincrement())
+  fullName    String   @map("full_name") @db.VarChar(255)
+  email       String   @db.VarChar(255)
+  mobile      String?  @db.VarChar(20)
+  whatsapp    String?  @db.VarChar(20)
+  country     String?  @db.VarChar(100)
+  companyName String?  @map("company_name") @db.VarChar(255)
+  services    String?  @db.Text
+  message     String?  @db.Text
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@index([email], map: "idx_contacts_email")
+  @@index([country], map: "idx_contacts_country")
+  @@index([createdAt], map: "idx_contacts_created_at")
+  @@map("contacts")
+}
+
+model CareerApplication {
+  id          Int      @id @default(autoincrement())
+  fullName    String   @map("full_name") @db.VarChar(255)
+  email       String   @db.VarChar(255)
+  position    String   @db.VarChar(255)
+  experience  String?  @db.VarChar(50)
+  resume      String?  @db.VarChar(255)
+  coverLetter String?  @map("cover_letter") @db.Text
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@index([email], map: "idx_career_email")
+  @@index([position], map: "idx_career_position")
+  @@index([createdAt], map: "idx_career_created_at")
+  @@map("career_applications")
+}

@@ -1,126 +1,138 @@
-<section id="services" class="services-section">
+<main class="services-page">
+  <section class="services-hero">
+    <div class="page-container hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">Technology services</span>
+        <h1>Expertise that turns<br><em>ambition into outcomes.</em></h1>
+        <p>Build stronger teams, make better technology decisions, and deliver digital products with a partner that understands both your business and its technology.</p>
+        <div class="hero-actions">
+          <a routerLink="/consultation" class="hero-primary">Discuss a requirement <span aria-hidden="true">↗</span></a>
+          <a href="#service-capabilities" class="hero-secondary">Explore capabilities <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
 
-  <div class="container">
-
-    <!-- SECTION HEADER -->
-
-    <div class="services-header text-center">
-
-      <span class="section-badge">
-        OUR SERVICES
-      </span>
-
-      <h2 class="section-title">
-        Technology Solutions Built for
-        <span>Modern Businesses</span>
-      </h2>
-
-      <p class="section-subtitle">
-        We help startups and enterprises accelerate growth through
-        expert IT staffing, strategic consulting and scalable
-        software development services.
-      </p>
-
+      <aside class="hero-panel" aria-label="Service delivery summary">
+        <div class="panel-head">
+          <span>Service portfolio</span>
+          <span class="panel-status"><i></i> Delivery-ready</span>
+        </div>
+        <blockquote>Technology capability aligned to business priorities.</blockquote>
+        <div class="panel-metrics">
+          <div><strong>3</strong><span>core capabilities</span></div>
+          <div><strong>1</strong><span>accountable partner</span></div>
+          <div><strong>End-to-end</strong><span>delivery support</span></div>
+        </div>
+      </aside>
     </div>
+  </section>
 
-    <!-- SERVICE CARDS -->
-
-    <div class="row g-4">
-
-      <!-- CARD 1 -->
-
-      <div class="col-lg-4 col-md-6">
-
-        <mat-card class="service-card">
-
-          <div class="service-icon blue"></div>
-
-          <mat-card-title>
-            IT Staffing
-          </mat-card-title>
-
-          <mat-card-content>
-
-            <p>
-              Access highly skilled software engineers, dedicated
-              development teams and flexible hiring models tailored
-              to your business needs.
-            </p>
-
-            <button
-            class="service-btn"
-        [routerLink]="['/it-staffing']">
-        Read More
-      </button>
-
-          </mat-card-content>
-
-        </mat-card>
-
-      </div>
-
-      <!-- CARD 2 -->
-
-      <div class="col-lg-4 col-md-6">
-
-        <mat-card class="service-card">
-
-          <div class="service-icon purple"></div>
-
-          <mat-card-title>
-            Technology Consulting
-          </mat-card-title>
-
-          <mat-card-content>
-
-            <p>
-              Strategic technology consulting, architecture reviews,
-              digital transformation planning and delivery advisory
-              for scalable business growth.
-            </p>
-
-            <button class="service-btn" [routerLink]="['/it-consulting']">
-              Read More
-            </button>
-
-          </mat-card-content>
-
-        </mat-card>
-
-      </div>
-
-      <!-- CARD 3 -->
-
-      <div class="col-lg-4 col-md-6">
-
-        <mat-card class="service-card">
-
-          <div class="service-icon cyan"></div>
-
-          <mat-card-title>
-            Software Development
-          </mat-card-title>
-
-          <mat-card-content>
-
-            <p>
-              End-to-end web and mobile application development,
-              modernization and product engineering using modern
-              technologies and agile delivery.
-            </p>
-
-            <button class="service-btn" [routerLink]="['/it-development']">
-              Read More
-            </button>
-
-          </mat-card-content>
-
-        </mat-card>
-
-      </div>
-
+  <section class="engagement-strip" aria-label="Engagement priorities">
+    <div class="page-container engagement-grid">
+      <div><span>01</span><strong>Move faster</strong></div>
+      <div><span>02</span><strong>Reduce delivery risk</strong></div>
+      <div><span>03</span><strong>Scale with control</strong></div>
+      <div><span>04</span><strong>Improve business value</strong></div>
     </div>
+  </section>
 
-  </div>
+  <section id="service-capabilities" class="capabilities-section">
+    <div class="page-container">
+      <div class="section-heading">
+        <div class="section-index"><span>01</span><p>Core capabilities</p></div>
+        <h2>Choose the capability<br><em>you need to move forward.</em></h2>
+      </div>
 
-</section>
+      <div class="capability-list">
+        <article class="capability-row">
+          <div class="capability-number">01</div>
+          <div class="capability-title">
+            <span>Access the right talent</span>
+            <h3>IT Staffing</h3>
+          </div>
+          <div class="capability-content">
+            <p>Extend your team with pre-screened engineers and specialists who integrate quickly, work effectively, and help you deliver on schedule.</p>
+            <ul>
+              <li>Contract and permanent hiring</li>
+              <li>Dedicated development teams</li>
+              <li>Flexible team scaling</li>
+            </ul>
+          </div>
+          <a routerLink="/it-staffing" class="capability-link" aria-label="Explore IT Staffing">Explore service <span aria-hidden="true">↗</span></a>
+        </article>
+
+        <article class="capability-row">
+          <div class="capability-number">02</div>
+          <div class="capability-title">
+            <span>Make confident decisions</span>
+            <h3>IT Consulting</h3>
+          </div>
+          <div class="capability-content">
+            <p>Turn complex technology choices into a practical strategy aligned with your business objectives, operational reality, and investment priorities.</p>
+            <ul>
+              <li>Technology and architecture strategy</li>
+              <li>Digital modernization roadmaps</li>
+              <li>Cloud and delivery advisory</li>
+            </ul>
+          </div>
+          <a routerLink="/it-consulting" class="capability-link" aria-label="Explore IT Consulting">Explore service <span aria-hidden="true">↗</span></a>
+        </article>
+
+        <article class="capability-row">
+          <div class="capability-number">03</div>
+          <div class="capability-title">
+            <span>Build and improve products</span>
+            <h3>Software Development</h3>
+          </div>
+          <div class="capability-content">
+            <p>Design, build, and modernize secure digital products that support customer growth, operational efficiency, and long-term maintainability.</p>
+            <ul>
+              <li>Web and enterprise applications</li>
+              <li>Mobile and cloud-native products</li>
+              <li>Modernization and integration</li>
+            </ul>
+          </div>
+          <a routerLink="/it-development" class="capability-link" aria-label="Explore Software Development">Explore service <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="delivery-section">
+    <div class="page-container delivery-grid">
+      <div class="delivery-heading">
+        <div class="section-index light"><span>02</span><p>How we deliver</p></div>
+        <h2>Senior capability,<br><em>without unnecessary complexity.</em></h2>
+      </div>
+
+      <div class="delivery-steps">
+        <article>
+          <span>01</span>
+          <div><h3>Understand</h3><p>Clarify the business challenge, success measures, constraints, and desired outcome.</p></div>
+        </article>
+        <article>
+          <span>02</span>
+          <div><h3>Shape</h3><p>Define the right team, approach, architecture, timeline, and delivery priorities.</p></div>
+        </article>
+        <article>
+          <span>03</span>
+          <div><h3>Deliver</h3><p>Execute with clear ownership, regular communication, and measurable progress.</p></div>
+        </article>
+        <article>
+          <span>04</span>
+          <div><h3>Improve</h3><p>Transfer knowledge, optimize performance, and support continued business growth.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="services-cta">
+    <div class="page-container cta-panel">
+      <div>
+        <span class="eyebrow">Plan your next step</span>
+        <h2>Not sure which service fits?</h2>
+        <p>We will help you identify the right mix of talent, technology strategy, and delivery support.</p>
+      </div>
+      <a routerLink="/consultation" class="cta-button">Talk to an expert <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+</main>

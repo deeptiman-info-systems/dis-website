@@ -1,49 +1,63 @@
-<footer class="footer-bar">
-
-  <div class="container">
-
-    <!-- LEFT -->
-
-    <div class="footer-contact">
-
-      <div class="footer-item">
-        <i class="bi bi-telephone-fill"></i>
-        <span>{{constants.MOBILE_NUMBER}}</span>
+<footer class="footer">
+  <div class="footer-main">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <a routerLink="/" class="footer-logo" aria-label="Deeptimaan Info Systems home">
+          <span class="footer-mark" aria-hidden="true">DIS</span>
+          <span class="footer-wordmark">
+            <strong>DEEPTIMAAN</strong>
+            <small>INFO SYSTEMS</small>
+          </span>
+        </a>
+        <p>Technology talent and digital expertise for organizations building what comes next.</p>
+        <a routerLink="/consultation" class="footer-cta">
+          <span>Start a conversation</span>
+          <span aria-hidden="true">↗</span>
+        </a>
       </div>
 
-      <div class="footer-divider"></div>
+      <nav class="footer-column" aria-label="Services">
+        <h2>Services</h2>
+        <a routerLink="/it-staffing">IT Staffing</a>
+        <a routerLink="/it-consulting">IT Consulting</a>
+        <a routerLink="/it-development">Software Development</a>
+        <a routerLink="/hire-developer">Hire Developers</a>
+      </nav>
 
-      <div class="footer-item">
-        <i class="bi bi-envelope-fill"></i>
-        <span>{{constants.EMAIL}}</span>
+      <nav class="footer-column" aria-label="Company">
+        <h2>Company</h2>
+        <a routerLink="/about-us">About Us</a>
+        <a routerLink="/vision">Mission & Vision</a>
+        <a routerLink="/clients">Clients</a>
+        <a routerLink="/careers">Careers</a>
+        <a routerLink="/contact">Contact</a>
+      </nav>
+
+      <div class="footer-column footer-contact">
+        <h2>Contact</h2>
+        <a [href]="'mailto:' + constants.EMAIL">
+          <span>Email</span>
+          <strong>{{ constants.EMAIL }}</strong>
+        </a>
+        <a [href]="'tel:' + constants.MOBILE_NUMBER.replaceAll('-', '')">
+          <span>Phone</span>
+          <strong>{{ constants.MOBILE_NUMBER }}</strong>
+        </a>
+        <address>
+          <span>Office</span>
+          <strong>{{ constants.HYDERABAD_ADDRESS }}</strong>
+        </address>
       </div>
-
     </div>
-
-    <!-- CENTER -->
-
-    <div class="footer-copy">
-      © 2026 Deeptimaan Info Systems Pvt. Ltd.
-    </div>
-
-    <!-- RIGHT -->
-
-    <div class="footer-social">
-
-      <a href="#">
-        <i class="bi bi-linkedin"></i>
-      </a>
-
-      <a href="#">
-        <i class="bi bi-facebook"></i>
-      </a>
-
-      <a href="#">
-        <i class="bi bi-twitter-x"></i>
-      </a>
-
-    </div>
-
   </div>
 
+  <div class="footer-bottom">
+    <div class="footer-container">
+      <p>© 2026 Deeptimaan Info Systems Pvt. Ltd.</p>
+      <div class="footer-status">
+        <i aria-hidden="true"></i>
+        <span>Available for new engagements</span>
+      </div>
+    </div>
+  </div>
 </footer>
