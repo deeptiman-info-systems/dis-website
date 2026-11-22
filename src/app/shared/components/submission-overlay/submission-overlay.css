@@ -1,0 +1,62 @@
+:host { display: contents; }
+
+.submission-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(219, 234, 254, .58);
+  backdrop-filter: blur(5px);
+  animation: submissionFade .18s ease-out both;
+}
+
+.submission-panel {
+  width: min(100%, 320px);
+  display: grid;
+  justify-items: center;
+  padding: 28px 30px 25px;
+  border: 1px solid rgba(255, 255, 255, .85);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .94);
+  box-shadow: 0 18px 54px rgba(32, 67, 120, .16), 0 3px 12px rgba(32, 67, 120, .08);
+  text-align: center;
+  animation: submissionPanelEnter .22s ease-out both;
+}
+
+.submission-spinner {
+  width: 34px;
+  height: 34px;
+  margin-bottom: 17px;
+  border: 3px solid #dbeafe;
+  border-top-color: #3156b7;
+  border-right-color: #5282df;
+  border-radius: 50%;
+  animation: submissionSpin .8s linear infinite;
+}
+
+.submission-label {
+  color: #3156b7;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.25px;
+  text-transform: uppercase;
+}
+
+.submission-panel p {
+  margin: 7px 0 0;
+  color: #263852;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.5;
+}
+
+@keyframes submissionSpin { to { transform: rotate(360deg); } }
+@keyframes submissionFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes submissionPanelEnter { from { opacity: 0; transform: translateY(6px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .submission-backdrop, .submission-panel { animation: none; }
+  .submission-spinner { animation-duration: 1.8s; }
+}

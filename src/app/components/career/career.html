@@ -1,4 +1,7 @@
 <main class="careers-page">
+  @if (isSubmitting) {
+    <app-submission-overlay message="Submitting your application securely." />
+  }
   <section class="careers-hero">
     <div class="page-container careers-hero-grid">
       <div class="hero-copy">

@@ -5,6 +5,10 @@
     <div
       class="popup-card"
       [ngClass]="alert.type"
+      role="alertdialog"
+      aria-modal="true"
+      aria-labelledby="submission-alert-title"
+      aria-describedby="submission-alert-message"
     >
 
       <!-- CLOSE -->
@@ -14,6 +18,7 @@
         class="popup-close"
         type="button"
         (click)="closeAlert()"
+        aria-label="Close notification"
       >
 
         <mat-icon>
@@ -29,9 +34,9 @@
         <mat-icon>
 
           {{
-            alert.type === 'success'
-            ? 'check_circle'
-            : 'cancel'
+            alert.type === 'success' ? 'check_circle' :
+            alert.type === 'error' ? 'error' :
+            alert.type === 'warning' ? 'warning' : 'info'
           }}
 
         </mat-icon>
@@ -42,11 +47,17 @@
 
       <div class="popup-content">
 
-        <h3>
+        <span class="popup-eyebrow">
+          {{ alert.type === 'success' ? 'Submission received' :
+             alert.type === 'error' ? 'Unable to submit' :
+             alert.type === 'warning' ? 'Please review' : 'Information' }}
+        </span>
+
+        <h3 id="submission-alert-title">
           {{ alert.title }}
         </h3>
 
-        <p>
+        <p id="submission-alert-message">
           {{ alert.message }}
         </p>
 
@@ -63,9 +74,7 @@
       >
 
         {{
-          alert.type === 'success'
-          ? 'Awesome!'
-          : 'Try Again'
+          'Close'
         }}
 
       </button>

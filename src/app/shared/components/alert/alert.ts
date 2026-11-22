@@ -37,7 +37,7 @@ import {
 
   templateUrl: './alert.html',
 
-  styleUrl: './alert.scss'
+  styleUrl: './alert.css'
 })
 
 export class AppAlertComponent implements OnInit {

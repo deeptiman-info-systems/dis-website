@@ -24,6 +24,7 @@ import { MatSelectModule } from '@angular/material/select';
 
 import { AppConstants } from '../common/constants/app-constants.const';
 import { AlertService } from '../../shared/services/alert-service';
+import { SubmissionOverlayComponent } from '../../shared/components/submission-overlay/submission-overlay';
 
 /* =========================================================
    ALERT SERVICE
@@ -50,6 +51,7 @@ import { AlertService } from '../../shared/services/alert-service';
     MatIconModule,
     MatCardModule,
     MatSelectModule,
+    SubmissionOverlayComponent,
     
   ],
 

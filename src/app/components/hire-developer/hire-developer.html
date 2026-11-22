@@ -1,4 +1,7 @@
 <main class="hire-page">
+  @if (loading) {
+    <app-submission-overlay message="Sending your requirement to our staffing team." />
+  }
   <section class="hire-hero">
     <div class="page-container hire-hero-grid">
       <div class="hero-copy">

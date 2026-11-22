@@ -12,6 +12,7 @@ import {
   HttpClient,
 } from '@angular/common/http';
 import { RouterLink } from '@angular/router';
+import { SubmissionOverlayComponent } from '../../shared/components/submission-overlay/submission-overlay';
 
 @Component({
   selector: 'app-hire-developer',
@@ -22,6 +23,7 @@ import { RouterLink } from '@angular/router';
     CommonModule,
     ReactiveFormsModule,
     RouterLink,
+    SubmissionOverlayComponent,
   
   ],
 

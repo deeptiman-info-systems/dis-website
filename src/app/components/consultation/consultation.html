@@ -1,4 +1,7 @@
 <main class="booking-page">
+  @if (isSubmitting) {
+    <app-submission-overlay message="Confirming your consultation time." />
+  }
   <section class="booking-hero">
     <div class="page-container booking-hero-grid">
       <div class="hero-copy">

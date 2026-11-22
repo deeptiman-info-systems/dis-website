@@ -3,6 +3,7 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 import { AlertService } from '../../shared/services/alert-service';
+import { SubmissionOverlayComponent } from '../../shared/components/submission-overlay/submission-overlay';
 
 import {
 
@@ -37,6 +38,7 @@ import { MatCardModule } from '@angular/material/card';
 
     ReactiveFormsModule,
     MatCardModule,
+    SubmissionOverlayComponent,
 
   ],
 

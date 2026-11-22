@@ -25,11 +25,122 @@
 .brand-logo {
   width: 280px;
   height: 78px;
-  display: block;
-  object-fit: contain;
-  object-position: left center;
-  image-rendering: auto;
-  backface-visibility: hidden;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #061d55;
+  overflow: hidden;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1;
+}
+
+.brand-mark {
+  position: relative;
+  flex: 0 0 82px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+
+.brand-mark::before,
+.brand-mark::after {
+  position: absolute;
+  inset: 4px 1px 1px;
+  z-index: -1;
+  content: "";
+  border-radius: 50%;
+  transform: rotate(-12deg);
+  -webkit-mask: radial-gradient(ellipse, transparent 56%, #000 59% 70%, transparent 73%);
+  mask: radial-gradient(ellipse, transparent 56%, #000 59% 70%, transparent 73%);
+}
+
+.brand-mark::before {
+  background: conic-gradient(from 220deg, transparent 0deg 5deg, #ff7100 6deg, #ffad00 70deg, #ff7a00 145deg, #0647aa 176deg, transparent 177deg 183deg, #0873df 184deg, #00b9ed 300deg, #0755bd 354deg, transparent 360deg);
+}
+
+.brand-mark::after {
+  display: none;
+}
+
+.brand-mark > span {
+  color: #061d55;
+  font-size: 29px;
+  font-style: italic;
+  font-weight: 950;
+  letter-spacing: -3px;
+  transform: skew(-8deg);
+  text-shadow: 0 1px 0 #fff;
+}
+
+.brand-mark > i {
+  position: absolute;
+  top: 1px;
+  right: 5px;
+  width: 11px;
+  height: 11px;
+  background: #ffb000;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+}
+
+.brand-copy {
+  min-width: 0;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  overflow: hidden;
+}
+
+.brand-copy strong {
+  position: relative;
+  white-space: nowrap;
+  font-size: 22px;
+  font-weight: 950;
+  letter-spacing: -1.5px;
+}
+
+.brand-reg {
+  position: relative;
+  top: -7px;
+  margin-left: 1px;
+  font-size: 7px;
+  letter-spacing: 0;
+}
+
+.brand-copy b {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  color: #182437;
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1.6px;
+}
+
+.brand-copy b i {
+  height: 2px;
+  flex: 1 1 8px;
+  background: #ff8a00;
+}
+
+.brand-copy em {
+  overflow: hidden;
+  color: #061d55;
+  white-space: nowrap;
+  font-size: 10px;
+  font-style: italic;
+  font-weight: 900;
+  letter-spacing: -.35px;
+  text-shadow: 0 0 .2px currentColor;
+}
+
+.brand-copy em span {
+  margin-inline: 3px;
+  color: #ff7900;
+  font-style: normal;
 }
 
 .navbar-collapse {
@@ -199,6 +310,10 @@
     width: 238px;
     height: 68px;
   }
+  .brand-mark { flex-basis: 70px; height: 52px; }
+  .brand-copy strong { font-size: 19px; }
+  .brand-copy b { font-size: 9px; letter-spacing: 1.25px; }
+  .brand-copy em { font-size: 9px; }
   .navbar-collapse {
     position: absolute;
     top: 78px;
@@ -248,4 +363,9 @@
     max-width: 210px;
     height: 58px;
   }
+  .brand-mark { flex-basis: 62px; height: 48px; }
+  .brand-mark > span { font-size: 24px; }
+  .brand-copy strong { font-size: 17px; letter-spacing: -1.1px; }
+  .brand-copy b { font-size: 8px; letter-spacing: 1px; }
+  .brand-copy em { font-size: 8px; }
 }

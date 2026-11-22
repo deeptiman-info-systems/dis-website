@@ -12,6 +12,7 @@ import {
 } from '@angular/forms';
 
 import { ConsultationService } from '../../services/consultation';
+import { SubmissionOverlayComponent } from '../../shared/components/submission-overlay/submission-overlay';
 
 @Component({
   selector: 'app-consultation',
@@ -19,7 +20,8 @@ import { ConsultationService } from '../../services/consultation';
   imports: [
     CommonModule,
     DatePipe,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    SubmissionOverlayComponent
   ],
   templateUrl: './consultation.html',
   styleUrl: './consultation.scss',

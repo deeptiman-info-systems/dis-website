@@ -1,4 +1,7 @@
 <section class="contact-page">
+  @if (isSubmitting) {
+    <app-submission-overlay message="Sending your inquiry to our team." />
+  }
   <div class="contact-hero">
     <div class="page-container">
       <span class="eyebrow">Contact our team</span>
